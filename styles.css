@@ -97,6 +97,74 @@ button {
   background: none;
 }
 
+/* ===== Clean Inline SVG UI Icons (Zero Emojis) ===== */
+.ui-ico {
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.nav-icon .ui-ico {
+  width: 18px;
+  height: 18px;
+}
+
+.btn .ui-ico {
+  width: 15px;
+  height: 15px;
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dock-btn .ui-ico {
+  width: 16px;
+  height: 16px;
+}
+
+.dock-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+
+.chip-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
 /* ===== Layout Shell ===== */
 .app-shell {
   display: flex;

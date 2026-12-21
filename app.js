@@ -194,7 +194,7 @@ function toggleAccent() {
   state.accent = state.accent === "en-GB" ? "en-US" : "en-GB";
   saveState();
   const dockBtn = document.getElementById("dockAccentBtn");
-  if (dockBtn) dockBtn.textContent = state.accent === "en-GB" ? "🇬🇧 英音" : "🇺🇸 美音";
+  if (dockBtn) dockBtn.textContent = state.accent === "en-GB" ? "UK 英音" : "US 美音";
   render();
   showToast(`已切换发音：${state.accent === "en-GB" ? "英式发音 (UK)" : "美式发音 (US)"}`);
 }
@@ -218,7 +218,7 @@ function startAudioDock(lessonId, mode = "shadow") {
   audioState.playing = true;
   document.getElementById("audioDock").classList.remove("hidden");
   document.getElementById("audioModeSelect").value = mode;
-  document.getElementById("dockAccentBtn").textContent = state.accent === "en-GB" ? "🇬🇧 英音" : "🇺🇸 美音";
+  document.getElementById("dockAccentBtn").textContent = state.accent === "en-GB" ? "UK 英音" : "US 美音";
   document.getElementById("dockSpeedBtn").textContent = `${state.speed.toFixed(1)}x`;
   playCurrentAudioItem();
 }
@@ -228,14 +228,14 @@ function playCurrentAudioItem() {
   const btn = document.getElementById("audioPlayPauseBtn");
   const pulse = document.getElementById("audioPulse");
   if (!audioState.playing || !audioState.queue.length) {
-    if (btn) btn.textContent = "▶";
+    if (btn) btn.innerHTML = '<svg class="ui-ico" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
     if (pulse) pulse.classList.remove("playing");
     return;
   }
   const item = audioState.queue[audioState.idx];
   document.getElementById("audioTitle").textContent = `${item.word}  (${audioState.idx + 1}/${audioState.queue.length})`;
   document.getElementById("audioSub").textContent = audioState.mode === "dictate" ? "听写模式：请根据读音拼写（6秒后播下一词）" : item.meaning;
-  btn.textContent = "⏸";
+  btn.innerHTML = '<svg class="ui-ico" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
   pulse.classList.add("playing");
 
   const gapMs = audioState.mode === "dictate" ? 6000 : (audioState.mode === "shadow" ? 3000 : 1500);
@@ -256,7 +256,7 @@ function toggleAudioPlay() {
   } else {
     clearTimeout(audioState.timer);
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    document.getElementById("audioPlayPauseBtn").textContent = "▶";
+    document.getElementById("audioPlayPauseBtn").innerHTML = '<svg class="ui-ico" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
     document.getElementById("audioPulse").classList.remove("playing");
   }
 }
@@ -352,7 +352,7 @@ function renderCourseView() {
     <section class="card course-hero">
       <div class="course-hero-media">
         <img src="assets/cover_hero.jpg" alt="雅思 7000 封面" />
-        <div class="hero-float-badge">✨ Route D 零注水词库 · 100% 原创小栗绘本</div>
+        <div class="hero-float-badge">Route D 零注水词库 · 100% 原创小栗绘本</div>
       </div>
       <div class="course-hero-info">
         <div>
@@ -363,9 +363,9 @@ function renderCourseView() {
           </div>
           <h1 class="course-title">60篇漫画故事背完雅思真7000词 · 沉浸点读版</h1>
           <div class="course-meta-row" style="margin-top:8px;">
-            <span>📚 6大章 · 60节情景精读</span>
-            <span>💎 严格去重 <strong>7,000</strong> 实词（0小学词注水）</span>
-            <span>🎧 英/美双音 · 艾宾浩斯复习</span>
+            <span>6大章 · 60节情景精读</span>
+            <span>严格去重 <strong>7,000</strong> 实词（0小学词注水）</span>
+            <span>英/美双音 · 艾宾浩斯复习</span>
           </div>
         </div>
 
@@ -386,9 +386,9 @@ function renderCourseView() {
         </div>
 
         <div class="hero-cta-row">
-          <button class="btn btn-primary" onclick="openLesson(1)">🎨 免费试看第1课（沉浸绘本）→</button>
-          <button class="btn btn-outline" onclick="navigateTo('map')">🗺️ 预览全部60课词表</button>
-          <button class="btn btn-soft" onclick="openModal('xhsModal')">📕 小红书订单号解锁</button>
+          <button class="btn btn-primary" onclick="openLesson(1)">免费试看第1课（沉浸绘本）→</button>
+          <button class="btn btn-outline" onclick="navigateTo('map')">预览全部60课词表</button>
+          <button class="btn btn-soft" onclick="openModal('xhsModal')">小红书订单号解锁</button>
         </div>
       </div>
     </section>
@@ -437,7 +437,7 @@ function renderCourseView() {
     <section class="card syllabus-section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">📖 完整 60 课透明大纲（全部 7,000 词公开可查）</h2>
+          <h2 class="section-title">完整 60 课透明大纲（全部 7,000 词公开可查）</h2>
           <p style="font-size:13px;color:var(--text-muted);margin-top:2px;">不像竞品隐藏目录：这里展开即可直览全部 6 大章 22 大雅思真经场景，第 1 课支持完整绘本精读，其余 59 课均开放词表与闪刷预览。</p>
         </div>
         <button class="btn btn-sm btn-outline" onclick="toggleAllSyllabus()">展开 / 收起全部章节</button>
@@ -503,12 +503,12 @@ function renderDashboardView() {
   return `
     <div class="section-head">
       <div>
-        <h1 class="section-title" style="font-size:24px;">📊 小栗复习驾驶舱（艾宾浩斯抗遗忘中枢）</h1>
+        <h1 class="section-title" style="font-size:24px;">小栗复习驾驶舱（艾宾浩斯抗遗忘中枢）</h1>
         <p style="font-size:13.5px;color:var(--text-muted);">科学调度复习队列 · 听说读写分层推进 · 60 天稳步冲刺 Band 7.0+</p>
       </div>
       <div style="display:flex;gap:10px;">
         <button class="btn btn-primary" onclick="openLesson(1)">继续第 1 课学习</button>
-        <button class="btn btn-outline" onclick="startAudioDock(1, 'shadow')">🎧 开启磨耳朵</button>
+        <button class="btn btn-outline" onclick="startAudioDock(1, 'shadow')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg> 开启磨耳朵</button>
       </div>
     </div>
 
@@ -538,8 +538,8 @@ function renderDashboardView() {
     <div class="dash-grid">
       <div class="card" style="padding:20px;">
         <div class="section-head">
-          <h2 class="section-title">⚡ 今日艾宾浩斯复习队列</h2>
-          <button class="btn btn-sm btn-primary" onclick="openModal('paraphraseModal')">🔗 来一局同义替换热身</button>
+          <h2 class="section-title">今日艾宾浩斯复习队列</h2>
+          <button class="btn btn-sm btn-primary" onclick="openModal('paraphraseModal')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 同义替换热身</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           ${Object.entries(state.srs).map(([word, info]) => {
@@ -549,7 +549,7 @@ function renderDashboardView() {
               <div class="syllabus-row">
                 <div>
                   <div style="font-weight:800;font-size:15px;">${word}
-                    <button class="btn btn-sm btn-soft" style="margin-left:6px;padding:2px 8px;" onclick="speakText('${word}')">🔊</button>
+                    <button class="btn btn-sm btn-soft" style="margin-left:6px;padding:2px 8px;" onclick="speakText('${word}')" aria-label="发音"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                   </div>
                   <div style="font-size:12.5px;color:var(--text-muted);">${meaning}</div>
                 </div>
@@ -564,7 +564,7 @@ function renderDashboardView() {
       </div>
 
       <div class="card" style="padding:20px;">
-        <h2 class="section-title" style="margin-bottom:14px;">🎯 雅思四科词汇覆盖结构</h2>
+        <h2 class="section-title" style="margin-bottom:14px;">雅思四科词汇覆盖结构</h2>
         ${[
           { label: "阅读学术高频词 (AWL + 科学场景)", pct: 82, color: "var(--primary)", count: "3,420 词" },
           { label: "写作 7.0+ 同义替换与论证词", pct: 74, color: "var(--purple)", count: "2,156 词" },
@@ -583,7 +583,7 @@ function renderDashboardView() {
         `).join("")}
 
         <div style="margin-top:18px;padding:14px;border-radius:12px;background:var(--primary-soft);">
-          <div style="font-weight:800;font-size:13.5px;color:var(--primary);">💡 为什么这套 7000 词提分更快？</div>
+          <div style="font-weight:800;font-size:13.5px;color:var(--primary);">为什么这套 7000 词提分更快？</div>
           <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">采用「真经22场景骨架 + 百句核心词 + AWL学术词族」，零小学基础词注水，阅读只需认、听写精准拼，告别无效死记硬背。</p>
         </div>
       </div>
@@ -611,12 +611,12 @@ function renderMapView() {
   return `
     <div class="section-head">
       <div>
-        <h1 class="section-title" style="font-size:23px;">🗺️ 60 课漫游地图（6 大章 × 10 节）</h1>
+        <h1 class="section-title" style="font-size:23px;">60 课漫游地图（6 大章 × 10 节）</h1>
         <p style="font-size:13px;color:var(--text-muted);">覆盖全部 22 个雅思核心场景 · 累计 7,000 去重实词</p>
       </div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <span class="chip green">🏆 进度 ${state.checkedDays.length} / 60</span>
-        <button class="btn btn-sm btn-primary" onclick="openLesson(1)">🎨 进入第1课精读</button>
+        <span class="chip green">进度 ${state.checkedDays.length} / 60</span>
+        <button class="btn btn-sm btn-primary" onclick="openLesson(1)">进入第1课精读</button>
       </div>
     </div>
 
@@ -650,7 +650,7 @@ function renderMapView() {
             return `
               <div class="card lesson-card" onclick="openLesson(${l.lesson})">
                 <div class="lesson-card-thumb">
-                  ${s1 ? `<img src="${s1}" alt="${l.titleCn}" />` : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:12px;font-weight:700;padding-bottom:18px;">${rich ? '🎨 待放入插画 · 文案已就绪' : '📚 词表与闪刷已就绪'}</div>`}
+                  ${s1 ? `<img src="${s1}" alt="${l.titleCn}" />` : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:12px;font-weight:700;padding-bottom:18px;">${rich ? '待放入插画 · 文案已就绪' : '词表与闪刷已就绪'}</div>`}
                   <span class="thumb-label">第 ${l.lesson} 课 · ${l.theme}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -696,15 +696,15 @@ function renderLessonView() {
       </div>
 
       <div class="mode-switch">
-        ${isRich ? `<button class="mode-tab ${state.lessonMode === 'story' ? 'active' : ''}" onclick="setLessonMode('story')">📖 故事精读</button>` : ''}
-        <button class="mode-tab ${state.lessonMode === 'flashcard' ? 'active' : ''}" onclick="setLessonMode('flashcard')">⚡ 3分钟漫画闪刷</button>
+        ${isRich ? `<button class="mode-tab ${state.lessonMode === 'story' ? 'active' : ''}" onclick="setLessonMode('story')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> 故事精读</button>` : ''}
+        <button class="mode-tab ${state.lessonMode === 'flashcard' ? 'active' : ''}" onclick="setLessonMode('flashcard')"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 3分钟闪刷</button>
       </div>
 
       <div class="lesson-controls">
-        <button class="btn btn-sm btn-outline" onclick="toggleAccent()">${state.accent === 'en-GB' ? '🇬🇧 英音' : '🇺🇸 美音'}</button>
+        <button class="btn btn-sm btn-outline" onclick="toggleAccent()">${state.accent === 'en-GB' ? 'UK 英音' : 'US 美音'}</button>
         <button class="btn btn-sm btn-outline" onclick="cycleSpeed()">${state.speed.toFixed(1)}x</button>
-        <button class="btn btn-sm btn-soft" onclick="startAudioDock(${lesson.lesson}, 'shadow')">🎧 磨耳朵</button>
-        ${isRich ? `<button class="btn btn-sm btn-outline" onclick="openModal('posterModal')">🖼️ 生成海报</button>` : ''}
+        <button class="btn btn-sm btn-soft" onclick="startAudioDock(${lesson.lesson}, 'shadow')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg> 磨耳朵</button>
+        ${isRich ? `<button class="btn btn-sm btn-outline" onclick="openModal('posterModal')"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg> 生成海报</button>` : ''}
       </div>
     </div>
 
@@ -764,26 +764,26 @@ function renderStoryStage(rich) {
             `).join("")}
           ` : `
             <div class="slot-placeholder">
-              <div class="slot-placeholder-icon">🎨</div>
+              <div class="slot-placeholder-icon"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div>
               <div style="font-size:16px;font-weight:800;">${page.sceneTitle} · 等待放入插画</div>
               <div class="slot-placeholder-file">${page.image}（比例 ${slot ? slot.ratio : '4:3'}）</div>
               <div class="slot-placeholder-brief">${slot ? slot.cnBrief : '无字粉彩绘本插画槽位已就绪，放图后自动激活热区点读。'}</div>
               <div class="slot-placeholder-actions">
-                <button class="btn btn-sm btn-primary" onclick="copySlotPrompt('${escJs(page.image)}')">📋 复制英文生图提示词</button>
+                <button class="btn btn-sm btn-primary" onclick="copySlotPrompt('${escJs(page.image)}')"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> 复制英文生图提示词</button>
                 <label class="btn btn-sm btn-outline" style="cursor:pointer;">
-                  📤 拖入/选择图片预览
+                  <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> 拖入/选择图片预览
                   <input type="file" accept="image/*" style="display:none;" onchange="handleLocalImageUpload('${escJs(page.image)}', this)" />
                 </label>
-                <button class="btn btn-sm btn-soft" onclick="navigateTo('assets')">🗂 查看全部槽位</button>
+                <button class="btn btn-sm btn-soft" onclick="navigateTo('assets')">查看全部槽位</button>
               </div>
-              <div style="font-size:11.5px;color:var(--text-faint);margin-top:4px;">💡 预览图即时叠加本幕 ${page.hotspots.length} 个词条热区，方便核对构图点位</div>
+              <div style="font-size:11.5px;color:var(--text-faint);margin-top:4px;">预览图即时叠加本幕 ${page.hotspots.length} 个词条热区，方便核对构图点位</div>
             </div>
           `}
         </div>
         <div class="canvas-caption-bar">
           <div>
             <span class="chip green">${page.sceneTitle}</span>
-            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">${imgSrc ? '💡 点击画中绿点或右侧高亮词，联动发音与同义替换' : '💡 故事与词卡已完整可用，插画后补即刻生效'}</span>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">${imgSrc ? '点击画中绿点或右侧高亮词，联动发音与同义替换' : '故事与词卡已完整可用，插画后补即刻生效'}</span>
           </div>
           <div class="page-dots">
             <button class="btn btn-sm btn-outline" onclick="stepStoryPage(-1)">‹ 上一幕</button>
@@ -800,7 +800,7 @@ function renderStoryStage(rich) {
         <div class="sentence-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <span class="chip">本幕核心句 (${state.storyPageIdx + 1}/${rich.pages.length})</span>
-            <button class="btn btn-sm btn-soft" onclick="speakText('${escJs(page.sentenceEn)}')">🔊 朗读整句</button>
+            <button class="btn btn-sm btn-soft" onclick="speakText('${escJs(page.sentenceEn)}')"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> 朗读整句</button>
           </div>
           <div class="sentence-en">${tokensHtml}</div>
           <div class="sentence-cn">${page.sentenceCn}</div>
@@ -827,9 +827,9 @@ function renderStoryStage(rich) {
               </div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm btn-primary" onclick="speakText('${escJs(entry.word)}')">🔊 发音</button>
-              <button class="btn btn-sm ${isFav ? 'btn-soft' : 'btn-outline'}" onclick="toggleFavorite('${escJs(entry.word)}')" title="收藏">${isFav ? '★' : '☆'}</button>
-              <button class="btn btn-sm ${isWrong ? 'btn-soft' : 'btn-outline'}" onclick="toggleWrongWord('${escJs(entry.word)}')" title="加入错词本">📕</button>
+              <button class="btn btn-sm btn-primary" onclick="speakText('${escJs(entry.word)}')"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> 发音</button>
+              <button class="btn btn-sm ${isFav ? 'btn-soft' : 'btn-outline'}" onclick="toggleFavorite('${escJs(entry.word)}')" title="收藏">${isFav ? '<svg class="ui-ico" style="fill:currentColor;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' : '<svg class="ui-ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'}</button>
+              <button class="btn btn-sm ${isWrong ? 'btn-soft' : 'btn-outline'}" onclick="toggleWrongWord('${escJs(entry.word)}')" title="加入错词本" aria-label="加入错词本"><svg class="ui-ico" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
             </div>
           </div>
 
@@ -839,14 +839,14 @@ function renderStoryStage(rich) {
           </div>
 
           <div>
-            <div class="deep-block-label">🔗 雅思真题同义替换链 (Paraphrase)</div>
+            <div class="deep-block-label">雅思真题同义替换链 (Paraphrase)</div>
             <div class="paraphrase-chips">
               ${entry.paraphrases.map(p => `<span class="para-chip" style="cursor:pointer;" onclick="speakText('${escJs(p)}')">${escapeHtml(p)}</span>`).join("")}
             </div>
           </div>
 
           <div>
-            <div class="deep-block-label">✍️ 高分写作/口语词伙 (Collocations)</div>
+            <div class="deep-block-label">高分写作/口语词伙 (Collocations)</div>
             <div class="paraphrase-chips">
               ${entry.collocations.map(c => `<span class="colloc-chip" style="cursor:pointer;" onclick="speakText('${escJs(c)}')">${escapeHtml(c)}</span>`).join("")}
             </div>
@@ -855,7 +855,7 @@ function renderStoryStage(rich) {
           <div class="deep-example">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <strong style="font-size:11.5px;color:var(--text-faint);">剑雅风格例句</strong>
-              <button class="btn btn-sm" style="padding:1px 6px;font-size:12px;color:var(--primary);" onclick="speakText('${escJs(entry.exampleEn)}')">🔊 听例句</button>
+              <button class="btn btn-sm" style="padding:1px 6px;font-size:12px;color:var(--primary);" onclick="speakText('${escJs(entry.exampleEn)}')"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> 听例句</button>
             </div>
             <div style="margin-top:3px;font-weight:600;">${escapeHtml(entry.exampleEn)}</div>
             <div class="ex-cn">${entry.exampleCn}</div>
@@ -894,12 +894,11 @@ function renderFlashcardStage(lesson) {
   if (!lesson.words || !lesson.words.length) {
     return `
       <section class="card flashcard-wrap">
-        <div style="font-size:40px;margin-bottom:8px;">🔒</div>
         <h3 style="font-size:20px;font-weight:800;margin-bottom:8px;">第 ${lesson.lesson} 课「${lesson.titleCn}」完整词库已保护</h3>
-        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;">当前为公网免费试看版（完整开放第 1 课 117 实词 + 6 幕互动绘本 + 同义替换游戏）。完整 60 课 7,000 词开通后即可解锁。</p>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;">当前为免费试看版（完整开放第 1 课 117 实词 + 6 幕互动绘本 + 同义替换游戏）。完整 60 课 7,000 词开通后即可解锁。</p>
         <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="openLesson(1)">🎨 返回第 1 课免费精读</button>
-          <button class="btn btn-outline" onclick="openModal('xhsModal')">📕 输入订单号解锁</button>
+          <button class="btn btn-primary" onclick="openLesson(1)">返回第 1 课免费精读</button>
+          <button class="btn btn-outline" onclick="openModal('xhsModal')">输入订单号解锁</button>
         </div>
       </section>
     `;
@@ -915,7 +914,7 @@ function renderFlashcardStage(lesson) {
   return `
     <section class="card flashcard-wrap">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <span class="chip green">⚡ 3分钟漫画闪刷 · 第 ${fcIdx + 1} / ${lesson.words.length} 词</span>
+        <span class="chip green"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 3分钟闪刷 · 第 ${fcIdx + 1} / ${lesson.words.length} 词</span>
         <div style="display:flex;gap:6px;">
           <span class="chip amber">${band}</span>
           ${awl ? '<span class="chip purple">AWL</span>' : ''}
@@ -925,7 +924,7 @@ function renderFlashcardStage(lesson) {
 
       <div class="fc-word">${word}</div>
       <div style="margin-bottom:14px;">
-        <button class="btn btn-sm btn-soft" onclick="speakText('${word}')">🔊 听发音 (${state.accent === 'en-GB' ? 'UK' : 'US'})</button>
+        <button class="btn btn-sm btn-soft" onclick="speakText('${word}')"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> 听发音 (${state.accent === 'en-GB' ? 'UK' : 'US'})</button>
       </div>
 
       ${fcRevealed ? `
@@ -940,13 +939,13 @@ function renderFlashcardStage(lesson) {
           ` : `<div style="font-size:12.5px;color:var(--text-muted);">来源标签：${item[6]} · 场景：${item[7]}</div>`}
         </div>
         <div class="fc-actions">
-          <button class="btn btn-outline" style="border-color:var(--rose);color:var(--rose);" onclick="gradeFlashcard('${word}', 0)">😵 忘记 (入错词本)</button>
-          <button class="btn btn-outline" style="border-color:var(--accent);color:#b45309;" onclick="gradeFlashcard('${word}', 1)">🤔 模糊 (明天复习)</button>
-          <button class="btn btn-primary" onclick="gradeFlashcard('${word}', 2)">✅ 秒认 (3天后复习)</button>
+          <button class="btn btn-outline" style="border-color:var(--rose);color:var(--rose);" onclick="gradeFlashcard('${word}', 0)">忘记 (入错词本)</button>
+          <button class="btn btn-outline" style="border-color:var(--accent);color:#b45309;" onclick="gradeFlashcard('${word}', 1)">模糊 (明天复习)</button>
+          <button class="btn btn-primary" onclick="gradeFlashcard('${word}', 2)">秒认 (3天后复习)</button>
         </div>
       ` : `
         <div style="margin:26px 0 8px;">
-          <button class="btn btn-primary" onclick="revealFlashcard()">👁️ 点击翻卡看释义与同义替换</button>
+          <button class="btn btn-primary" onclick="revealFlashcard()">点击翻卡看释义与同义替换</button>
         </div>
       `}
     </section>
@@ -1022,7 +1021,7 @@ function renderFullPassageSection(rich) {
     <section class="card passage-section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">📜 整篇故事精读 & 四档语境遮罩</h2>
+          <h2 class="section-title">整篇故事精读 & 四档语境遮罩</h2>
           <p style="font-size:12.5px;color:var(--text-muted);">支持一键盲听/遮挡重点词自测；「挖空默写」答错自动加入错词本</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -1031,7 +1030,7 @@ function renderFullPassageSection(rich) {
               ["bilingual", "中英双语"],
               ["en", "仅英文"],
               ["cn", "仅中文"],
-              ["cloze", "✍️ 挖空默写"]
+              ["cloze", "挖空默写"]
             ].map(([k, lb]) => `<button class="mode-tab ${state.passageTab === k ? 'active' : ''}" onclick="setPassageTab('${k}')">${lb}</button>`).join("")}
           </div>
           <select class="select-field" style="padding:6px 10px;font-size:12.5px;" onchange="setMaskMode(this.value)">
@@ -1040,7 +1039,7 @@ function renderFullPassageSection(rich) {
             <option value="hideWords" ${state.maskMode === 'hideWords' ? 'selected' : ''}>遮罩：遮住重点词(点击偷看)</option>
             <option value="blind" ${state.maskMode === 'blind' ? 'selected' : ''}>遮罩：全文盲听模式</option>
           </select>
-          <button class="btn btn-sm btn-primary" onclick="speakFullStory()">🔊 整篇连读</button>
+          <button class="btn btn-sm btn-primary" onclick="speakFullStory()"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> 整篇连读</button>
         </div>
       </div>
 
@@ -1092,20 +1091,20 @@ function renderLessonVocabSection(lesson, isRich) {
     <section class="card vocab-section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">🎯 本课重点实词表（共 ${lesson.wordCount} 词 · 0 注水）</h2>
+          <h2 class="section-title">本课重点实词表（共 ${lesson.wordCount} 词 · 0 注水）</h2>
           <p style="font-size:12.5px;color:var(--text-muted);">5 大交互巩固玩法：独家同义替换连连看 + 中英速配 + 20秒翻牌 + 原地听写 + 磨耳朵随身听</p>
         </div>
       </div>
 
       <div class="practice-bar">
-        <button class="btn btn-primary" onclick="openModal('paraphraseModal')">🔗 同义替换连连看 <span style="opacity:0.85;font-size:12px;">+3分</span></button>
-        <button class="btn btn-outline" onclick="openModal('cnEnMatchModal')">🎯 中英速配 <span style="color:var(--primary);font-size:12px;">+2分</span></button>
-        <button class="btn btn-outline" onclick="openModal('flipMemoryModal')">🃏 20秒记忆翻牌 <span style="color:var(--primary);font-size:12px;">+2分</span></button>
+        <button class="btn btn-primary" onclick="openModal('paraphraseModal')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 同义替换连连看 <span style="opacity:0.85;font-size:12px;">+3分</span></button>
+        <button class="btn btn-outline" onclick="openModal('cnEnMatchModal')">中英速配 <span style="color:var(--primary);font-size:12px;">+2分</span></button>
+        <button class="btn btn-outline" onclick="openModal('flipMemoryModal')">20秒记忆翻牌 <span style="color:var(--primary);font-size:12px;">+2分</span></button>
         <button class="btn ${state.dictationInline ? 'btn-primary' : 'btn-outline'}" onclick="toggleInlineDictation()">
-          ✍️ ${state.dictationInline ? '结束表格默写' : '表格原地听写 +2分'}
+          ${state.dictationInline ? '结束表格默写' : '表格原地听写 +2分'}
         </button>
-        <button class="btn btn-soft" onclick="startAudioDock(${lesson.lesson}, 'shadow')">🎧 3秒跟读</button>
-        <button class="btn btn-soft" onclick="startAudioDock(${lesson.lesson}, 'dictate')">🎧 6秒听写</button>
+        <button class="btn btn-soft" onclick="startAudioDock(${lesson.lesson}, 'shadow')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg> 3秒跟读</button>
+        <button class="btn btn-soft" onclick="startAudioDock(${lesson.lesson}, 'dictate')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg> 6秒听写</button>
       </div>
 
       <div class="vocab-table-wrap">
@@ -1139,7 +1138,7 @@ function renderLessonVocabSection(lesson, isRich) {
                   </td>
                   <td>${skills.map(s => `<span class="chip blue" style="margin-right:4px;">${s}</span>`).join("")}</td>
                   <td>
-                    <button class="btn btn-sm btn-soft" onclick="speakText('${w.replace(/'/g, "")}')">🔊</button>
+                    <button class="btn btn-sm btn-soft" onclick="speakText('${w.replace(/'/g, "")}')" aria-label="发音"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                     <button class="btn btn-sm ${inWrong ? 'btn-soft' : 'btn-outline'}" onclick="toggleWrongWord('${w.replace(/'/g, "")}')">${inWrong ? '已入错词' : '＋错词'}</button>
                   </td>
                 </tr>
@@ -1219,7 +1218,7 @@ function renderWordbankView() {
   return `
     <div class="section-head">
       <div>
-        <h1 class="section-title" style="font-size:23px;">🔍 雅思真 7,000 词全库检索引擎</h1>
+        <h1 class="section-title" style="font-size:23px;">雅思真 7,000 词全库检索引擎</h1>
         <p style="font-size:13px;color:var(--text-muted);">实时检索 Route D 全部 7,000 去重实词 · 按 22 场景 / Band 分级 / AWL 学术词筛选</p>
       </div>
       <span class="chip green">当前命中：${allRows.length.toLocaleString()} / 7,000 词</span>
@@ -1239,7 +1238,7 @@ function renderWordbankView() {
           <option value="Band 7.5+" ${state.wordbankBand === 'Band 7.5+' ? 'selected' : ''}>Band 7.5+</option>
         </select>
         <button class="btn btn-sm ${state.wordbankAwlOnly ? 'btn-primary' : 'btn-outline'}" onclick="updateWbFilter('wordbankAwlOnly', ${!state.wordbankAwlOnly})">
-          🎓 仅看 AWL 学术词 (1,363)
+          仅看 AWL 学术词 (1,363)
         </button>
       </div>
 
@@ -1267,7 +1266,7 @@ function renderWordbankView() {
                   ${row[4] === 1 ? '<span class="chip purple" style="margin-left:4px;">AWL</span>' : ''}
                   <span class="chip" style="margin-left:4px;">${row[6]}</span>
                 </td>
-                <td><button class="btn btn-sm btn-soft" onclick="speakText('${row[1].replace(/'/g, "")}')">🔊</button></td>
+                <td><button class="btn btn-sm btn-soft" onclick="speakText('${row[1].replace(/'/g, "")}')" aria-label="发音"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
               </tr>
             `).join("")}
           </tbody>
@@ -1320,15 +1319,15 @@ function renderWrongWordsView() {
   return `
     <div class="section-head">
       <div>
-        <h1 class="section-title" style="font-size:23px;">📕 错词与星标收藏本</h1>
+        <h1 class="section-title" style="font-size:23px;">错词与星标收藏本</h1>
         <p style="font-size:13px;color:var(--text-muted);">挖空默写与听写答错的词会自动沉淀于此，一键反复斩词</p>
       </div>
-      <button class="btn btn-primary" onclick="openModal('paraphraseModal')">🔗 错词同义替换突击</button>
+      <button class="btn btn-primary" onclick="openModal('paraphraseModal')"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 错词同义替换突击</button>
     </div>
 
     <div class="dash-grid">
       <div class="card" style="padding:20px;">
-        <h2 class="section-title" style="margin-bottom:14px;">⚠️ 错词消灭区 (${state.wrongWords.length})</h2>
+        <h2 class="section-title" style="margin-bottom:14px;">错词消灭区 (${state.wrongWords.length})</h2>
         ${state.wrongWords.length ? state.wrongWords.map(w => {
           const info = findWordInfo(w);
           return `
@@ -1339,8 +1338,8 @@ function renderWrongWordsView() {
                 ${info.para ? `<div style="font-size:11.5px;color:var(--purple);margin-top:2px;">同义/出处：${info.para}</div>` : ''}
               </div>
               <div style="display:flex;gap:6px;">
-                <button class="btn btn-sm btn-soft" onclick="speakText('${w}')">🔊</button>
-                <button class="btn btn-sm btn-outline" onclick="toggleWrongWord('${w}')">✓ 已掌握</button>
+                <button class="btn btn-sm btn-soft" onclick="speakText('${w}')" aria-label="发音"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+                <button class="btn btn-sm btn-outline" onclick="toggleWrongWord('${w}')">已掌握</button>
               </div>
             </div>
           `;
@@ -1348,7 +1347,7 @@ function renderWrongWordsView() {
       </div>
 
       <div class="card" style="padding:20px;">
-        <h2 class="section-title" style="margin-bottom:14px;">⭐ 写作/口语星标收藏 (${state.favorites.length})</h2>
+        <h2 class="section-title" style="margin-bottom:14px;">写作/口语星标收藏 (${state.favorites.length})</h2>
         ${state.favorites.map(w => {
           const info = findWordInfo(w);
           return `
@@ -1357,7 +1356,7 @@ function renderWrongWordsView() {
                 <div style="font-weight:800;">${w}</div>
                 <div style="font-size:12.5px;color:var(--text-muted);">${info.meaning}</div>
               </div>
-              <button class="btn btn-sm btn-soft" onclick="speakText('${w}')">🔊</button>
+              <button class="btn btn-sm btn-soft" onclick="speakText('${w}')" aria-label="发音"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
             </div>
           `;
         }).join("")}
@@ -1382,7 +1381,7 @@ function renderGalleryView() {
   return `
     <div class="section-head">
       <div>
-        <h1 class="section-title" style="font-size:23px;">🦝 小栗探险图鉴（原创 IP 成长收集）</h1>
+        <h1 class="section-title" style="font-size:23px;">小栗探险图鉴（原创 IP 成长收集）</h1>
         <p style="font-size:13px;color:var(--text-muted);">每学完一章解锁专属绘本插画与探险徽章，支持高清下载作小红书打卡图</p>
       </div>
       <span class="chip green">已点亮 3 / 6 枚图鉴</span>
@@ -1395,7 +1394,7 @@ function renderGalleryView() {
           <div class="gallery-card-body">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <strong style="font-size:14.5px;">${c.title}</strong>
-              <span class="chip ${c.unlocked ? 'green' : ''}">${c.unlocked ? '已解锁' : '🔒 未解锁'}</span>
+              <span class="chip ${c.unlocked ? 'green' : ''}">${c.unlocked ? '已解锁' : '未解锁'}</span>
             </div>
             <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">${c.desc}</p>
           </div>
@@ -1422,10 +1421,10 @@ function renderCheckinView() {
       <div class="card" style="padding:22px;">
         <div class="section-head">
           <div>
-            <h2 class="section-title">📅 60 天雅思 7000 词打卡墙</h2>
+            <h2 class="section-title">60 天雅思 7000 词打卡墙</h2>
             <p style="font-size:12.5px;color:var(--text-muted);">每天 1 篇漫画精读（约 18 分钟），60 天轻松吃透全部 7,000 实词</p>
           </div>
-          <button class="btn btn-primary" onclick="doTodayCheckin()">✅ 今日打卡 (+10分)</button>
+          <button class="btn btn-primary" onclick="doTodayCheckin()">今日打卡 (+10分)</button>
         </div>
         <div class="calendar-grid">
           ${Array.from({ length: 60 }, (_, i) => {
@@ -1437,7 +1436,7 @@ function renderCheckinView() {
       </div>
 
       <div class="card" style="padding:22px;">
-        <h2 class="section-title" style="margin-bottom:14px;">🏆 本周学习排行榜</h2>
+        <h2 class="section-title" style="margin-bottom:14px;">本周学习排行榜</h2>
         ${leaders.map(u => `
           <div class="syllabus-row" style="margin-bottom:8px;${u.me ? 'border-color:var(--primary);background:var(--primary-soft);' : ''}">
             <div style="display:flex;align-items:center;gap:10px;">
@@ -1475,8 +1474,8 @@ function openModal(type) {
   if (type === "xhsModal") {
     card.innerHTML = `
       <div class="modal-head">
-        <h3>📕 小红书订单号一键解锁永久课程</h3>
-        <button class="dock-close" onclick="closeModal()">✕</button>
+        <h3>小红书订单号一键解锁永久课程</h3>
+        <button class="dock-close" onclick="closeModal()" aria-label="关闭"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">已在小红书店铺购买《雅思7000词》的同学，输入订单号即可立即解锁全部 60 课高清绘本、全库音频与艾宾浩斯同步。</p>
       <div style="display:flex;gap:10px;">
@@ -1490,8 +1489,8 @@ function openModal(type) {
     const pSrc = resolveImageSrc(p.image);
     card.innerHTML = `
       <div class="modal-head">
-        <h3>🖼️ 一键生成小红书打卡海报（无遮挡精排版）</h3>
-        <button class="dock-close" onclick="closeModal()">✕</button>
+        <h3> 一键生成小红书打卡海报（无遮挡精排版）</h3>
+        <button class="dock-close" onclick="closeModal()" aria-label="关闭"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--bg);padding:16px;">
         ${pSrc ? `<img src="${pSrc}" style="width:100%;border-radius:12px;display:block;margin-bottom:12px;" />` : `<div style="padding:28px;border:2px dashed var(--border-strong);border-radius:12px;text-align:center;color:var(--text-muted);margin-bottom:12px;">待放入插画：<code>${p.image}</code></div>`}
@@ -1573,15 +1572,15 @@ function renderMatchGame() {
   card.innerHTML = `
     <div class="modal-head">
       <div>
-        <h3>${isPara ? '🔗 雅思真题同义替换连连看（独家创新）' : '🎯 中英速配练习'}</h3>
+        <h3>${isPara ? '雅思真题同义替换连连看（独家创新）' : '中英速配练习'}</h3>
         <p style="font-size:12.5px;color:var(--text-muted);">${isPara ? '把左侧核心词与右侧剑雅高频同义替换词配对！' : '把左侧英文与右侧中文释义快速配对！'} 已匹配 ${modalGame.matched.size}/${modalGame.leftItems.length} · 尝试 ${modalGame.attempts} 次</p>
       </div>
-      <button class="dock-close" onclick="closeModal()">✕</button>
+      <button class="dock-close" onclick="closeModal()" aria-label="关闭"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     ${done ? `
       <div style="text-align:center;padding:30px 10px;">
-        <div style="font-size:42px;">🎉</div>
+        <div style="font-size:15px;font-weight:800;color:var(--primary);letter-spacing:0.08em;">COMPLETE</div>
         <h3 style="margin:10px 0 6px;">太强了！全部配对完成！</h3>
         <p style="color:var(--text-muted);margin-bottom:18px;">累计尝试 ${modalGame.attempts} 次，已自动发放探险积分。</p>
         <button class="btn btn-primary" onclick="initMatchGame('${modalGame.kind}')">再来一局</button>
@@ -1593,7 +1592,7 @@ function renderMatchGame() {
           ${modalGame.leftItems.map(it => `
             <button class="match-item ${modalGame.matched.has(it.id) ? 'matched' : ''} ${modalGame.selLeft === it.id ? 'selected' : ''}"
                     onclick="pickMatch('left', ${it.id}, '${escapeHtml(it.text)}')">
-              🔊 ${escapeHtml(it.text)}
+              <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> ${escapeHtml(it.text)}
             </button>
           `).join("")}
         </div>
@@ -1670,17 +1669,17 @@ function renderFlipMemoryGame() {
   card.innerHTML = `
     <div class="modal-head">
       <div>
-        <h3>🃏 记忆翻牌配对（视觉瞬时记忆训练）</h3>
+        <h3>记忆翻牌配对（视觉瞬时记忆训练）</h3>
         <p style="font-size:12.5px;color:var(--text-muted);">
-          ${isPreview ? `⏱️ 记忆倒计时：<strong>${modalGame.previewSec} 秒</strong>（记住位置！）` : `已配对 ${modalGame.donePairs.size}/6 · 步数 ${modalGame.steps}`}
+          ${isPreview ? `记忆倒计时：<strong>${modalGame.previewSec} 秒</strong>（记住位置！）` : `已配对 ${modalGame.donePairs.size}/6 · 步数 ${modalGame.steps}`}
         </p>
       </div>
-      <button class="dock-close" onclick="closeModal()">✕</button>
+      <button class="dock-close" onclick="closeModal()" aria-label="关闭"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     ${completed ? `
       <div style="text-align:center;padding:28px 10px;">
-        <div style="font-size:40px;">🏆</div>
+        <div style="font-size:15px;font-weight:800;color:var(--primary);letter-spacing:0.08em;">COMPLETE</div>
         <h3 style="margin:8px 0;">挑战成功！仅用 ${modalGame.steps} 步</h3>
         <button class="btn btn-primary" onclick="initFlipMemoryGame()">再玩一局</button>
       </div>
@@ -1691,7 +1690,7 @@ function renderFlipMemoryGame() {
           const isRev = isPreview || modalGame.flipped.includes(i);
           return `
             <button class="flip-tile ${isDone ? 'done' : (isRev ? 'revealed' : '')}" onclick="clickFlipTile(${i})">
-              ${isRev || isDone ? escapeHtml(t.text) : '🌿'}
+              ${isRev || isDone ? escapeHtml(t.text) : '词'}
             </button>
           `;
         }).join("")}
@@ -1744,20 +1743,20 @@ function renderAssetsView() {
   return `
     <div class="section-head">
       <div>
-        <h1 class="section-title" style="font-size:23px;">🖼️ 第一章配图槽位与分镜控制台（放图即生效）</h1>
+        <h1 class="section-title" style="font-size:23px;"> 第一章配图槽位与分镜控制台（放图即生效）</h1>
         <p style="font-size:13px;color:var(--text-muted);">第 1–10 课故事、锁定释义、同义替换与热区坐标已全部完工；将无字插画按文件名放入 <code>assets/</code> 或直接在此选择本地图即可预览。</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-sm ${state.assetFilter === 'all' ? 'btn-primary' : 'btn-outline'}" onclick="setAssetFilter('all')">全部 (${total})</button>
         <button class="btn btn-sm ${state.assetFilter === 'pending' ? 'btn-primary' : 'btn-outline'}" onclick="setAssetFilter('pending')">待补图 (${pendingCount})</button>
         <button class="btn btn-sm ${state.assetFilter === 'ready' ? 'btn-primary' : 'btn-outline'}" onclick="setAssetFilter('ready')">已就绪 (${readyCount})</button>
-        <button class="btn btn-sm btn-soft" onclick="downloadManifestJson()">⬇ 下载 JSON 清单</button>
+        <button class="btn btn-sm btn-soft" onclick="downloadManifestJson()"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 下载 JSON 清单</button>
       </div>
     </div>
 
     <div class="card" style="padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <div style="font-size:13px;">
-        <strong>📦 已就绪进度：${readyCount} / ${total} 张</strong>
+        <strong>已就绪进度：${readyCount} / ${total} 张</strong>
         <span style="color:var(--text-muted);margin-left:8px;">完整分镜文档见根目录 <code>配图规范与分镜脚本_第一章_1至10课.md</code></span>
       </div>
       <div style="width:220px;height:10px;border-radius:99px;background:var(--bg-subtle);overflow:hidden;">
@@ -1773,7 +1772,7 @@ function renderAssetsView() {
           <div class="card asset-card">
             <div class="asset-thumb">
               ${src ? `<img src="${src}" alt="${escapeHtml(s.title)}" />` : `
-                <div style="font-size:30px;margin-bottom:6px;">🎨</div>
+                <div style="margin-bottom:8px;color:var(--primary);"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div>
                 <div style="font-weight:800;font-size:13px;">${escapeHtml(s.file)}</div>
                 <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">比例 ${s.ratio} · 无字纯绘本</div>
               `}
@@ -1788,9 +1787,9 @@ function renderAssetsView() {
               <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(s.cnBrief)}</div>
               <div class="asset-prompt-box">${escapeHtml(s.prompt)}</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
-                <button class="btn btn-sm btn-primary" onclick="copySlotPrompt('${escJs(s.file)}')">📋 复制提示词</button>
+                <button class="btn btn-sm btn-primary" onclick="copySlotPrompt('${escJs(s.file)}')"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> 复制提示词</button>
                 <label class="btn btn-sm btn-outline" style="cursor:pointer;">
-                  📤 本地预览
+                  <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> 本地预览
                   <input type="file" accept="image/*" style="display:none;" onchange="handleLocalImageUpload('${escJs(s.file)}', this)" />
                 </label>
                 ${s.lesson > 0 ? `<button class="btn btn-sm btn-soft" onclick="openLesson(${s.lesson})">去第${s.lesson}课 →</button>` : ''}
