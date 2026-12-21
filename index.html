@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="mint">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雅思 7000</title>
+  <link rel="stylesheet" href="styles.css?v=20261221c" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Left Sidebar (Imitating GreatGoose's clean rail + upgraded with SRS & Theme Switcher) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand" onclick="navigateTo('course')">
+          <div class="brand-logo">
+            <img src="assets/cover_hero.jpg" alt="雅思 7000 小栗" />
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">雅思 <span>7000</span></div>
+            <div class="brand-sub">60篇情景点读</div>
+          </div>
+        </div>
+
+        <div class="user-card">
+          <div class="user-avatar">学</div>
+          <div class="user-meta">
+            <div class="user-name">学员 <span class="badge-pro">试看体验</span></div>
+            <div class="user-stat">今日积分 <strong id="sidebarPoints">128</strong> · 连续 <strong id="sidebarStreak">5</strong> 天</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="navList">
+          <button class="nav-item" data-view="dashboard" onclick="navigateTo('dashboard')">
+            <span class="nav-icon">📊</span><span>复习驾驶舱</span>
+            <span class="nav-pill" id="navDueBadge">12</span>
+          </button>
+          <button class="nav-item active" data-view="course" onclick="navigateTo('course')">
+            <span class="nav-icon">📚</span><span>课程详情</span>
+          </button>
+          <button class="nav-item" data-view="map" onclick="navigateTo('map')">
+            <span class="nav-icon">🗺️</span><span>60课漫游地图</span>
+            <span class="nav-tag">6章</span>
+          </button>
+          <button class="nav-item" data-view="lesson" onclick="openLesson(state.activeLessonId || 1)">
+            <span class="nav-icon">🎨</span><span>沉浸绘本精读</span>
+            <span class="nav-pill green">免费试看</span>
+          </button>
+          <button class="nav-item" data-view="assets" onclick="navigateTo('assets')">
+            <span class="nav-icon">🖼️</span><span>配图槽位与分镜</span>
+            <span class="nav-pill" id="navAssetsBadge">3/31</span>
+          </button>
+          <button class="nav-item" data-view="wordbank" onclick="navigateTo('wordbank')">
+            <span class="nav-icon">🔍</span><span>7000实词全库</span>
+          </button>
+          <button class="nav-item" data-view="wrongwords" onclick="navigateTo('wrongwords')">
+            <span class="nav-icon">📕</span><span>错词与收藏本</span>
+            <span class="nav-pill rose" id="navWrongBadge">0</span>
+          </button>
+          <button class="nav-item" data-view="gallery" onclick="navigateTo('gallery')">
+            <span class="nav-icon">🦝</span><span>小栗探险图鉴</span>
+          </button>
+          <button class="nav-item" data-view="checkin" onclick="navigateTo('checkin')">
+            <span class="nav-icon">🏆</span><span>打卡与排行榜</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="theme-switcher">
+          <span class="theme-label">护眼皮肤</span>
+          <div class="theme-dots">
+            <button class="theme-dot active" data-theme-btn="mint" title="清雅薄荷" onclick="setTheme('mint')"></button>
+            <button class="theme-dot" data-theme-btn="parchment" title="纸书暖白" onclick="setTheme('parchment')"></button>
+            <button class="theme-dot" data-theme-btn="dark" title="深夜护眼" onclick="setTheme('dark')"></button>
+          </div>
+        </div>
+        <button class="xhs-unlock-side" onclick="openModal('xhsModal')">
+          <span>📕</span> 小红书订单号一键解锁
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Topbar -->
+    <header class="mobile-header">
+      <button class="icon-btn" onclick="toggleSidebar()" aria-label="打开菜单">☰</button>
+      <div class="mobile-brand">雅思 7000</div>
+      <div class="mobile-actions">
+        <button class="chip-btn" onclick="cycleTheme()">🎨 换肤</button>
+      </div>
+    </header>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+    <!-- Main Content Viewport -->
+    <main class="main-viewport" id="mainViewport">
+      <!-- Dynamic Views Rendered by app.js -->
+    </main>
+  </div>
+
+  <!-- Innovation #5: Global Persistent Audio Bar ("磨耳朵随身听", never interrupts across routes) -->
+  <div class="audio-dock hidden" id="audioDock">
+    <div class="audio-dock-left">
+      <div class="audio-pulse" id="audioPulse">🎧</div>
+      <div class="audio-meta">
+        <div class="audio-title" id="audioTitle">第1课 · 峡谷初探 磨耳朵随身听</div>
+        <div class="audio-sub" id="audioSub">就绪 · 支持英/美音切换与3s跟读/6s听写</div>
+      </div>
+    </div>
+    <div class="audio-dock-center">
+      <button class="dock-btn" onclick="audioPrev()" title="上一条">⏮</button>
+      <button class="dock-btn primary" id="audioPlayPauseBtn" onclick="toggleAudioPlay()">▶</button>
+      <button class="dock-btn" onclick="audioNext()" title="下一条">⏭</button>
+    </div>
+    <div class="audio-dock-right">
+      <select class="dock-select" id="audioModeSelect" onchange="updateAudioMode(this.value)">
+        <option value="shadow">跟读模式 (3s间隔)</option>
+        <option value="dictate">听写模式 (6s间隔)</option>
+        <option value="continuous">连播磨耳朵 (1.5s)</option>
+      </select>
+      <button class="dock-pill" id="dockAccentBtn" onclick="toggleAccent()">🇬🇧 英音</button>
+      <button class="dock-pill" id="dockSpeedBtn" onclick="cycleSpeed()">1.0x</button>
+      <button class="dock-close" onclick="closeAudioDock()" title="收起播放器">✕</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Modal Root (Paraphrase Match, CN-EN Match, 20s Flip Memory, XHS Redeem, Poster Export) -->
+  <div class="modal-overlay hidden" id="modalOverlay" onclick="handleModalOverlayClick(event)">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <!-- Data Scripts -->
+  <script src="data/wordbank_all.js?v=20261221c"></script>
+  <script src="data/lesson1_rich.js?v=20261221c"></script>
+  <script src="data/lessons_ch1_part1.js?v=20261221c"></script>
+  <script src="data/lessons_ch1_part2.js?v=20261221c"></script>
+  <script src="data/image_manifest_ch1.js?v=20261221c"></script>
+  <script src="app.js?v=20261221c"></script>
+</body>
+</html>
