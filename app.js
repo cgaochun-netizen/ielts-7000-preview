@@ -1,41 +1,45 @@
 /* =========================================================
-   雅思 7000 · 极简清晰双层学习引擎（目录页 → 单课三板块）
+   雅思 7000 · Airy Storybook 3-Column Learning Engine
+   Directory (6×10) -> Lesson (3-Column Book Spread + Flowing Essay + Vocab)
    Zero Emojis · Thin-Line SVG · Context-Locked IELTS Engine
    ========================================================= */
 
-const STORAGE_KEY = "ielts7000_editorial_v3";
+const STORAGE_KEY = "ielts7000_storybook_v4";
 
 const ICO = {
   book: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+  doc: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
   back: '<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>',
   chevRight: '<svg class="ui-ico" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>',
-  vol: '<svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
-  play: '<svg class="ui-ico" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
-  pause: '<svg class="ui-ico" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
-  stop: '<svg class="ui-ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+  vol: '<svg class="ui-ico sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  play: '<svg class="ui-ico sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+  pause: '<svg class="ui-ico sm" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+  stop: '<svg class="ui-ico sm" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
   lock: '<svg class="ui-ico sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-  search: '<svg class="ui-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
-  mark: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
-  markFill: '<svg class="ui-ico" viewBox="0 0 24 24" style="fill:currentColor;"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  search: '<svg class="ui-ico sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  mark: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  markFill: '<svg class="ui-ico sm" viewBox="0 0 24 24" style="fill:currentColor;"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
   close: '<svg class="ui-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
   img: '<svg class="ui-ico lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>',
-  head: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
-  link: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
-  up: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
-  eye: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
-  eyeOff: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
-  pin: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  head: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+  link: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  up: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+  eye: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+  pin: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
   check: '<svg class="ui-ico sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
-  zap: '<svg class="ui-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-  clock: '<svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-  refresh: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+  zap: '<svg class="ui-ico sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  clock: '<svg class="ui-ico sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  refresh: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+  repeat: '<svg class="ui-ico sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
   copy: '<svg class="ui-ico sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-  layers: '<svg class="ui-ico" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-  pen: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-  grid: '<svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>'
+  layers: '<svg class="ui-ico sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  pen: '<svg class="ui-ico sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  grid: '<svg class="ui-ico sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>'
 };
 
 const CN_NUM = ["", "一", "二", "三", "四", "五", "六"];
+const PASTEL_PALETTE = ["c-coral", "c-sky", "c-amber", "c-mint", "c-violet", "c-teal"];
 
 const DEFAULT_STATE = {
   theme: "mint",
@@ -46,8 +50,9 @@ const DEFAULT_STATE = {
   selectedWord: "altitude",
   showSceneCn: true,
   showHotspots: true,
-  passageMode: "bilingual", // 'bilingual' | 'en_only' | 'mask_words' | 'cloze'
-  vocabFilter: "all", // 'all' | 'core' | 'band7' | 'awl' | 'wrong'
+  passageMode: "en_flow", // 'en_flow' | 'cn_flow' | 'bilingual' | 'mask_words' | 'cloze'
+  storyLoop: false,
+  vocabFilter: "all",
   vocabQuery: "",
   dictationInline: false,
   accent: "en-GB",
@@ -58,24 +63,23 @@ const DEFAULT_STATE = {
 
 let state = loadState();
 
-// Ephemeral UI states (not persisted)
+// Ephemeral UI states
 const localImgOverrides = {};
 const brokenImgSet = new Set();
 const revealedMaskIds = new Set();
-const peekedParaSet = new Set();
 const clozeValues = {};
 const clozeStatus = {};
 let storyPlayState = { active: false, paraIdx: -1 };
 let modalGame = null;
+let studySeconds = 0;
 
 const audioState = {
   playing: false,
-  mode: "shadow", // 'shadow' | 'dictate' | 'continuous'
+  mode: "shadow",
   queue: [],
   idx: 0,
   timer: null,
   countdownTimer: null,
-  remainingSec: 0,
   peekDictate: false
 };
 
@@ -83,8 +87,7 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
-    const parsed = JSON.parse(raw);
-    return { ...structuredClone(DEFAULT_STATE), ...parsed };
+    return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
   } catch {
     return structuredClone(DEFAULT_STATE);
   }
@@ -111,7 +114,7 @@ function showToast(msg) {
   el.className = "toast";
   el.textContent = msg;
   box.appendChild(el);
-  setTimeout(() => el.remove(), 2400);
+  setTimeout(() => el.remove(), 2200);
 }
 
 function setTheme(t) {
@@ -121,20 +124,29 @@ function setTheme(t) {
   render();
 }
 
-/* ===== Subtle Topographic Pattern SVG for Pending 4:3 Art Slots (Zero 404s) ===== */
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function wordColorClass(idx) {
+  return PASTEL_PALETTE[idx % PASTEL_PALETTE.length];
+}
+
 function makeEditorialPatternSvg(seed) {
   const shift = ((seed || 1) * 19) % 40;
   return `
     <svg class="tile-pattern" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <pattern id="grid_${seed}" width="32" height="32" patternUnits="userSpaceOnUse">
-          <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.22"/>
+          <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.20"/>
         </pattern>
       </defs>
       <rect width="400" height="300" fill="url(#grid_${seed})" color="var(--primary)"/>
-      <path d="M-20 ${210 + (shift % 22)} Q 90 ${140 - (shift % 18)}, 195 ${195 + (shift % 16)} T 420 ${160 + (shift % 20)}" fill="none" stroke="var(--primary)" stroke-width="1.4" opacity="0.26"/>
-      <path d="M-20 ${245 + (shift % 14)} Q 115 ${185 - (shift % 14)}, 225 ${230 + (shift % 12)} T 420 ${205 + (shift % 14)}" fill="none" stroke="var(--primary)" stroke-width="1" opacity="0.18"/>
-      <circle cx="${315 - (shift % 35)}" cy="${64 + (shift % 24)}" r="${30 + (shift % 12)}" fill="none" stroke="var(--primary)" stroke-width="1.1" opacity="0.18"/>
+      <path d="M-20 ${210 + (shift % 22)} Q 90 ${140 - (shift % 18)}, 195 ${195 + (shift % 16)} T 420 ${160 + (shift % 20)}" fill="none" stroke="var(--primary)" stroke-width="1.3" opacity="0.24"/>
+      <path d="M-20 ${245 + (shift % 14)} Q 115 ${185 - (shift % 14)}, 225 ${230 + (shift % 12)} T 420 ${205 + (shift % 14)}" fill="none" stroke="var(--primary)" stroke-width="1" opacity="0.16"/>
+      <circle cx="${315 - (shift % 35)}" cy="${64 + (shift % 24)}" r="${28 + (shift % 12)}" fill="none" stroke="var(--primary)" stroke-width="1" opacity="0.16"/>
     </svg>
   `;
 }
@@ -160,12 +172,17 @@ function speakText(text, onEnd) {
   window.speechSynthesis.speak(u);
 }
 
-function toggleAccent() {
-  state.accent = state.accent === "en-GB" ? "en-US" : "en-GB";
+function setAccent(acc) {
+  if (state.accent === acc) return;
+  state.accent = acc;
   saveState();
   updateAudioDockAccentUI();
   render();
-  showToast(state.accent === "en-GB" ? "已切换：英式发音 (UK)" : "已切换：美式发音 (US)");
+  showToast(acc === "en-GB" ? "已切换：英式发音 (UK)" : "已切换：美式发音 (US)");
+}
+
+function toggleAccent() {
+  setAccent(state.accent === "en-GB" ? "en-US" : "en-GB");
 }
 
 function cycleSpeed() {
@@ -173,7 +190,7 @@ function cycleSpeed() {
   state.speed = arr[(arr.indexOf(state.speed) + 1) % arr.length];
   saveState();
   render();
-  showToast(`语速已调整为 ${state.speed.toFixed(1)}x`);
+  showToast(`朗读倍速：${state.speed.toFixed(1)}x`);
 }
 
 function updateAudioDockAccentUI() {
@@ -181,30 +198,23 @@ function updateAudioDockAccentUI() {
   if (btn) btn.textContent = state.accent === "en-GB" ? "UK" : "US";
 }
 
-/* ===== Floating Audio Dock (Ear-Training Mini-Bar) ===== */
+/* ===== Floating Audio Dock ===== */
 function startAudioDock(lessonId, mode = "shadow", source = "lesson") {
   stopFullStory(true);
   let queue = [];
   if (source === "wrong" && state.wrongWords.length) {
-    queue = state.wrongWords.map(w => {
-      const info = findWordInfo(w);
-      return { word: w, meaning: info.meaning };
-    });
+    queue = state.wrongWords.map(w => ({ word: w, meaning: findWordInfo(w).meaning }));
   } else {
     const lesson = getLesson(lessonId);
     const rich = getRichLesson(lessonId);
     if (rich) {
-      const coreWords = Object.values(rich.lexicon);
-      queue = coreWords.map(e => ({ word: e.word, meaning: e.contextMeaning }));
+      queue = Object.values(rich.lexicon).map(e => ({ word: e.word, meaning: e.contextMeaning }));
     } else {
       const words = lesson.words && lesson.words.length ? lesson.words : getLesson(1).words;
       queue = words.map(w => ({ word: w[1], meaning: w[2] }));
     }
   }
-  if (!queue.length) {
-    showToast("当前暂无可朗读词汇");
-    return;
-  }
+  if (!queue.length) { showToast("暂无可朗读词汇"); return; }
   audioState.queue = queue;
   audioState.idx = 0;
   audioState.mode = mode;
@@ -219,8 +229,7 @@ function startAudioDock(lessonId, mode = "shadow", source = "lesson") {
 function clearAudioTimers() {
   clearTimeout(audioState.timer);
   clearInterval(audioState.countdownTimer);
-  const cd = document.getElementById("audioCountdown");
-  if (cd) cd.classList.add("hidden");
+  document.getElementById("audioCountdown")?.classList.add("hidden");
 }
 
 function playAudioStep() {
@@ -244,7 +253,7 @@ function playAudioStep() {
   const isDictate = audioState.mode === "dictate";
 
   if (badgeEl) badgeEl.textContent = `${audioState.idx + 1} / ${audioState.queue.length}`;
-  if (titleEl) titleEl.textContent = isDictate && !audioState.peekDictate ? "听写中（点击下方查看拼写）" : it.word;
+  if (titleEl) titleEl.textContent = isDictate && !audioState.peekDictate ? "听写中（点击释义查看拼写）" : it.word;
   if (subEl) {
     subEl.textContent = isDictate && !audioState.peekDictate
       ? `中文提示：${it.meaning.replace(/（本课语境：.*?）/, "")}`
@@ -252,7 +261,7 @@ function playAudioStep() {
     subEl.style.cursor = isDictate ? "pointer" : "default";
     subEl.onclick = isDictate ? () => {
       audioState.peekDictate = !audioState.peekDictate;
-      if (titleEl) titleEl.textContent = audioState.peekDictate ? it.word : "听写中（点击下方查看拼写）";
+      if (titleEl) titleEl.textContent = audioState.peekDictate ? it.word : "听写中（点击释义查看拼写）";
     } : null;
   }
 
@@ -260,7 +269,7 @@ function playAudioStep() {
   if (pulse) pulse.classList.add("playing");
 
   const gapMs = audioState.mode === "dictate" ? 6000 : audioState.mode === "shadow" ? 3000 : 1500;
-  const label = audioState.mode === "dictate" ? "听写倒计时" : audioState.mode === "shadow" ? "跟读倒计时" : "即将切词";
+  const label = audioState.mode === "dictate" ? "听写" : audioState.mode === "shadow" ? "跟读" : "连播";
 
   speakText(it.word, () => {
     if (!audioState.playing) return;
@@ -287,9 +296,8 @@ function playAudioStep() {
 
 function toggleAudioPlay() {
   audioState.playing = !audioState.playing;
-  if (audioState.playing) {
-    playAudioStep();
-  } else {
+  if (audioState.playing) playAudioStep();
+  else {
     clearAudioTimers();
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     document.getElementById("audioPlayPauseBtn").innerHTML = ICO.play;
@@ -348,14 +356,12 @@ function getLessonManifestSlots(lessonId) {
   return list.filter(s => s.lesson === lessonId);
 }
 
-// Zero-404 guaranteed image resolver
 function resolveImg(path) {
   if (!path) return null;
   if (localImgOverrides[path]) return localImgOverrides[path];
   const base = path.split("/").pop();
   if (localImgOverrides[base]) return localImgOverrides[base];
   if (brokenImgSet.has(path)) return null;
-
   const slot = getManifestSlot(path);
   if (slot && slot.exists === true) return path;
   if (path === "assets/lesson1_scene1.jpg"
@@ -384,19 +390,11 @@ function findWordInfo(word) {
       if (k.toLowerCase() === lw) {
         const e = rich.lexicon[k];
         return {
-          word: e.word,
-          pos: e.pos,
-          ipaUk: e.ipaUk,
-          ipaUs: e.ipaUs,
-          band: e.band,
-          awl: e.awl,
-          meaning: e.contextMeaning,
-          extra: e.extraMeanings,
-          paraphrases: e.paraphrases || [],
-          collocations: e.collocations || [],
-          exampleEn: e.exampleEn,
-          exampleCn: e.exampleCn,
-          isRich: true
+          word: e.word, pos: e.pos, ipaUk: e.ipaUk, ipaUs: e.ipaUs,
+          band: e.band, awl: e.awl, skills: e.skills || [],
+          meaning: e.contextMeaning, extra: e.extraMeanings,
+          paraphrases: e.paraphrases || [], collocations: e.collocations || [],
+          exampleEn: e.exampleEn, exampleCn: e.exampleCn, isRich: true
         };
       }
     }
@@ -405,38 +403,33 @@ function findWordInfo(word) {
     for (const r of l.words || []) {
       if (r[1].toLowerCase() === lw) {
         return {
-          word: r[1],
-          pos: "",
-          ipaUk: "",
-          ipaUs: "",
-          band: r[3],
-          awl: r[4] === 1,
-          meaning: r[2],
-          extra: "",
-          paraphrases: [],
-          collocations: [],
-          exampleEn: "",
-          exampleCn: "",
-          isRich: false
+          word: r[1], pos: "", ipaUk: "", ipaUs: "",
+          band: r[3], awl: r[4] === 1, skills: [],
+          meaning: r[2], extra: "", paraphrases: [], collocations: [],
+          exampleEn: "", exampleCn: "", isRich: false
         };
       }
     }
   }
   return {
-    word,
-    pos: "",
-    ipaUk: "",
-    ipaUs: "",
-    band: "Band 7.0",
-    awl: false,
-    meaning: "本课重点词汇",
-    extra: "",
-    paraphrases: [],
-    collocations: [],
-    exampleEn: "",
-    exampleCn: "",
-    isRich: false
+    word, pos: "", ipaUk: "", ipaUs: "", band: "Band 7.0", awl: false,
+    skills: [], meaning: "本课重点词汇", extra: "", paraphrases: [],
+    collocations: [], exampleEn: "", exampleCn: "", isRich: false
   };
+}
+
+function matchFeaturedWord(clean, featuredWords) {
+  if (!clean) return null;
+  for (const fw of featuredWords) {
+    const f = fw.toLowerCase();
+    if (clean === f || clean === f + "s" || clean === f + "es" || clean === f + "ed" || clean === f + "d" || clean === f + "ing") {
+      return fw;
+    }
+    if (f.length >= 5 && clean.startsWith(f.slice(0, f.length - 1)) && clean.length <= f.length + 6) {
+      return fw;
+    }
+  }
+  return null;
 }
 
 /* ===== Navigation ===== */
@@ -464,7 +457,6 @@ function openLesson(id) {
   state.vocabFilter = "all";
   state.vocabQuery = "";
   revealedMaskIds.clear();
-  peekedParaSet.clear();
   Object.keys(clozeValues).forEach(k => delete clozeValues[k]);
   Object.keys(clozeStatus).forEach(k => delete clozeStatus[k]);
 
@@ -489,7 +481,6 @@ function toggleLessonDone(id) {
   render();
 }
 
-/* ===== Topbar Theme Dots Helper ===== */
 function renderThemeDots() {
   return `
     <div class="theme-dots" role="group" aria-label="护眼配色切换">
@@ -514,12 +505,7 @@ function render() {
 function renderDirectoryView() {
   const chapters = [1, 2, 3, 4, 5, 6].map(n => {
     const items = window.IELTS7000_LESSONS.filter(l => l.chapter === n);
-    return {
-      num: n,
-      name: items[0].chapterName,
-      items,
-      wordTotal: items.reduce((s, l) => s + l.wordCount, 0)
-    };
+    return { num: n, name: items[0].chapterName, items, wordTotal: items.reduce((s, l) => s + l.wordCount, 0) };
   });
   const active = chapters.find(c => c.num === state.activeChapter) || chapters[0];
   const doneCnt = state.completedLessons.length;
@@ -545,7 +531,7 @@ function renderDirectoryView() {
           <span class="badge-count">${state.wrongWords.length}</span>
         </button>
         <div class="progress-pill" title="全书学习进度">
-          <span>${doneCnt}/60 课</span>
+          <span>${doneCnt}/60</span>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
           <span>${pct}%</span>
         </div>
@@ -568,10 +554,7 @@ function renderDirectoryView() {
                 <div class="chapter-num">0${ch.num}</div>
                 <div class="chapter-info">
                   <div class="chapter-title">第${CN_NUM[ch.num]}章 · ${esc(ch.name)}</div>
-                  <div class="chapter-sub">
-                    <span>${chDone}/10 课</span>
-                    <span>${ch.wordTotal} 词</span>
-                  </div>
+                  <div class="chapter-sub"><span>${chDone}/10 课</span><span>${ch.wordTotal} 词</span></div>
                   <div class="chapter-mini-bar"><div class="chapter-mini-fill" style="width:${chPct}%"></div></div>
                 </div>
               </button>
@@ -649,7 +632,7 @@ function selectChapter(num) {
 }
 
 /* =========================================================
-   VIEW 2: Focused Single-Lesson Page (Strictly 3 Sections)
+   VIEW 2: Airy Centered Single-Lesson Page (Exact Competitor Rhythm)
    ========================================================= */
 function renderLessonView() {
   const lesson = getLesson(state.activeLessonId);
@@ -659,159 +642,121 @@ function renderLessonView() {
   return `
     <header class="topbar topbar-lesson">
       <div class="topbar-left">
-        <button class="back-link" onclick="openDirectory()">${ICO.back} 目录</button>
+        <button class="back-link" onclick="openDirectory()">${ICO.back} 返回</button>
         <div class="topbar-title-wrap">
-          <span class="topbar-title">第 ${lesson.lesson} 课 · ${esc(lesson.titleCn)}</span>
-          <span class="topbar-sub">${esc(lesson.theme)} · ${lesson.wordCount} 实词</span>
+          <span class="topbar-title">${esc(rich ? rich.titleCn : lesson.titleCn)}</span>
+          <span class="topbar-sub">第 ${lesson.lesson} 课 · ${esc(lesson.theme)}</span>
         </div>
       </div>
 
       <div class="topbar-right">
-        <button class="btn btn-sm btn-outline tabular" onclick="toggleAccent()" title="切换英音/美音">${state.accent === 'en-GB' ? 'UK<span class="btn-label-hide"> 英音</span>' : 'US<span class="btn-label-hide"> 美音</span>'}</button>
-        <button class="btn btn-sm btn-outline tabular" onclick="cycleSpeed()" title="切换朗读语速">${state.speed.toFixed(1)}x</button>
+        <div class="timer-pill" title="本次专注学习计时">
+          ${ICO.clock} <span id="studyTimerDisplay">${formatMMSS(studySeconds)}</span>
+        </div>
         <button class="btn btn-sm btn-soft" onclick="openModal('sprintModal')" title="3分钟错词与核心词快刷">
-          ${ICO.zap}<span class="btn-label-hide"> 快刷</span>
-        </button>
-        <button class="btn btn-sm btn-primary" onclick="startAudioDock(${lesson.lesson}, 'shadow')">
-          ${ICO.head}<span class="btn-label-hide"> 磨耳朵</span>
+          ${ICO.zap}<span class="btn-label-hide"> 3分钟快刷</span>
         </button>
         ${renderThemeDots()}
       </div>
     </header>
 
     <main class="lesson-wrap view-fade">
-      ${rich ? renderReaderSection(rich, lesson, done) : renderPlaceholderReaderSection(lesson, done)}
+      <div class="lesson-stage-bar">
+        <div class="lesson-en-sub">${esc(rich ? rich.titleEn : lesson.titleEn)}</div>
+        <div class="audio-pill-strip">
+          <div class="accent-seg" role="group" aria-label="英美发音切换">
+            <button class="${state.accent === 'en-GB' ? 'active' : ''}" onclick="setAccent('en-GB')">英音</button>
+            <button class="${state.accent === 'en-US' ? 'active' : ''}" onclick="setAccent('en-US')">美音</button>
+          </div>
+          ${rich ? `
+            <button class="pill-ctrl primary" onclick="toggleFullStory()">
+              ${storyPlayState.active ? ICO.stop : ICO.play} ${storyPlayState.active ? '停止连读' : '整段连读'}
+            </button>
+          ` : ""}
+          <button class="pill-ctrl tabular" onclick="cycleSpeed()" title="切换倍速">${state.speed.toFixed(1)}x</button>
+          <button class="pill-ctrl" onclick="startAudioDock(${lesson.lesson}, 'shadow')">${ICO.head} 磨耳朵</button>
+        </div>
+      </div>
+
+      ${rich ? renderBookSpreadSection(rich, lesson, done) : renderPlaceholderReaderSection(lesson, done)}
       ${rich ? renderPassageSection(rich) : ""}
       ${renderVocabSection(lesson, rich)}
     </main>
   `;
 }
 
-/* ===== Section 1 (Rich): Illustrated Tap-to-Read Zone ===== */
-function renderReaderSection(rich, lesson, done) {
+/* ===== SECTION 1: 3-Column Storybook Spread ===== */
+function renderBookSpreadSection(rich, lesson, done) {
   const page = rich.pages[state.pageIdx] || rich.pages[0];
   const activeKey = page.featuredWords.includes(state.selectedWord) ? state.selectedWord : page.featuredWords[0];
+  const activeIdx = Math.max(0, page.featuredWords.indexOf(activeKey));
+  const activeColor = wordColorClass(activeIdx);
   const activeEntry = rich.lexicon[activeKey] || findWordInfo(activeKey);
   const imgSrc = resolveImg(page.image);
   const isOverridden = Boolean(localImgOverrides[page.image] || localImgOverrides[page.image.split("/").pop()]);
   const inWrong = state.wrongWords.includes(activeKey);
 
-  // Tokenize English sentence: highlight core words + make every word clickable
-  let enHtml = renderInteractiveSentence(page.sentenceEn, page.featuredWords, activeKey);
+  // Build color map for current page words
+  const colorMap = {};
+  page.featuredWords.forEach((fw, i) => { colorMap[fw] = wordColorClass(i); });
+
+  const enHtml = renderColoredSentence(page.sentenceEn, page.featuredWords, colorMap, activeKey, "selectWord");
 
   return `
-    <section class="panel" aria-label="图文点读区">
-      <div class="panel-head">
-        <div class="panel-title-group">
-          <span class="sec-num">01</span>
-          <h1 class="panel-title">图文点读</h1>
-          <span class="chip green">第 ${state.pageIdx + 1} / ${rich.pages.length} 幕 · ${esc(page.sceneTitle)}</span>
-        </div>
-        <div class="panel-tools">
-          <button class="btn btn-sm btn-outline" onclick="toggleSceneCn()">
-            ${state.showSceneCn ? ICO.eye : ICO.eyeOff} ${state.showSceneCn ? '隐藏中文' : '显示中文'}
-          </button>
-          <button class="btn btn-sm btn-outline" onclick="toggleHotspots()">
-            ${ICO.pin} ${state.showHotspots ? '隐藏热区' : '显示热区'}
-          </button>
-          <button class="btn btn-sm btn-soft" onclick="speakText('${escJs(page.sentenceEn)}')">
-            ${ICO.vol} 朗读本句
-          </button>
-        </div>
-      </div>
+    <section class="book-card" aria-label="图文点读区">
+      <div class="book-spread">
+        <!-- Column 1: 本页原文 + 句子语法解析 -->
+        <div class="book-col col-original">
+          <div class="col-head">
+            <div>
+              <div class="col-title">本页原文</div>
+              <div class="col-sub">第 ${state.pageIdx + 1} / ${rich.pages.length} 页</div>
+            </div>
+            <button class="micro-link" onclick="toggleSceneCn()">
+              ${state.showSceneCn ? ICO.eye : ICO.eyeOff} ${state.showSceneCn ? '隐中文' : '显中文'}
+            </button>
+          </div>
 
-      <div class="reader-split">
-        <!-- Left Column: Sentence + Core Word Strip + Context-Locked Deep-Dive Card -->
-        <div class="reader-left">
-          <div class="sentence-card">
-            <div class="sentence-en">${enHtml}</div>
-            <div class="sentence-cn ${state.showSceneCn ? '' : 'masked'}"
-                 onclick="${state.showSceneCn ? '' : 'toggleSceneCn()'}"
-                 title="${state.showSceneCn ? '' : '点击显示中文译文'}">
-              ${esc(page.sentenceCn)}
+          <div class="orig-en">
+            ${enHtml}
+            <button class="inline-speak-btn" onclick="speakText('${escJs(page.sentenceEn)}')" aria-label="朗读本句" title="朗读本句">${ICO.vol}</button>
+          </div>
+
+          <div class="orig-cn ${state.showSceneCn ? '' : 'masked'}"
+               onclick="${state.showSceneCn ? '' : 'toggleSceneCn()'}"
+               title="${state.showSceneCn ? '' : '点击显示译文'}">
+            ${esc(page.sentenceCn)}
+          </div>
+
+          ${page.grammar ? `
+            <div class="grammar-box">
+              <div class="grammar-head">${ICO.doc} 句子语法解析</div>
+              <div class="grammar-formula">${esc(page.grammar.formula)}</div>
+              ${page.grammar.items.map(g => `
+                <div class="grammar-item">
+                  <div class="grammar-item-title">${esc(g.title)}</div>
+                  <div class="grammar-item-desc">${esc(g.desc)}</div>
+                  <div class="grammar-item-quote">${esc(g.quote)}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+
+        <!-- Column 2: Pure 4:3 Storybook Illustration + Context-Locked IELTS Deep-Dive -->
+        <div class="book-col col-canvas">
+          <div class="plate-bar">
+            <span class="plate-title">${esc(page.sceneLabel || page.sceneTitle)}</span>
+            <div class="plate-tools">
+              <button class="micro-link" onclick="toggleHotspots()">${ICO.pin} ${state.showHotspots ? '隐热区' : '显热区'}</button>
+              ${isOverridden ? `<button class="micro-link" onclick="clearLocalImg('${escJs(page.image)}')">恢复原图</button>` : ""}
+              <label class="micro-link">
+                ${ICO.up} 换图
+                <input type="file" accept="image/*" style="display:none;" onchange="uploadPreview('${escJs(page.image)}', this)" />
+              </label>
             </div>
           </div>
 
-          <div class="kw-strip" role="tablist" aria-label="本幕核心词汇">
-            ${page.featuredWords.map(fw => {
-              const marked = state.wrongWords.includes(fw);
-              return `
-                <button class="kw-pill ${fw === activeKey ? 'active' : ''}"
-                        role="tab"
-                        aria-selected="${fw === activeKey ? 'true' : 'false'}"
-                        onclick="selectWord('${escJs(fw)}')">
-                  <span>${esc(fw)}</span>
-                  ${marked ? '<span class="kw-pill-dot" title="已在错词本"></span>' : ''}
-                </button>
-              `;
-            }).join("")}
-          </div>
-
-          <!-- Context-Locked IELTS Word Deep-Dive Card -->
-          <div class="word-focus-card">
-            <div class="wf-head">
-              <div>
-                <div class="wf-word-line">
-                  <span class="wf-word">${esc(activeEntry.word)}</span>
-                  ${activeEntry.pos ? `<span class="wf-pos">${esc(activeEntry.pos)}</span>` : ""}
-                  <span class="wf-ipa">${esc(state.accent === "en-GB" ? (activeEntry.ipaUk || "") : (activeEntry.ipaUs || ""))}</span>
-                </div>
-                <div class="wf-tags">
-                  <span class="chip amber">${esc(activeEntry.band || "Band 7.0")}</span>
-                  ${activeEntry.awl ? '<span class="chip violet">AWL 学术核心</span>' : ""}
-                  ${(activeEntry.skills || []).map(sk => `<span class="chip">${esc(sk)}</span>`).join("")}
-                </div>
-              </div>
-              <div class="wf-actions">
-                <button class="btn btn-sm btn-soft" onclick="speakText('${escJs(activeEntry.word)}')">${ICO.vol} 发音</button>
-                <button class="btn btn-sm ${inWrong ? 'btn-primary' : 'btn-outline'}" onclick="toggleWrong('${escJs(activeKey)}')">
-                  ${inWrong ? ICO.markFill : ICO.mark} ${inWrong ? '已加错词' : '加入错词'}
-                </button>
-              </div>
-            </div>
-
-            <div class="wf-context-box">
-              <div class="wf-context-label">${ICO.pin} 本课语境锁定释义</div>
-              <div class="wf-context-text">${esc(activeEntry.contextMeaning || activeEntry.meaning)}</div>
-              ${activeEntry.extraMeanings ? `<div class="wf-extra">${esc(activeEntry.extraMeanings)}</div>` : ""}
-            </div>
-
-            ${activeEntry.paraphrases?.length ? `
-              <div class="wf-row-block">
-                <div class="wf-row-label violet">${ICO.link} 雅思真题同义替换链（点击发音）</div>
-                <div class="wf-chip-list">
-                  ${activeEntry.paraphrases.map(p => `
-                    <button class="speak-chip para" onclick="speakText('${escJs(p)}')">${ICO.vol} ${esc(p)}</button>
-                  `).join("")}
-                </div>
-              </div>
-            ` : ""}
-
-            ${activeEntry.collocations?.length ? `
-              <div class="wf-row-block">
-                <div class="wf-row-label amber">${ICO.layers} 高频雅思词伙搭配</div>
-                <div class="wf-chip-list">
-                  ${activeEntry.collocations.map(c => `
-                    <button class="speak-chip colloc" onclick="speakText('${escJs(c)}')">${esc(c)}</button>
-                  `).join("")}
-                </div>
-              </div>
-            ` : ""}
-
-            ${activeEntry.exampleEn ? `
-              <div class="wf-example">
-                <div>
-                  <div class="wf-ex-en">${esc(activeEntry.exampleEn)}</div>
-                  <div class="wf-ex-cn">${esc(activeEntry.exampleCn)}</div>
-                </div>
-                <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(activeEntry.exampleEn)}')" aria-label="朗读例句">${ICO.vol}</button>
-              </div>
-            ` : ""}
-          </div>
-        </div>
-
-        <!-- Right Column: Clean 4:3 Text-Free Artwork + Drag-and-Drop + Hotspots -->
-        <div class="art-column">
           <div class="art-stage"
                id="artStage"
                ondragover="onArtDragOver(event)"
@@ -819,7 +764,7 @@ function renderReaderSection(rich, lesson, done) {
                ondrop="onArtDrop(event, '${escJs(page.image)}')">
             <div class="art-drop-overlay">
               ${ICO.up}
-              <span>松手即可预览本幕 4:3 插画并同步热区</span>
+              <span>松手预览 4:3 插画并同步热区</span>
             </div>
             ${imgSrc ? `
               <img src="${imgSrc}" alt="${esc(page.sceneTitle)}" onerror="handleImgError(this,'${escJs(page.image)}')" />
@@ -833,47 +778,112 @@ function renderReaderSection(rich, lesson, done) {
             ` : renderArtEmptyInner(page.image, page.sceneTitle, lesson.lesson)}
           </div>
 
-          <div class="art-caption-bar">
-            <span>${isOverridden ? '已加载本地预览图（热区已自动联动）' : '纯无字 4:3 插画 · 点击画面热区或左侧高亮词即时点读'}</span>
-            <div class="art-caption-actions">
-              ${isOverridden ? `<button class="text-action" onclick="clearLocalImg('${escJs(page.image)}')">恢复默认图</button>` : ""}
-              <label class="text-action">
-                ${ICO.up} 拖入 / 替换预览图
-                <input type="file" accept="image/*" style="display:none;" onchange="uploadPreview('${escJs(page.image)}', this)" />
-              </label>
-              <label class="text-action" title="可一次多选 lessonX_sceneY.jpg 按文件名自动配对">
-                批量导图
-                <input type="file" accept="image/*" multiple style="display:none;" onchange="batchUploadPreview(this)" />
-              </label>
+          <!-- Context-Locked IELTS Deep-Dive Card synced to active pastel card -->
+          <div class="focus-dive ${activeColor}">
+            <div class="fd-head">
+              <div>
+                <div class="fd-word-row">
+                  <span class="fd-word">${esc(activeEntry.word)}</span>
+                  ${activeEntry.pos ? `<span class="fd-pos">${esc(activeEntry.pos)}</span>` : ""}
+                  <span class="fd-ipa">${esc(state.accent === "en-GB" ? (activeEntry.ipaUk || "") : (activeEntry.ipaUs || ""))}</span>
+                </div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
+                  <span class="chip green">本课语境锁定</span>
+                  <span class="chip amber">${esc(activeEntry.band || "Band 7.0")}</span>
+                  ${activeEntry.awl ? '<span class="chip violet">AWL</span>' : ""}
+                </div>
+              </div>
+              <div style="display:flex;gap:5px;flex-shrink:0;">
+                <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(activeEntry.word)}')" aria-label="发音">${ICO.vol}</button>
+                <button class="btn btn-xs ${inWrong ? 'btn-primary' : 'btn-outline'}" onclick="toggleWrong('${escJs(activeKey)}')">
+                  ${inWrong ? ICO.markFill : ICO.mark} ${inWrong ? '已加' : '错词'}
+                </button>
+              </div>
             </div>
+
+            <div class="fd-context">${esc(activeEntry.contextMeaning || activeEntry.meaning)}</div>
+            ${activeEntry.extraMeanings ? `<div class="fd-extra">${esc(activeEntry.extraMeanings)}</div>` : ""}
+
+            ${activeEntry.paraphrases?.length ? `
+              <div class="fd-chips-row">
+                <span class="fd-mini-lbl violet">同义替换</span>
+                ${activeEntry.paraphrases.map(p => `<button class="speak-chip para" onclick="speakText('${escJs(p)}')">${esc(p)}</button>`).join("")}
+              </div>
+            ` : ""}
+
+            ${activeEntry.collocations?.length ? `
+              <div class="fd-chips-row">
+                <span class="fd-mini-lbl">高频词伙</span>
+                ${activeEntry.collocations.slice(0, 3).map(c => `<button class="speak-chip colloc" onclick="speakText('${escJs(c)}')">${esc(c)}</button>`).join("")}
+              </div>
+            ` : ""}
+
+            ${activeEntry.exampleEn ? `
+              <div class="fd-example">
+                <div>
+                  <div class="fd-ex-en">${esc(activeEntry.exampleEn)}</div>
+                  <div class="fd-ex-cn">${esc(activeEntry.exampleCn)}</div>
+                </div>
+                <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(activeEntry.exampleEn)}')" aria-label="朗读例句">${ICO.vol}</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+
+        <!-- Column 3: 重点单词 · Pastel Color-Coded Cards -->
+        <div class="book-col col-words">
+          <div class="col-head">
+            <div>
+              <div class="col-title">重点单词</div>
+              <div class="col-sub">第 ${state.pageIdx + 1} / ${rich.pages.length} 页 · 共 ${page.featuredWords.length} 词</div>
+            </div>
+            <label class="micro-link" title="一次多选本地配图按文件名批量预览">
+              ${ICO.up} 批量导图
+              <input type="file" accept="image/*" multiple style="display:none;" onchange="batchUploadPreview(this)" />
+            </label>
+          </div>
+
+          <div class="pastel-grid">
+            ${page.featuredWords.map((fw, idx) => {
+              const e = rich.lexicon[fw] || findWordInfo(fw);
+              const cc = wordColorClass(idx);
+              const ipa = state.accent === "en-GB" ? (e.ipaUk || "") : (e.ipaUs || "");
+              const shortCn = (e.contextMeaning || e.meaning || "").replace(/（.*?）/g, "");
+              return `
+                <button class="pastel-card ${cc} ${fw === activeKey ? 'active' : ''}" onclick="selectWord('${escJs(fw)}')">
+                  <div class="pc-top">
+                    <span class="pc-badge">${esc(e.pos || "core")}</span>
+                    <span class="pc-vol">${ICO.vol}</span>
+                  </div>
+                  <div class="pc-word">${esc(e.word)}</div>
+                  ${ipa ? `<div class="pc-ipa">${esc(ipa)}</div>` : ""}
+                  <div class="pc-meaning">${esc(shortCn)}</div>
+                  ${e.paraphrases?.length ? `<div class="pc-para-hint">≈ ${esc(e.paraphrases[0])}</div>` : ""}
+                </button>
+              `;
+            }).join("")}
           </div>
         </div>
       </div>
 
-      <div class="pager-bar">
-        <button class="btn btn-sm btn-outline" ${state.pageIdx <= 0 ? 'disabled' : ''} onclick="stepPage(-1)">
-          ${ICO.back} 上一幕
-        </button>
-
+      <!-- Bottom Centered Sleek Dot Pager -->
+      <div class="book-pager">
+        <div class="pager-side-meta">键盘 ← / → 翻页</div>
         <div class="pager-center">
-          <div class="pager-dots" aria-label="场景页码">
+          <button class="pager-arrow" ${state.pageIdx <= 0 ? 'disabled' : ''} onclick="stepPage(-1)" aria-label="上一页">${ICO.back}</button>
+          <div class="dot-track" role="tablist" aria-label="页面导航">
             ${rich.pages.map((p, i) => `
-              <button class="p-dot ${i === state.pageIdx ? 'active' : ''}"
-                      title="${esc(p.sceneTitle)}"
-                      onclick="goPage(${i})">${i + 1}</button>
+              <button class="dot-pip ${i === state.pageIdx ? 'active' : ''}"
+                      title="第 ${i + 1} 页 · ${esc(p.sceneTitle)}"
+                      aria-label="第 ${i + 1} 页"
+                      onclick="goPage(${i})"></button>
             `).join("")}
           </div>
-          <span class="kbd-hint">键盘 ← / → 翻页</span>
+          <button class="pager-arrow" ${state.pageIdx >= rich.pages.length - 1 ? 'disabled' : ''} onclick="stepPage(1)" aria-label="下一页">${ICO.chevRight}</button>
         </div>
-
-        <div style="display:flex;align-items:center;gap:8px;">
-          ${state.pageIdx >= rich.pages.length - 1 ? `
-            <button class="btn btn-sm ${done ? 'btn-soft' : 'btn-outline'}" onclick="toggleLessonDone(${lesson.lesson})">
-              ${ICO.check} ${done ? '已完成本课' : '标记本课已学'}
-            </button>
-          ` : ""}
-          <button class="btn btn-sm btn-primary" ${state.pageIdx >= rich.pages.length - 1 ? 'disabled' : ''} onclick="stepPage(1)">
-            下一幕 ${ICO.chevRight}
+        <div class="pager-side-right">
+          <button class="btn btn-xs ${done ? 'btn-soft' : 'btn-outline'}" onclick="toggleLessonDone(${lesson.lesson})">
+            ${ICO.check} ${done ? '已学' : '打卡'}
           </button>
         </div>
       </div>
@@ -881,7 +891,7 @@ function renderReaderSection(rich, lesson, done) {
   `;
 }
 
-/* ===== Section 1 (For Lessons 2-60 without Rich Script Yet, Still Drop-In Ready) ===== */
+/* ===== Section 1 (For Lessons 2-60 Drop-In Placeholder) ===== */
 function renderPlaceholderReaderSection(lesson, done) {
   const slots = getLessonManifestSlots(lesson.lesson);
   const sceneIdx = Math.min(state.pageIdx, Math.max(0, (slots.length || 3) - 1));
@@ -891,71 +901,42 @@ function renderPlaceholderReaderSection(lesson, done) {
   const imgSrc = resolveImg(imgPath);
 
   return `
-    <section class="panel" aria-label="图文配图预留区">
-      <div class="panel-head">
-        <div class="panel-title-group">
-          <span class="sec-num">01</span>
-          <h1 class="panel-title">情景插画槽位（放图即生效）</h1>
-          <span class="chip green">${esc(lesson.theme)}</span>
-          <span class="chip">${lesson.wordCount} 实词 · AWL ${lesson.awlCount}</span>
-        </div>
-        <div class="panel-tools">
-          <button class="btn btn-sm ${done ? 'btn-soft' : 'btn-outline'}" onclick="toggleLessonDone(${lesson.lesson})">
-            ${ICO.check} ${done ? '已完成本课' : '标记已学'}
-          </button>
-        </div>
-      </div>
-
-      <div class="reader-split">
-        <div class="reader-left">
-          <div class="sentence-card">
-            <div class="sentence-top">
-              <span class="chip green">${esc(sceneTitle)}</span>
-              <span class="chip">4:3 无字插画位</span>
+    <section class="book-card" aria-label="图文配图预留区">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));">
+        <div class="book-col">
+          <div class="col-head">
+            <div>
+              <div class="col-title">情景绘本槽位（放图即生效）</div>
+              <div class="col-sub">${esc(lesson.theme)} · ${lesson.wordCount} 实词 · AWL ${lesson.awlCount}</div>
             </div>
-            <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;">
-              ${slots[sceneIdx]?.cnBrief ? esc(slots[sceneIdx].cnBrief) : `本课涵盖「${esc(lesson.theme)}」高频真题实词 ${lesson.wordCount} 个。将 Gemini 生成的 4:3 无字插画按命名放入 assets/ 目录即可自动生效，也可直接拖入右侧画框即时预览。`}
-            </p>
+            <button class="btn btn-xs ${done ? 'btn-soft' : 'btn-outline'}" onclick="toggleLessonDone(${lesson.lesson})">${ICO.check} ${done ? '已学' : '打卡'}</button>
           </div>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">
+            ${slots[sceneIdx]?.cnBrief ? esc(slots[sceneIdx].cnBrief) : `将 Gemini 生成的 4:3 无字插画保存为 ${esc(imgPath)} 即可自动生效，也可以直接拖入右侧画框即时预览。`}
+          </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-sm btn-primary" onclick="openModal('cnEnModal')">${ICO.grid} 中英速配</button>
             <button class="btn btn-sm btn-soft" onclick="openModal('sprintModal')">${ICO.zap} 3分钟快刷</button>
-            <button class="btn btn-sm btn-outline" onclick="startAudioDock(${lesson.lesson}, 'shadow')">${ICO.head} 磨耳朵跟读</button>
+            <button class="btn btn-sm btn-outline" onclick="startAudioDock(${lesson.lesson}, 'shadow')">${ICO.head} 磨耳朵</button>
           </div>
         </div>
-
-        <div class="art-column">
-          <div class="art-stage"
-               ondragover="onArtDragOver(event)"
-               ondragleave="onArtDragLeave(event)"
-               ondrop="onArtDrop(event, '${escJs(imgPath)}')">
-            <div class="art-drop-overlay">
-              ${ICO.up}
-              <span>松手即可预览本幕 4:3 插画</span>
-            </div>
-            ${imgSrc
-              ? `<img src="${imgSrc}" alt="${esc(sceneTitle)}" onerror="handleImgError(this,'${escJs(imgPath)}')" />`
-              : renderArtEmptyInner(imgPath, sceneTitle, lesson.lesson)}
-          </div>
-          <div class="art-caption-bar">
-            <span>拖入本地图片即可即时预览，放进项目目录即永久生效</span>
-            <div class="art-caption-actions">
-              <button class="text-action" onclick="copyText('${escJs(imgPath)}')">${ICO.copy} 复制路径</button>
-              <label class="text-action">
-                ${ICO.up} 选择本地图
-                <input type="file" accept="image/*" style="display:none;" onchange="uploadPreview('${escJs(imgPath)}', this)" />
-              </label>
-            </div>
+        <div class="book-col">
+          <div class="art-stage" ondragover="onArtDragOver(event)" ondragleave="onArtDragLeave(event)" ondrop="onArtDrop(event, '${escJs(imgPath)}')">
+            <div class="art-drop-overlay">${ICO.up}<span>松手即可预览本幕 4:3 插画</span></div>
+            ${imgSrc ? `<img src="${imgSrc}" alt="${esc(sceneTitle)}" onerror="handleImgError(this,'${escJs(imgPath)}')" />` : renderArtEmptyInner(imgPath, sceneTitle, lesson.lesson)}
           </div>
         </div>
       </div>
-
-      <div class="pager-bar">
-        <button class="btn btn-sm btn-outline" ${sceneIdx <= 0 ? 'disabled' : ''} onclick="goPlaceholderScene(${sceneIdx - 1})">${ICO.back} 上一幕</button>
-        <div class="pager-dots">
-          ${[0, 1, 2].map(i => `<button class="p-dot ${i === sceneIdx ? 'active' : ''}" onclick="goPlaceholderScene(${i})">${i + 1}</button>`).join("")}
+      <div class="book-pager">
+        <div class="pager-side-meta">第 ${sceneNum} / 3 幕</div>
+        <div class="pager-center">
+          <button class="pager-arrow" ${sceneIdx <= 0 ? 'disabled' : ''} onclick="goPlaceholderScene(${sceneIdx - 1})">${ICO.back}</button>
+          <div class="dot-track">
+            ${[0, 1, 2].map(i => `<button class="dot-pip ${i === sceneIdx ? 'active' : ''}" onclick="goPlaceholderScene(${i})"></button>`).join("")}
+          </div>
+          <button class="pager-arrow" ${sceneIdx >= 2 ? 'disabled' : ''} onclick="goPlaceholderScene(${sceneIdx + 1})">${ICO.chevRight}</button>
         </div>
-        <button class="btn btn-sm btn-primary" ${sceneIdx >= 2 ? 'disabled' : ''} onclick="goPlaceholderScene(${sceneIdx + 1})">下一幕 ${ICO.chevRight}</button>
+        <div class="pager-side-right"></div>
       </div>
     </section>
   `;
@@ -972,53 +953,37 @@ function renderArtEmptyInner(imgPath, sceneTitle, seed) {
       ${makeEditorialPatternSvg(seed || 1)}
       <div class="art-empty-inner">
         <div class="art-empty-icon">${ICO.img}</div>
-        <div style="font-size:14.5px;font-weight:800;color:var(--text);">待放入 4:3 无字情景插画</div>
-        <div style="font-size:12px;color:var(--text-muted);">${esc(sceneTitle)}</div>
+        <div style="font-size:13.5px;font-weight:800;color:var(--text);">待放入 4:3 无字情景插画</div>
         <div class="art-slot-code">${esc(imgPath)}</div>
-        <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;justify-content:center;">
-          <label class="btn btn-sm btn-primary" style="cursor:pointer;">
-            ${ICO.up} 拖入或选择本地图预览
+        <div style="display:flex;gap:7px;margin-top:3px;flex-wrap:wrap;justify-content:center;">
+          <label class="btn btn-xs btn-primary" style="cursor:pointer;">
+            ${ICO.up} 拖入或选择预览
             <input type="file" accept="image/*" style="display:none;" onchange="uploadPreview('${escJs(imgPath)}', this)" />
           </label>
-          <button class="btn btn-sm btn-outline" onclick="copyText('${escJs(imgPath)}')">${ICO.copy} 复制文件名</button>
+          <button class="btn btn-xs btn-outline" onclick="copyText('${escJs(imgPath)}')">${ICO.copy} 复制路径</button>
         </div>
       </div>
     </div>
   `;
 }
 
-function renderInteractiveSentence(sentence, featuredWords, activeKey) {
-  const tokens = sentence.split(/(\s+)/);
-  const fwLowerMap = {};
-  for (const fw of featuredWords) fwLowerMap[fw.toLowerCase()] = fw;
-
-  return tokens.map(tok => {
+function renderColoredSentence(sentence, featuredWords, colorMap, activeKey, clickFn) {
+  return sentence.split(/(\s+)/).map(tok => {
     if (/^\s+$/.test(tok)) return tok;
-    const clean = tok.toLowerCase().replace(/[^a-z-]/g, "");
+    const m = tok.match(/^([^a-zA-Z]*)([a-zA-Z-]+)([^a-zA-Z]*)$/);
+    if (!m) return esc(tok);
+    const [, lead, wordPart, trail] = m;
+    const clean = wordPart.toLowerCase();
     const hit = matchFeaturedWord(clean, featuredWords);
     if (hit) {
-      return `<span class="w-tok key ${hit === activeKey ? 'active' : ''}" onclick="selectWord('${escJs(hit)}')">${esc(tok)}</span>`;
+      const cc = colorMap[hit] || "c-mint";
+      return `${esc(lead)}<span class="w-tok cw ${cc} ${hit === activeKey ? 'active' : ''}" onclick="${clickFn}('${escJs(hit)}')">${esc(wordPart)}</span>${esc(trail)}`;
     }
     if (clean.length > 1) {
-      return `<span class="w-tok" onclick="speakText('${escJs(clean)}')">${esc(tok)}</span>`;
+      return `${esc(lead)}<span class="w-tok" onclick="speakText('${escJs(clean)}')">${esc(wordPart)}</span>${esc(trail)}`;
     }
     return esc(tok);
   }).join("");
-}
-
-function matchFeaturedWord(clean, featuredWords) {
-  if (!clean) return null;
-  for (const fw of featuredWords) {
-    const f = fw.toLowerCase();
-    if (clean === f || clean === f + "s" || clean === f + "es" || clean === f + "ed" || clean === f + "d" || clean === f + "ing") {
-      return fw;
-    }
-    // Handle stem forms like degradation -> degrade, deforestation -> deforest
-    if (f.length >= 5 && clean.startsWith(f.slice(0, f.length - 1)) && clean.length <= f.length + 6) {
-      return fw;
-    }
-  }
-  return null;
 }
 
 function selectWord(w) {
@@ -1027,17 +992,8 @@ function selectWord(w) {
   render();
 }
 
-function toggleSceneCn() {
-  state.showSceneCn = !state.showSceneCn;
-  saveState();
-  render();
-}
-
-function toggleHotspots() {
-  state.showHotspots = !state.showHotspots;
-  saveState();
-  render();
-}
+function toggleSceneCn() { state.showSceneCn = !state.showSceneCn; saveState(); render(); }
+function toggleHotspots() { state.showHotspots = !state.showHotspots; saveState(); render(); }
 
 function goPage(i) {
   const rich = getRichLesson(state.activeLessonId);
@@ -1049,51 +1005,32 @@ function goPage(i) {
 
 function stepPage(d) { goPage(state.pageIdx + d); }
 
-/* ===== Drag & Drop + Batch Local Image Preview ===== */
-function onArtDragOver(e) {
-  e.preventDefault();
-  e.currentTarget.classList.add("drag-over");
-}
-
-function onArtDragLeave(e) {
-  e.currentTarget.classList.remove("drag-over");
-}
-
+/* ===== Drag & Drop + Batch Image Preview ===== */
+function onArtDragOver(e) { e.preventDefault(); e.currentTarget.classList.add("drag-over"); }
+function onArtDragLeave(e) { e.currentTarget.classList.remove("drag-over"); }
 function onArtDrop(e, targetPath) {
   e.preventDefault();
   e.currentTarget.classList.remove("drag-over");
   const files = e.dataTransfer?.files;
   if (!files || !files.length) return;
-  if (files.length === 1) {
-    bindLocalImage(targetPath, files[0]);
-  } else {
-    bindBatchLocalImages(files);
-  }
+  if (files.length === 1) bindLocalImage(targetPath, files[0]);
+  else bindBatchLocalImages(files);
 }
-
 function uploadPreview(path, input) {
   const f = input.files && input.files[0];
-  if (!f) return;
-  bindLocalImage(path, f);
+  if (f) bindLocalImage(path, f);
 }
-
 function bindLocalImage(path, file) {
-  if (!file.type.startsWith("image/")) {
-    showToast("请拖入 JPG / PNG / WebP 图片文件");
-    return;
-  }
+  if (!file.type.startsWith("image/")) { showToast("请拖入 JPG / PNG / WebP 图片"); return; }
   if (localImgOverrides[path]) URL.revokeObjectURL(localImgOverrides[path]);
   localImgOverrides[path] = URL.createObjectURL(file);
   brokenImgSet.delete(path);
-  showToast(`已预览本地图片：${file.name}`);
+  showToast(`已加载本地预览图：${file.name}`);
   render();
 }
-
 function batchUploadPreview(input) {
-  if (!input.files || !input.files.length) return;
-  bindBatchLocalImages(input.files);
+  if (input.files && input.files.length) bindBatchLocalImages(input.files);
 }
-
 function bindBatchLocalImages(fileList) {
   let count = 0;
   for (const f of fileList) {
@@ -1106,127 +1043,121 @@ function bindBatchLocalImages(fileList) {
     brokenImgSet.delete(key);
     count++;
   }
-  showToast(count ? `已批量绑定 ${count} 张本地插画（按文件名自动生效）` : "未检测到图片文件");
+  showToast(count ? `已批量绑定 ${count} 张本地插画` : "未检测到图片文件");
   render();
 }
-
 function clearLocalImg(path) {
-  if (localImgOverrides[path]) {
-    URL.revokeObjectURL(localImgOverrides[path]);
-    delete localImgOverrides[path];
-  }
+  if (localImgOverrides[path]) { URL.revokeObjectURL(localImgOverrides[path]); delete localImgOverrides[path]; }
   const base = path.split("/").pop();
-  if (localImgOverrides[base]) {
-    delete localImgOverrides[base];
-  }
-  showToast("已恢复默认图片");
+  if (localImgOverrides[base]) delete localImgOverrides[base];
+  showToast("已恢复默认插画");
   render();
 }
-
 function copyText(txt) {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(txt).then(() => showToast(`已复制：${txt}`)).catch(() => showToast(txt));
-  } else {
-    showToast(txt);
-  }
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast(`已复制：${txt}`)).catch(() => showToast(txt));
+  else showToast(txt);
 }
 
 /* =========================================================
-   SECTION 2: Full Passage + 4-Mode One-Click Mask Self-Test
+   SECTION 2: Flowing Magazine Passage + One-Click Self-Test
    ========================================================= */
 function renderPassageSection(rich) {
   const mode = state.passageMode;
-  let totalMask = 0;
-  let revealedCnt = 0;
-  let totalCloze = 0;
-  let okCloze = 0;
+  let totalMask = 0, revealedCnt = 0, totalCloze = 0, okCloze = 0;
+  let bodyHtml = "";
 
-  // Pre-calculate mask & cloze items across all pages
-  const renderedParas = rich.pages.map((p, pIdx) => {
-    const tokens = p.sentenceEn.split(/(\s+)/);
-    const usedInPara = new Set();
-    let enHtml = "";
-
-    tokens.forEach((tok, tIdx) => {
-      if (/^\s+$/.test(tok)) { enHtml += tok; return; }
-      const clean = tok.toLowerCase().replace(/[^a-z-]/g, "");
-      const hit = matchFeaturedWord(clean, p.featuredWords);
-      const itemId = `p${pIdx}_t${tIdx}`;
-
-      if (mode === "mask_words" && hit && !usedInPara.has(hit)) {
-        usedInPara.add(hit);
-        totalMask++;
-        const isRev = revealedMaskIds.has(itemId);
-        if (isRev) revealedCnt++;
-        const firstLetter = clean[0] || hit[0];
-        const hintMask = `${firstLetter}${"_".repeat(Math.min(6, Math.max(3, clean.length - 1)))}`;
-        enHtml += `<button class="mask-pill ${isRev ? 'revealed' : ''}" onclick="toggleMaskWord('${itemId}','${escJs(hit)}','${escJs(tok)}')">${isRev ? esc(tok) : hintMask}</button>`;
-      } else if (mode === "cloze" && hit && !usedInPara.has(hit)) {
-        usedInPara.add(hit);
-        totalCloze++;
-        const val = clozeValues[itemId] || "";
-        const st = clozeStatus[itemId] || "";
-        if (st === "ok") okCloze++;
-        const exactTarget = clean;
-        const punctTrail = tok.slice(tok.toLowerCase().lastIndexOf(clean) + clean.length);
-        enHtml += `<input class="cloze-input ${st}" data-id="${itemId}" data-ans="${esc(exactTarget)}" data-core="${esc(hit)}" value="${esc(val)}" placeholder="${exactTarget[0]}___ (${exactTarget.length})" oninput="checkCloze(this)" />${esc(punctTrail)}`;
-      } else if (hit) {
-        enHtml += `<span class="w-tok key" onclick="showWordPopover('${escJs(hit)}')">${esc(tok)}</span>`;
-      } else if (clean.length > 1) {
-        enHtml += `<span class="w-tok" onclick="speakText('${escJs(clean)}')">${esc(tok)}</span>`;
-      } else {
-        enHtml += esc(tok);
-      }
-    });
-
-    const isSpeaking = storyPlayState.active && storyPlayState.paraIdx === pIdx;
-    const isPeek = peekedParaSet.has(pIdx);
-    const showCn = mode === "bilingual" || isPeek;
-
-    return `
-      <div class="passage-para ${isSpeaking ? 'speaking' : ''}">
-        <div class="para-meta-row">
-          <span>${esc(p.sceneTitle)}</span>
-          <div style="display:flex;align-items:center;gap:8px;">
-            ${mode !== "bilingual" ? `
-              <button class="text-action" onclick="toggleParaPeek(${pIdx})">
-                ${isPeek ? '收起译文' : '偷看译文'}
-              </button>
-            ` : ""}
-            <button class="text-action" onclick="speakText('${escJs(p.sentenceEn)}')">${ICO.vol} 朗读</button>
-          </div>
+  if (mode === "cn_flow") {
+    bodyHtml = `<div class="essay-flow"><p>${rich.pages.map((p, i) => `<span class="essay-sent ${storyPlayState.active && storyPlayState.paraIdx === i ? 'speaking' : ''}">${esc(p.sentenceCn)}</span>`).join(" ")}</p></div>`;
+  } else if (mode === "bilingual") {
+    bodyHtml = `<div class="bilingual-list">${rich.pages.map((p, pIdx) => {
+      const cmap = {};
+      p.featuredWords.forEach((fw, i) => { cmap[fw] = wordColorClass(i); });
+      const enHtml = renderColoredSentence(p.sentenceEn, p.featuredWords, cmap, "", "showWordPopover");
+      return `
+        <div class="bilingual-row ${storyPlayState.active && storyPlayState.paraIdx === pIdx ? 'speaking' : ''}">
+          <div class="bilingual-en">${enHtml}</div>
+          <div class="bilingual-cn">${esc(p.sentenceCn)}</div>
         </div>
-        <div class="passage-para-en">${enHtml}</div>
-        <div class="passage-para-cn ${showCn ? (mode !== 'bilingual' ? 'peek-open' : '') : 'hidden-cn'}">${esc(p.sentenceCn)}</div>
-      </div>
-    `;
-  }).join("");
+      `;
+    }).join("")}</div>`;
+  } else if (mode === "mask_words") {
+    const sents = rich.pages.map((p, pIdx) => {
+      const used = new Set();
+      return p.sentenceEn.split(/(\s+)/).map((tok, tIdx) => {
+        if (/^\s+$/.test(tok)) return tok;
+        const clean = tok.toLowerCase().replace(/[^a-z-]/g, "");
+        const hit = matchFeaturedWord(clean, p.featuredWords);
+        if (hit && !used.has(hit)) {
+          used.add(hit);
+          totalMask++;
+          const id = `p${pIdx}_t${tIdx}`;
+          const rev = revealedMaskIds.has(id);
+          if (rev) revealedCnt++;
+          const maskTxt = `${(clean[0] || hit[0])}${"_".repeat(Math.min(6, Math.max(3, clean.length - 1)))}`;
+          return `<button class="mask-pill ${rev ? 'revealed' : ''}" onclick="toggleMaskWord('${id}','${escJs(hit)}')">${rev ? esc(tok) : maskTxt}</button>`;
+        }
+        return esc(tok);
+      }).join("");
+    });
+    bodyHtml = `<div class="essay-flow"><p>${sents.join(" ")}</p></div>`;
+  } else if (mode === "cloze") {
+    const sents = rich.pages.map((p, pIdx) => {
+      const used = new Set();
+      return p.sentenceEn.split(/(\s+)/).map((tok, tIdx) => {
+        if (/^\s+$/.test(tok)) return tok;
+        const clean = tok.toLowerCase().replace(/[^a-z-]/g, "");
+        const hit = matchFeaturedWord(clean, p.featuredWords);
+        if (hit && !used.has(hit)) {
+          used.add(hit);
+          totalCloze++;
+          const id = `p${pIdx}_t${tIdx}`;
+          const val = clozeValues[id] || "";
+          const st = clozeStatus[id] || "";
+          if (st === "ok") okCloze++;
+          const trail = tok.slice(tok.toLowerCase().lastIndexOf(clean) + clean.length);
+          return `<input class="cloze-input ${st}" data-id="${id}" data-ans="${esc(clean)}" data-core="${esc(hit)}" value="${esc(val)}" placeholder="${clean[0]}___" oninput="checkCloze(this)" />${esc(trail)}`;
+        }
+        return esc(tok);
+      }).join("");
+    });
+    bodyHtml = `<div class="essay-flow"><p>${sents.join(" ")}</p></div>`;
+  } else {
+    // Default 'en_flow': Unified flowing magazine paragraph with color-coded core words
+    const sents = rich.pages.map((p, pIdx) => {
+      const cmap = {};
+      p.featuredWords.forEach((fw, i) => { cmap[fw] = wordColorClass(i); });
+      const enHtml = renderColoredSentence(p.sentenceEn, p.featuredWords, cmap, "", "showWordPopover");
+      return `<span class="essay-sent ${storyPlayState.active && storyPlayState.paraIdx === pIdx ? 'speaking' : ''}">${enHtml}</span>`;
+    });
+    bodyHtml = `<div class="essay-flow"><p>${sents.join(" ")}</p></div>`;
+  }
 
   return `
     <section class="panel" aria-label="整篇短文与自测">
       <div class="panel-head">
-        <div class="panel-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="panel-title">整篇短文与自测</h2>
+        <div class="seg-tabs" role="tablist" aria-label="短文视图切换">
+          <button class="seg-tab ${mode === 'en_flow' ? 'active' : ''}" onclick="setPassageMode('en_flow')">英文原文</button>
+          <button class="seg-tab ${mode === 'cn_flow' ? 'active' : ''}" onclick="setPassageMode('cn_flow')">中文原文</button>
+          <button class="seg-tab ${mode === 'bilingual' ? 'active' : ''}" onclick="setPassageMode('bilingual')">双语对照</button>
+          <button class="seg-tab ${mode === 'mask_words' ? 'active' : ''}" onclick="setPassageMode('mask_words')">遮重点词</button>
+          <button class="seg-tab ${mode === 'cloze' ? 'active' : ''}" onclick="setPassageMode('cloze')">挖空默写</button>
         </div>
 
         <div class="panel-tools">
-          <div class="seg-tabs" role="tablist" aria-label="短文自测模式">
-            <button class="seg-tab ${mode === 'bilingual' ? 'active' : ''}" onclick="setPassageMode('bilingual')">全显双语</button>
-            <button class="seg-tab ${mode === 'en_only' ? 'active' : ''}" onclick="setPassageMode('en_only')">隐中文</button>
-            <button class="seg-tab ${mode === 'mask_words' ? 'active' : ''}" onclick="setPassageMode('mask_words')">遮重点词</button>
-            <button class="seg-tab ${mode === 'cloze' ? 'active' : ''}" onclick="setPassageMode('cloze')">挖空默写</button>
-          </div>
-          <button class="btn btn-sm ${storyPlayState.active ? 'btn-primary' : 'btn-soft'}" onclick="toggleFullStory()">
-            ${storyPlayState.active ? ICO.stop : ICO.vol} ${storyPlayState.active ? '停止连读' : '全文连读'}
+          <button class="btn btn-sm ${storyPlayState.active ? 'btn-primary' : 'btn-outline'}" onclick="toggleFullStory()">
+            ${storyPlayState.active ? ICO.stop : ICO.play} ${storyPlayState.active ? '停止播放' : '原文播放'}
           </button>
+          <button class="btn btn-sm ${state.storyLoop ? 'btn-soft' : 'btn-outline'}" onclick="toggleStoryLoop()">
+            ${ICO.repeat} 循环
+          </button>
+          <button class="btn btn-sm btn-outline tabular" onclick="cycleSpeed()">${state.speed.toFixed(1)}x</button>
         </div>
       </div>
 
       ${mode === "mask_words" ? `
         <div class="passage-status-bar">
-          <span>点击虚线胶囊揭晓并朗读重点词 · 已揭晓 <strong class="tabular">${revealedCnt} / ${totalMask}</strong></span>
-          <div style="display:flex;gap:8px;">
+          <span>点击虚线胶囊揭晓并朗读本课核心词 · 已揭晓 <strong class="tabular">${revealedCnt} / ${totalMask}</strong></span>
+          <div style="display:flex;gap:7px;">
             <button class="btn btn-xs btn-outline" onclick="revealAllMasks()">全部揭晓</button>
             <button class="btn btn-xs btn-soft" onclick="resetAllMasks()">全部重遮</button>
           </div>
@@ -1235,39 +1166,30 @@ function renderPassageSection(rich) {
 
       ${mode === "cloze" ? `
         <div class="passage-status-bar">
-          <span>根据首字母与词长默写本课核心词 · 正确 <strong class="tabular" id="clozeScoreNum">${okCloze} / ${totalCloze}</strong></span>
-          <div style="display:flex;gap:8px;">
+          <span>根据首字母默写本课核心词 · 正确 <strong class="tabular" id="clozeScoreNum">${okCloze} / ${totalCloze}</strong></span>
+          <div style="display:flex;gap:7px;">
             <button class="btn btn-xs btn-primary" onclick="gradeAllCloze()">一键核对</button>
             <button class="btn btn-xs btn-outline" onclick="resetAllCloze()">清空重练</button>
           </div>
         </div>
       ` : ""}
 
-      <div class="passage-list">${renderedParas}</div>
+      ${bodyHtml}
     </section>
   `;
 }
 
-function setPassageMode(m) {
-  state.passageMode = m;
-  peekedParaSet.clear();
+function setPassageMode(m) { state.passageMode = m; saveState(); render(); }
+function toggleStoryLoop() {
+  state.storyLoop = !state.storyLoop;
   saveState();
   render();
-}
-
-function toggleParaPeek(idx) {
-  if (peekedParaSet.has(idx)) peekedParaSet.delete(idx);
-  else peekedParaSet.add(idx);
-  render();
+  showToast(state.storyLoop ? "已开启全文单课循环" : "已关闭循环播放");
 }
 
 function toggleMaskWord(itemId, coreWord) {
-  if (revealedMaskIds.has(itemId)) {
-    revealedMaskIds.delete(itemId);
-  } else {
-    revealedMaskIds.add(itemId);
-    speakText(coreWord);
-  }
+  if (revealedMaskIds.has(itemId)) revealedMaskIds.delete(itemId);
+  else { revealedMaskIds.add(itemId); speakText(coreWord); }
   render();
 }
 
@@ -1279,41 +1201,26 @@ function revealAllMasks() {
     p.sentenceEn.split(/(\s+)/).forEach((tok, tIdx) => {
       if (/^\s+$/.test(tok)) return;
       const hit = matchFeaturedWord(tok.toLowerCase().replace(/[^a-z-]/g, ""), p.featuredWords);
-      if (hit && !used.has(hit)) {
-        used.add(hit);
-        revealedMaskIds.add(`p${pIdx}_t${tIdx}`);
-      }
+      if (hit && !used.has(hit)) { used.add(hit); revealedMaskIds.add(`p${pIdx}_t${tIdx}`); }
     });
   });
   render();
 }
 
-function resetAllMasks() {
-  revealedMaskIds.clear();
-  render();
-}
+function resetAllMasks() { revealedMaskIds.clear(); render(); }
 
 function checkCloze(el) {
-  const id = el.dataset.id;
-  const ans = el.dataset.ans.toLowerCase();
-  const core = el.dataset.core;
+  const id = el.dataset.id, ans = el.dataset.ans.toLowerCase(), core = el.dataset.core;
   const v = el.value.trim().toLowerCase();
   clozeValues[id] = el.value;
   el.classList.remove("ok", "err");
   delete clozeStatus[id];
   if (!v) return;
   if (v === ans || v === core.toLowerCase()) {
-    el.classList.add("ok");
-    clozeStatus[id] = "ok";
-    speakText(ans);
+    el.classList.add("ok"); clozeStatus[id] = "ok"; speakText(ans);
   } else if (v.length >= ans.length) {
-    el.classList.add("err");
-    clozeStatus[id] = "err";
-    if (!state.wrongWords.includes(core)) {
-      state.wrongWords.push(core);
-      saveState();
-      showToast(`拼写有误，已将 ${core} 加入错词本`);
-    }
+    el.classList.add("err"); clozeStatus[id] = "err";
+    if (!state.wrongWords.includes(core)) { state.wrongWords.push(core); saveState(); showToast(`已将 ${core} 加入错词本`); }
   }
   updateClozeScoreLabel();
 }
@@ -1331,28 +1238,18 @@ function gradeAllCloze() {
   const inputs = document.querySelectorAll(".cloze-input");
   let ok = 0, wrongAdded = 0;
   inputs.forEach(inp => {
-    const id = inp.dataset.id;
-    const ans = inp.dataset.ans.toLowerCase();
-    const core = inp.dataset.core;
+    const id = inp.dataset.id, ans = inp.dataset.ans.toLowerCase(), core = inp.dataset.core;
     const v = inp.value.trim().toLowerCase();
     if (v === ans || v === core.toLowerCase()) {
-      inp.classList.remove("err");
-      inp.classList.add("ok");
-      clozeStatus[id] = "ok";
-      ok++;
+      inp.classList.remove("err"); inp.classList.add("ok"); clozeStatus[id] = "ok"; ok++;
     } else {
-      inp.classList.remove("ok");
-      inp.classList.add("err");
-      clozeStatus[id] = "err";
-      if (!state.wrongWords.includes(core)) {
-        state.wrongWords.push(core);
-        wrongAdded++;
-      }
+      inp.classList.remove("ok"); inp.classList.add("err"); clozeStatus[id] = "err";
+      if (!state.wrongWords.includes(core)) { state.wrongWords.push(core); wrongAdded++; }
     }
   });
   if (wrongAdded) saveState();
   updateClozeScoreLabel();
-  showToast(`核对完成：正确 ${ok}/${inputs.length}${wrongAdded ? `，已收录 ${wrongAdded} 词至错词本` : ""}`);
+  showToast(`核对完成：正确 ${ok}/${inputs.length}${wrongAdded ? `，收录 ${wrongAdded} 词至错词本` : ""}`);
 }
 
 function resetAllCloze() {
@@ -1362,10 +1259,7 @@ function resetAllCloze() {
 }
 
 function toggleFullStory() {
-  if (storyPlayState.active) {
-    stopFullStory(false);
-    return;
-  }
+  if (storyPlayState.active) { stopFullStory(false); return; }
   const rich = getRichLesson(state.activeLessonId);
   if (!rich) return;
   closeAudioDock();
@@ -1377,6 +1271,7 @@ function playStoryPara(idx) {
   const rich = getRichLesson(state.activeLessonId);
   if (!rich || !storyPlayState.active) return;
   if (idx >= rich.pages.length) {
+    if (state.storyLoop) { playStoryPara(0); return; }
     stopFullStory(false);
     showToast("全文连读已完成");
     return;
@@ -1385,9 +1280,7 @@ function playStoryPara(idx) {
   render();
   speakText(rich.pages[idx].sentenceEn, () => {
     if (!storyPlayState.active) return;
-    setTimeout(() => {
-      if (storyPlayState.active) playStoryPara(idx + 1);
-    }, 450);
+    setTimeout(() => { if (storyPlayState.active) playStoryPara(idx + 1); }, 420);
   });
 }
 
@@ -1404,22 +1297,18 @@ function stopFullStory(silent) {
 function getFilteredVocabRows(lesson, rich) {
   const words = lesson.words || [];
   const lexMap = {};
-  if (rich?.lexicon) {
-    for (const k of Object.keys(rich.lexicon)) lexMap[k.toLowerCase()] = rich.lexicon[k];
-  }
+  if (rich?.lexicon) for (const k of Object.keys(rich.lexicon)) lexMap[k.toLowerCase()] = rich.lexicon[k];
   const q = (state.vocabQuery || "").trim().toLowerCase();
 
   return words.filter(r => {
     const w = r[1], m = r[2], band = r[3], awl = r[4] === 1;
     const lw = w.toLowerCase();
-    const isCore = Boolean(lexMap[lw]);
-    if (state.vocabFilter === "core" && !isCore) return false;
+    if (state.vocabFilter === "core" && !lexMap[lw]) return false;
     if (state.vocabFilter === "band7" && band === "Band 6.5") return false;
     if (state.vocabFilter === "awl" && !awl) return false;
     if (state.vocabFilter === "wrong" && !state.wrongWords.includes(w)) return false;
     if (q) {
-      const lex = lexMap[lw];
-      const paraStr = lex?.paraphrases?.join(" ").toLowerCase() || "";
+      const paraStr = lexMap[lw]?.paraphrases?.join(" ").toLowerCase() || "";
       if (!lw.includes(q) && !m.toLowerCase().includes(q) && !paraStr.includes(q)) return false;
     }
     return true;
@@ -1437,32 +1326,17 @@ function renderVocabSection(lesson, rich) {
     <section class="panel" aria-label="本课重点词表与巩固练习">
       <div class="panel-head">
         <div class="panel-title-group">
-          <span class="sec-num">03</span>
           <h2 class="panel-title">本课重点词表与巩固</h2>
           <span class="chip tabular">${words.length} 实词</span>
         </div>
 
         <div class="practice-strip">
-          ${rich?.paraphrasePairs?.length ? `
-            <button class="btn btn-sm btn-primary" onclick="openModal('paraModal')">
-              ${ICO.link} 同义替换连连看
-            </button>
-          ` : ""}
-          <button class="btn btn-sm btn-violet" onclick="openModal('sprintModal')">
-            ${ICO.zap} 3分钟快刷
-          </button>
-          <button class="btn btn-sm btn-outline" onclick="openModal('cnEnModal')">
-            ${ICO.grid} 中英速配
-          </button>
-          <button class="btn btn-sm btn-outline" onclick="openModal('flipModal')">
-            ${ICO.layers} 记忆翻牌
-          </button>
-          <button class="btn btn-sm ${state.dictationInline ? 'btn-primary' : 'btn-outline'}" onclick="toggleDictation()">
-            ${ICO.pen} ${state.dictationInline ? '结束默写' : '列表默写'}
-          </button>
-          <button class="btn btn-sm btn-soft" onclick="startAudioDock(${lesson.lesson}, 'shadow')">
-            ${ICO.head} 磨耳朵
-          </button>
+          ${rich?.paraphrasePairs?.length ? `<button class="btn btn-sm btn-primary" onclick="openModal('paraModal')">${ICO.link} 同义替换连连看</button>` : ""}
+          <button class="btn btn-sm btn-violet" onclick="openModal('sprintModal')">${ICO.zap} 3分钟快刷</button>
+          <button class="btn btn-sm btn-outline" onclick="openModal('cnEnModal')">${ICO.grid} 中英速配</button>
+          <button class="btn btn-sm btn-outline" onclick="openModal('flipModal')">${ICO.layers} 记忆翻牌</button>
+          <button class="btn btn-sm ${state.dictationInline ? 'btn-primary' : 'btn-outline'}" onclick="toggleDictation()">${ICO.pen} ${state.dictationInline ? '结束默写' : '列表默写'}</button>
+          <button class="btn btn-sm btn-soft" onclick="startAudioDock(${lesson.lesson}, 'shadow')">${ICO.head} 磨耳朵</button>
         </div>
       </div>
 
@@ -1477,11 +1351,7 @@ function renderVocabSection(lesson, rich) {
 
         <div class="inline-search">
           ${ICO.search}
-          <input type="text"
-                 id="vocabSearchInput"
-                 value="${esc(state.vocabQuery)}"
-                 placeholder="筛选本课词或同义词..."
-                 oninput="onVocabQueryInput(this.value)" />
+          <input type="text" id="vocabSearchInput" value="${esc(state.vocabQuery)}" placeholder="筛选词条或同义词..." oninput="onVocabQueryInput(this.value)" />
         </div>
       </div>
 
@@ -1489,16 +1359,14 @@ function renderVocabSection(lesson, rich) {
         <table class="v-table">
           <thead>
             <tr>
-              <th style="width:46px;">#</th>
-              <th style="width:210px;">单词 / 音标</th>
+              <th style="width:44px;">#</th>
+              <th style="width:200px;">单词 / 音标</th>
               <th>本课释义 · 雅思同义替换与词伙</th>
-              <th style="width:136px;">分级</th>
-              <th style="width:128px;">操作</th>
+              <th style="width:130px;">分级</th>
+              <th style="width:120px;">操作</th>
             </tr>
           </thead>
-          <tbody id="vocabTbody">
-            ${renderVocabTbodyHtml(lesson, rich)}
-          </tbody>
+          <tbody id="vocabTbody">${renderVocabTbodyHtml(lesson, rich)}</tbody>
         </table>
       </div>
     </section>
@@ -1508,12 +1376,8 @@ function renderVocabSection(lesson, rich) {
 function renderVocabTbodyHtml(lesson, rich) {
   const rows = getFilteredVocabRows(lesson, rich);
   const lexMap = {};
-  if (rich?.lexicon) {
-    for (const k of Object.keys(rich.lexicon)) lexMap[k.toLowerCase()] = rich.lexicon[k];
-  }
-  if (!rows.length) {
-    return `<tr><td colspan="5" style="text-align:center;padding:28px;color:var(--text-muted);">当前筛选条件下暂无词汇</td></tr>`;
-  }
+  if (rich?.lexicon) for (const k of Object.keys(rich.lexicon)) lexMap[k.toLowerCase()] = rich.lexicon[k];
+  if (!rows.length) return `<tr><td colspan="5" style="text-align:center;padding:26px;color:var(--text-muted);">当前筛选条件下暂无词汇</td></tr>`;
 
   return rows.map((r, i) => {
     const w = r[1], m = r[2], b = r[3], awl = r[4] === 1;
@@ -1564,57 +1428,35 @@ function renderVocabTbodyHtml(lesson, rich) {
   }).join("");
 }
 
-function setVocabFilter(f) {
-  state.vocabFilter = f;
-  render();
-}
-
+function setVocabFilter(f) { state.vocabFilter = f; render(); }
 function onVocabQueryInput(val) {
   state.vocabQuery = val;
   const tbody = document.getElementById("vocabTbody");
   if (tbody) {
     const lesson = getLesson(state.activeLessonId);
-    const rich = getRichLesson(lesson.lesson);
-    tbody.innerHTML = renderVocabTbodyHtml(lesson, rich);
+    tbody.innerHTML = renderVocabTbodyHtml(lesson, getRichLesson(lesson.lesson));
   }
 }
-
-function toggleDictation() {
-  state.dictationInline = !state.dictationInline;
-  render();
-}
-
+function toggleDictation() { state.dictationInline = !state.dictationInline; render(); }
 function checkTableDict(el) {
-  const ans = el.dataset.ans.toLowerCase();
-  const v = el.value.trim().toLowerCase();
+  const ans = el.dataset.ans.toLowerCase(), v = el.value.trim().toLowerCase();
   el.classList.remove("ok", "err");
   if (!v) return;
-  if (v === ans) {
-    el.classList.add("ok");
-    speakText(ans);
-  } else if (v.length >= ans.length) {
+  if (v === ans) { el.classList.add("ok"); speakText(ans); }
+  else if (v.length >= ans.length) {
     el.classList.add("err");
-    if (!state.wrongWords.includes(el.dataset.ans)) {
-      state.wrongWords.push(el.dataset.ans);
-      saveState();
-    }
+    if (!state.wrongWords.includes(el.dataset.ans)) { state.wrongWords.push(el.dataset.ans); saveState(); }
   }
 }
-
 function toggleWrong(w) {
   const i = state.wrongWords.indexOf(w);
-  if (i >= 0) {
-    state.wrongWords.splice(i, 1);
-    showToast(`已将 ${w} 移出错词本`);
-  } else {
-    state.wrongWords.push(w);
-    showToast(`已将 ${w} 加入错词本`);
-  }
+  if (i >= 0) { state.wrongWords.splice(i, 1); showToast(`已将 ${w} 移出错词本`); }
+  else { state.wrongWords.push(w); showToast(`已将 ${w} 加入错词本`); }
   saveState();
   render();
 }
 
-/* ===== Context-Locked Word Popover ===== */
+/* ===== Word Popover ===== */
 function showWordPopover(w) {
   speakText(w);
   const e = findWordInfo(w);
@@ -1622,50 +1464,45 @@ function showWordPopover(w) {
   const pop = document.getElementById("wordPopover");
   pop.classList.remove("hidden");
   pop.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:9px;">
       <div>
-        <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;">
-          <strong style="font-size:20px;">${esc(e.word)}</strong>
+        <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
+          <strong style="font-size:19px;">${esc(e.word)}</strong>
           ${e.pos ? `<span style="font-size:12px;color:var(--primary);font-weight:700;">${esc(e.pos)}</span>` : ""}
-          <span style="font-size:12px;color:var(--text-faint);font-family:ui-monospace,monospace;">${esc(state.accent === 'en-GB' ? e.ipaUk : e.ipaUs)}</span>
+          <span style="font-size:11.5px;color:var(--text-faint);font-family:ui-monospace,monospace;">${esc(state.accent === 'en-GB' ? e.ipaUk : e.ipaUs)}</span>
         </div>
-        <div style="display:flex;gap:5px;margin-top:5px;">
+        <div style="display:flex;gap:5px;margin-top:4px;">
+          <span class="chip green">本课语境锁定</span>
           <span class="chip amber">${esc(e.band)}</span>
           ${e.awl ? '<span class="chip violet">AWL</span>' : ''}
-          <span class="chip green">本课语境锁定</span>
         </div>
       </div>
       <button class="dock-close" onclick="hidePopover()" aria-label="关闭">${ICO.close}</button>
     </div>
-
-    <div style="font-size:13.5px;font-weight:700;margin-bottom:8px;line-height:1.55;">${esc(e.meaning)}</div>
+    <div style="font-size:13.5px;font-weight:700;margin-bottom:7px;line-height:1.5;">${esc(e.meaning)}</div>
     ${e.extra ? `<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">${esc(e.extra)}</div>` : ""}
-
     ${e.paraphrases?.length ? `
       <div style="margin-bottom:8px;">
-        <div style="font-size:11px;font-weight:800;color:var(--violet);margin-bottom:4px;">同义替换链</div>
+        <div style="font-size:11px;font-weight:800;color:var(--violet);margin-bottom:4px;">雅思同义替换链</div>
         <div style="display:flex;flex-wrap:wrap;gap:5px;">
-          ${e.paraphrases.map(p => `<button class="speak-chip para" style="padding:3px 8px;font-size:11.5px;" onclick="speakText('${escJs(p)}')">${esc(p)}</button>`).join("")}
+          ${e.paraphrases.map(p => `<button class="speak-chip para" onclick="speakText('${escJs(p)}')">${esc(p)}</button>`).join("")}
         </div>
       </div>
     ` : ""}
-
     ${e.collocations?.length ? `
       <div style="margin-bottom:8px;">
-        <div style="font-size:11px;font-weight:800;color:var(--amber);margin-bottom:4px;">高频词伙</div>
+        <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:4px;">高频词伙</div>
         <div style="display:flex;flex-wrap:wrap;gap:5px;">
-          ${e.collocations.map(c => `<button class="speak-chip colloc" style="padding:3px 8px;font-size:11.5px;" onclick="speakText('${escJs(c)}')">${esc(c)}</button>`).join("")}
+          ${e.collocations.map(c => `<button class="speak-chip colloc" onclick="speakText('${escJs(c)}')">${esc(c)}</button>`).join("")}
         </div>
       </div>
     ` : ""}
-
     ${e.exampleEn ? `
-      <div style="font-size:12.5px;color:var(--text-secondary);background:var(--bg-elevated);border:1px solid var(--border);padding:9px 11px;border-radius:10px;margin-bottom:10px;">
+      <div style="font-size:12px;color:var(--text-secondary);background:var(--bg-elevated);border:1px solid var(--border-soft);padding:8px 10px;border-radius:9px;margin-bottom:10px;">
         <div style="font-weight:600;color:var(--text);">${esc(e.exampleEn)}</div>
         <div style="margin-top:3px;color:var(--text-muted);">${esc(e.exampleCn)}</div>
       </div>
     ` : ""}
-
     <div style="display:flex;justify-content:space-between;gap:8px;">
       <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(e.word)}')">${ICO.vol} 再读一遍</button>
       <button class="btn btn-xs ${inW ? 'btn-primary' : 'btn-outline'}" onclick="toggleWrong('${escJs(e.word)}');showWordPopover('${escJs(e.word)}')">
@@ -1675,14 +1512,9 @@ function showWordPopover(w) {
   `;
 }
 
-function hidePopover() {
-  const pop = document.getElementById("wordPopover");
-  if (pop) pop.classList.add("hidden");
-}
+function hidePopover() { document.getElementById("wordPopover")?.classList.add("hidden"); }
 
-/* =========================================================
-   MODALS: Search / Unlock / 3-Min Sprint / Synonym Match / CN-EN / Flip
-   ========================================================= */
+/* ===== Modals ===== */
 function openModal(type, payload) {
   if (modalGame?.timer) clearInterval(modalGame.timer);
   modalGame = null;
@@ -1702,26 +1534,21 @@ function openModal(type, payload) {
         <button class="dock-close" onclick="closeModal()" aria-label="关闭">${ICO.close}</button>
       </div>
       <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:18px;">
-        公网预览版已开放第 1 课「峡谷初探」全部 6 幕图文点读、整篇短文四模式遮罩自测、雅思同义替换连连看、3 分钟错词快刷及悬浮磨耳朵功能。第 2 至 60 课属于完整版 7,000 词授权内容。
+        免费试看已开放第 1 课「峡谷初探」完整 8 页情景精读、逐页句子语法解析、整篇短文四模式自测、同义替换连连看及 3 分钟错词快刷。第 2 至 60 课属于完整版 7,000 词授权内容。
       </p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="closeModal();openLesson(1)">${ICO.play} 免费试看第 1 课</button>
-        ${buyHref !== "#"
-          ? `<a class="btn btn-outline" href="${buyHref}">前往开通 / 激活码兑换</a>`
-          : `<button class="btn btn-outline" onclick="closeModal()">返回目录</button>`}
+        ${buyHref !== "#" ? `<a class="btn btn-outline" href="${buyHref}">前往开通 / 激活码兑换</a>` : `<button class="btn btn-outline" onclick="closeModal()">返回目录</button>`}
       </div>
     `;
   } else if (type === "searchModal") {
     card.innerHTML = `
       <div class="modal-head">
-        <div>
-          <h3>全库查词</h3>
-          <div class="modal-sub">在已开放课程中即时检索英文单词、中文释义或同义词</div>
-        </div>
+        <div><h3>全库查词</h3><div class="modal-sub">在已开放课程中即时检索英文单词或中文释义</div></div>
         <button class="dock-close" onclick="closeModal()" aria-label="关闭">${ICO.close}</button>
       </div>
       <input id="quickSearchInp" class="input-field" placeholder="输入英文单词或中文释义，如 altitude / 海拔..." oninput="renderQuickSearch(this.value)" />
-      <div id="quickSearchResults" style="margin-top:14px;"></div>
+      <div id="quickSearchResults" style="margin-top:12px;"></div>
     `;
     renderQuickSearch("");
     setTimeout(() => document.getElementById("quickSearchInp")?.focus(), 40);
@@ -1744,7 +1571,7 @@ function renderQuickSearch(q) {
   for (const l of window.IELTS7000_LESSONS) {
     for (const w of l.words || []) {
       if (!kw || w[1].toLowerCase().includes(kw) || w[2].toLowerCase().includes(kw)) {
-        hits.push({ lesson: l.lesson, title: l.titleCn, w });
+        hits.push({ lesson: l.lesson, w });
         if (hits.length >= 20) break;
       }
     }
@@ -1752,16 +1579,13 @@ function renderQuickSearch(q) {
   }
   box.innerHTML = hits.length ? hits.map(h => `
     <div class="list-row">
-      <div>
-        <strong>${esc(h.w[1])}</strong>
-        <span style="font-size:12.5px;color:var(--text-muted);margin-left:8px;">${esc(h.w[2])}</span>
-      </div>
+      <div><strong>${esc(h.w[1])}</strong><span style="font-size:12.5px;color:var(--text-muted);margin-left:8px;">${esc(h.w[2])}</span></div>
       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
         <button class="chip green" style="cursor:pointer;" onclick="closeModal();openLesson(${h.lesson})">第${h.lesson}课</button>
         <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(h.w[1])}')" aria-label="发音">${ICO.vol}</button>
       </div>
     </div>
-  `).join("") : '<p style="color:var(--text-muted);font-size:13.5px;padding:12px 0;">未找到匹配词条</p>';
+  `).join("") : '<p style="color:var(--text-muted);font-size:13px;padding:10px 0;">未找到匹配词条</p>';
 }
 
 function closeModal() {
@@ -1769,90 +1593,57 @@ function closeModal() {
   modalGame = null;
   document.getElementById("modalOverlay").classList.add("hidden");
 }
+function handleModalOverlayClick(e) { if (e.target.id === "modalOverlay") closeModal(); }
 
-function handleModalOverlayClick(e) {
-  if (e.target.id === "modalOverlay") closeModal();
-}
-
-/* ===== 3-Minute Wrong/Core Words Quick Flashcard Sprint ===== */
+/* ===== 3-Minute Flashcard Sprint ===== */
 function initSprint(deckType) {
   if (modalGame?.timer) clearInterval(modalGame.timer);
   const rich = getRichLesson(state.activeLessonId) || getRichLesson(1);
   const lesson = getLesson(state.activeLessonId);
   let words = [];
-  if (deckType === "wrong" && state.wrongWords.length) {
-    words = [...state.wrongWords];
-  } else if (rich?.lexicon) {
-    words = Object.keys(rich.lexicon);
-  } else {
-    words = (lesson.words?.length ? lesson.words : getLesson(1).words).slice(0, 24).map(r => r[1]);
-  }
+  if (deckType === "wrong" && state.wrongWords.length) words = [...state.wrongWords];
+  else if (rich?.lexicon) words = Object.keys(rich.lexicon);
+  else words = (lesson.words?.length ? lesson.words : getLesson(1).words).slice(0, 24).map(r => r[1]);
+
   const deck = [...words].sort(() => Math.random() - 0.5);
-  modalGame = {
-    type: "sprint",
-    deckType,
-    queue: deck,
-    revealed: false,
-    reviewed: 0,
-    mastered: 0,
-    secLeft: 180,
-    finished: false,
-    timer: null
-  };
+  modalGame = { type: "sprint", deckType, queue: deck, revealed: false, reviewed: 0, mastered: 0, secLeft: 180, finished: false, timer: null };
   modalGame.timer = setInterval(() => {
     if (!modalGame || modalGame.type !== "sprint" || modalGame.finished) return;
     modalGame.secLeft = Math.max(0, modalGame.secLeft - 1);
     const tEl = document.getElementById("sprintTimerVal");
     if (tEl) tEl.textContent = formatMMSS(modalGame.secLeft);
-    if (modalGame.secLeft <= 0) {
-      modalGame.finished = true;
-      clearInterval(modalGame.timer);
-      drawSprint();
-    }
+    if (modalGame.secLeft <= 0) { modalGame.finished = true; clearInterval(modalGame.timer); drawSprint(); }
   }, 1000);
   drawSprint();
   if (deck.length) speakText(deck[0]);
 }
 
-function formatMMSS(sec) {
-  const m = String(Math.floor(sec / 60)).padStart(2, "0");
-  const s = String(sec % 60).padStart(2, "0");
-  return `${m}:${s}`;
-}
-
 function drawSprint() {
   const card = document.getElementById("modalCard");
-  if (!card || !modalGame) return;
   const g = modalGame;
+  if (!card || !g) return;
   const curWord = g.queue[0];
 
   card.innerHTML = `
     <div class="modal-head">
-      <div>
-        <h3>3 分钟错词 / 生词快刷</h3>
-        <div class="modal-sub">闪卡回忆自评：忘光自动插队重刷，秒认一键移出错词本</div>
-      </div>
+      <div><h3>3 分钟错词 / 生词快刷</h3><div class="modal-sub">闪卡回忆自评：忘光自动插队重刷，秒认一键移出错词本</div></div>
       <button class="dock-close" onclick="closeModal()" aria-label="关闭">${ICO.close}</button>
     </div>
-
     <div class="sprint-topbar">
       <div class="seg-tabs">
         <button class="seg-tab ${g.deckType === 'wrong' ? 'active' : ''}" onclick="initSprint('wrong')">错词本 (${state.wrongWords.length})</button>
         <button class="seg-tab ${g.deckType === 'core' ? 'active' : ''}" onclick="initSprint('core')">本课精读词</button>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;">
+      <div style="display:flex;align-items:center;gap:12px;">
         <span class="chip tabular">已刷 ${g.reviewed} · 剩余 ${g.queue.length}</span>
         <span class="sprint-timer">${ICO.clock} <span id="sprintTimerVal">${formatMMSS(g.secLeft)}</span></span>
       </div>
     </div>
-
     ${g.finished || !curWord ? `
-      <div style="text-align:center;padding:30px 12px;">
-        <h3 style="font-size:20px;margin-bottom:8px;">${g.secLeft <= 0 ? '3 分钟快刷时间到' : '本轮词汇全部刷完'}</h3>
-        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;">
-          本轮共刷过 <strong class="tabular">${g.reviewed}</strong> 词，秒认掌握 <strong class="tabular">${g.mastered}</strong> 词，用时 <strong class="tabular">${180 - g.secLeft}</strong> 秒。
-        </p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <div style="text-align:center;padding:28px 12px;">
+        <h3 style="font-size:19px;margin-bottom:8px;">${g.secLeft <= 0 ? '3 分钟快刷时间到' : '本轮词汇全部刷完'}</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;">本轮共刷过 <strong class="tabular">${g.reviewed}</strong> 词，秒认掌握 <strong class="tabular">${g.mastered}</strong> 词。</p>
+        <div style="display:flex;gap:10px;justify-content:center;">
           <button class="btn btn-primary" onclick="initSprint('${g.deckType}')">${ICO.refresh} 再刷 3 分钟</button>
           <button class="btn btn-outline" onclick="closeModal()">返回学习</button>
         </div>
@@ -1862,7 +1653,7 @@ function drawSprint() {
       const ipa = state.accent === "en-GB" ? info.ipaUk : info.ipaUs;
       return `
         <div class="sprint-card" onclick="revealSprintCard()">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:9px;">
             <span class="chip amber">${esc(info.band)}</span>
             ${info.awl ? '<span class="chip violet">AWL</span>' : ''}
             <button class="btn btn-xs btn-soft" onclick="event.stopPropagation();speakText('${escJs(info.word)}')">${ICO.vol} 朗读</button>
@@ -1871,50 +1662,27 @@ function drawSprint() {
           ${ipa ? `<div class="sprint-ipa">${esc(info.pos)} ${esc(ipa)}</div>` : ""}
           ${g.revealed ? `
             <div class="sprint-answer">
-              <div style="font-size:14.5px;font-weight:700;color:var(--text);">${esc(info.meaning)}</div>
-              ${info.paraphrases?.length ? `
-                <div style="font-size:12.5px;color:var(--violet);">同义替换：${esc(info.paraphrases.join(" / "))}</div>
-              ` : ""}
-              ${info.collocations?.length ? `
-                <div style="font-size:12.5px;color:var(--text-muted);">高频词伙：${esc(info.collocations.join(" · "))}</div>
-              ` : ""}
+              <div style="font-size:14px;font-weight:700;color:var(--text);">${esc(info.meaning)}</div>
+              ${info.paraphrases?.length ? `<div style="font-size:12.5px;color:var(--violet);">同义替换：${esc(info.paraphrases.join(" / "))}</div>` : ""}
+              ${info.collocations?.length ? `<div style="font-size:12px;color:var(--text-muted);">高频词伙：${esc(info.collocations.join(" · "))}</div>` : ""}
             </div>
-          ` : `
-            <div style="margin-top:18px;font-size:12.5px;color:var(--text-faint);">先在脑中回想本课语境义与同义替换，点击卡片揭晓答案</div>
-          `}
+          ` : `<div style="margin-top:16px;font-size:12.5px;color:var(--text-faint);">先回忆语境义与同义替换，点击卡片揭晓答案</div>`}
         </div>
-
         <div class="sprint-ratings">
-          <button class="rate-btn hard" onclick="rateSprint('hard')">
-            <span>彻底忘光</span>
-            <small>2 词后立刻重刷</small>
-          </button>
-          <button class="rate-btn vague" onclick="rateSprint('vague')">
-            <span>有点模糊</span>
-            <small>保留在错词本</small>
-          </button>
-          <button class="rate-btn easy" onclick="rateSprint('easy')">
-            <span>秒认掌握</span>
-            <small>移出错词本</small>
-          </button>
+          <button class="rate-btn hard" onclick="rateSprint('hard')"><span>彻底忘光</span><small>2 词后重刷</small></button>
+          <button class="rate-btn vague" onclick="rateSprint('vague')"><span>有点模糊</span><small>保留错词本</small></button>
+          <button class="rate-btn easy" onclick="rateSprint('easy')"><span>秒认掌握</span><small>移出错词本</small></button>
         </div>
       `;
     })()}
   `;
 }
 
-function revealSprintCard() {
-  if (!modalGame || modalGame.type !== "sprint") return;
-  modalGame.revealed = !modalGame.revealed;
-  drawSprint();
-}
-
+function revealSprintCard() { if (modalGame?.type === "sprint") { modalGame.revealed = !modalGame.revealed; drawSprint(); } }
 function rateSprint(level) {
   if (!modalGame || modalGame.type !== "sprint" || !modalGame.queue.length) return;
   const word = modalGame.queue.shift();
-  modalGame.reviewed++;
-  modalGame.revealed = false;
-
+  modalGame.reviewed++; modalGame.revealed = false;
   if (level === "hard") {
     if (!state.wrongWords.includes(word)) state.wrongWords.push(word);
     modalGame.queue.splice(Math.min(2, modalGame.queue.length), 0, word);
@@ -1926,66 +1694,40 @@ function rateSprint(level) {
     if (idx >= 0) state.wrongWords.splice(idx, 1);
   }
   saveState();
-  if (!modalGame.queue.length) {
-    modalGame.finished = true;
-    clearInterval(modalGame.timer);
-  } else {
-    speakText(modalGame.queue[0]);
-  }
-  drawSprint();
-  render();
+  if (!modalGame.queue.length) { modalGame.finished = true; clearInterval(modalGame.timer); }
+  else speakText(modalGame.queue[0]);
+  drawSprint(); render();
 }
 
-/* ===== Synonym Match & CN-EN Match Game ===== */
+/* ===== Match & Flip Games ===== */
 function initMatch(kind) {
   const rich = getRichLesson(state.activeLessonId);
   const lesson = getLesson(state.activeLessonId);
   let pairs = [];
   if (kind === "para" && rich?.paraphrasePairs?.length) {
-    const pool = [...rich.paraphrasePairs].sort(() => Math.random() - 0.5).slice(0, 8);
-    pairs = pool.map((p, i) => ({ id: i, left: p.core, right: `${p.target}（${p.hint}）` }));
+    pairs = [...rich.paraphrasePairs].sort(() => Math.random() - 0.5).slice(0, 8).map((p, i) => ({ id: i, left: p.core, right: `${p.target}（${p.hint}）` }));
   } else {
     const src = [...(lesson.words?.length ? lesson.words : getLesson(1).words)].sort(() => Math.random() - 0.5).slice(0, 8);
     pairs = src.map((w, i) => ({ id: i, left: w[1], right: w[2].slice(0, 20) }));
   }
   const sh = a => [...a].sort(() => Math.random() - 0.5);
-  modalGame = {
-    type: "match",
-    kind,
-    L: sh(pairs.map(p => ({ id: p.id, t: p.left }))),
-    R: sh(pairs.map(p => ({ id: p.id, t: p.right }))),
-    sL: null,
-    sR: null,
-    wrongPair: null,
-    done: new Set(),
-    tries: 0,
-    streak: 0,
-    maxStreak: 0
-  };
+  modalGame = { type: "match", kind, L: sh(pairs.map(p => ({ id: p.id, t: p.left }))), R: sh(pairs.map(p => ({ id: p.id, t: p.right }))), sL: null, sR: null, wrongPair: null, done: new Set(), tries: 0, streak: 0, maxStreak: 0 };
   drawMatch();
 }
 
 function drawMatch() {
-  const card = document.getElementById("modalCard");
-  const g = modalGame;
+  const card = document.getElementById("modalCard"), g = modalGame;
   if (!card || !g) return;
   const finished = g.done.size === g.L.length;
-
   card.innerHTML = `
     <div class="modal-head">
-      <div>
-        <h3>${g.kind === 'para' ? '雅思真题同义替换连连看' : '中英词义速配'}</h3>
-        <div class="modal-sub">已匹配 ${g.done.size}/${g.L.length} · 尝试 ${g.tries} 次 · 当前连击 ${g.streak}</div>
-      </div>
+      <div><h3>${g.kind === 'para' ? '雅思真题同义替换连连看' : '中英词义速配'}</h3><div class="modal-sub">已匹配 ${g.done.size}/${g.L.length} · 尝试 ${g.tries} 次 · 连击 ${g.streak}</div></div>
       <button class="dock-close" onclick="closeModal()" aria-label="关闭">${ICO.close}</button>
     </div>
-
     ${finished ? `
-      <div style="text-align:center;padding:28px 12px;">
-        <h3 style="font-size:20px;margin-bottom:8px;">全部配对通关</h3>
-        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;">
-          共尝试 ${g.tries} 次，最高连击 ${g.maxStreak} 次。
-        </p>
+      <div style="text-align:center;padding:26px 12px;">
+        <h3 style="font-size:19px;margin-bottom:8px;">全部配对通关</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">共尝试 ${g.tries} 次，最高连击 ${g.maxStreak} 次。</p>
         <div style="display:flex;gap:10px;justify-content:center;">
           <button class="btn btn-primary" onclick="initMatch('${g.kind}')">${ICO.refresh} 换一组再来</button>
           <button class="btn btn-outline" onclick="closeModal()">返回学习</button>
@@ -1994,16 +1736,10 @@ function drawMatch() {
     ` : `
       <div class="match-grid">
         <div class="match-col">
-          ${g.L.map(it => {
-            const isW = g.wrongPair && g.wrongPair[0] === it.id;
-            return `<button class="match-item ${g.done.has(it.id) ? 'matched' : ''} ${g.sL === it.id ? 'selected' : ''} ${isW ? 'wrong shake' : ''}" onclick="pickM('L',${it.id},'${escJs(it.t)}')">${ICO.vol} ${esc(it.t)}</button>`;
-          }).join("")}
+          ${g.L.map(it => `<button class="match-item ${g.done.has(it.id) ? 'matched' : ''} ${g.sL === it.id ? 'selected' : ''} ${g.wrongPair && g.wrongPair[0] === it.id ? 'wrong shake' : ''}" onclick="pickM('L',${it.id},'${escJs(it.t)}')">${ICO.vol} ${esc(it.t)}</button>`).join("")}
         </div>
         <div class="match-col">
-          ${g.R.map(it => {
-            const isW = g.wrongPair && g.wrongPair[1] === it.id;
-            return `<button class="match-item ${g.done.has(it.id) ? 'matched' : ''} ${g.sR === it.id ? 'selected' : ''} ${isW ? 'wrong shake' : ''}" onclick="pickM('R',${it.id},'')">${esc(it.t)}</button>`;
-          }).join("")}
+          ${g.R.map(it => `<button class="match-item ${g.done.has(it.id) ? 'matched' : ''} ${g.sR === it.id ? 'selected' : ''} ${g.wrongPair && g.wrongPair[1] === it.id ? 'wrong shake' : ''}" onclick="pickM('R',${it.id},'')">${esc(it.t)}</button>`).join("")}
         </div>
       </div>
     `}
@@ -2018,43 +1754,22 @@ function pickM(side, id, speakW) {
   if (side === "L") g.sL = id; else g.sR = id;
   if (g.sL !== null && g.sR !== null) {
     g.tries++;
-    if (g.sL === g.sR) {
-      g.done.add(g.sL);
-      g.streak++;
-      g.maxStreak = Math.max(g.maxStreak, g.streak);
-      g.sL = null; g.sR = null;
-      drawMatch();
-    } else {
-      g.streak = 0;
-      g.wrongPair = [g.sL, g.sR];
+    if (g.sL === g.sR) { g.done.add(g.sL); g.streak++; g.maxStreak = Math.max(g.maxStreak, g.streak); g.sL = null; g.sR = null; drawMatch(); }
+    else {
+      g.streak = 0; g.wrongPair = [g.sL, g.sR];
       const wL = g.L.find(x => x.id === g.sL)?.t;
-      if (wL && !state.wrongWords.includes(wL)) {
-        state.wrongWords.push(wL);
-        saveState();
-      }
-      g.sL = null; g.sR = null;
-      drawMatch();
-      setTimeout(() => {
-        if (modalGame && modalGame.type === "match") {
-          modalGame.wrongPair = null;
-          drawMatch();
-        }
-      }, 420);
+      if (wL && !state.wrongWords.includes(wL)) { state.wrongWords.push(wL); saveState(); }
+      g.sL = null; g.sR = null; drawMatch();
+      setTimeout(() => { if (modalGame?.type === "match") { modalGame.wrongPair = null; drawMatch(); } }, 400);
     }
-  } else {
-    drawMatch();
-  }
+  } else drawMatch();
 }
 
-/* ===== Flip Memory Game ===== */
 function initFlip() {
   const lesson = getLesson(state.activeLessonId);
   const src = [...(lesson.words?.length ? lesson.words : getLesson(1).words)].sort(() => Math.random() - 0.5).slice(0, 6);
   const tiles = [];
-  src.forEach((w, i) => {
-    tiles.push({ pid: i, t: w[1], en: true });
-    tiles.push({ pid: i, t: w[2].slice(0, 14), en: false });
-  });
+  src.forEach((w, i) => { tiles.push({ pid: i, t: w[1], en: true }); tiles.push({ pid: i, t: w[2].slice(0, 14), en: false }); });
   tiles.sort(() => Math.random() - 0.5);
   modalGame = { type: "flip", tiles, sec: 5, open: [], done: new Set(), steps: 0, timer: null };
   modalGame.timer = setInterval(() => {
@@ -2067,24 +1782,18 @@ function initFlip() {
 }
 
 function drawFlip() {
-  const card = document.getElementById("modalCard");
-  const g = modalGame;
+  const card = document.getElementById("modalCard"), g = modalGame;
   if (!card || !g) return;
   const fin = g.done.size === 6;
-
   card.innerHTML = `
     <div class="modal-head">
-      <div>
-        <h3>记忆翻牌配对</h3>
-        <div class="modal-sub">${g.sec > 0 ? `先记住位置 · 倒计时 ${g.sec} 秒` : `已配对 ${g.done.size}/6 · 共翻 ${g.steps} 步`}</div>
-      </div>
+      <div><h3>记忆翻牌配对</h3><div class="modal-sub">${g.sec > 0 ? `先记住位置 · 倒计时 ${g.sec} 秒` : `已配对 ${g.done.size}/6 · 共翻 ${g.steps} 步`}</div></div>
       <button class="dock-close" onclick="closeModal()" aria-label="关闭">${ICO.close}</button>
     </div>
-
     ${fin ? `
-      <div style="text-align:center;padding:28px 12px;">
-        <h3 style="font-size:20px;margin-bottom:8px;">配对全部完成</h3>
-        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;">本次共用 ${g.steps} 步完成 6 组配对。</p>
+      <div style="text-align:center;padding:26px 12px;">
+        <h3 style="font-size:19px;margin-bottom:8px;">配对全部完成</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">本次共用 ${g.steps} 步完成 6 组配对。</p>
         <div style="display:flex;gap:10px;justify-content:center;">
           <button class="btn btn-primary" onclick="initFlip()">${ICO.refresh} 换词再玩</button>
           <button class="btn btn-outline" onclick="closeModal()">返回学习</button>
@@ -2093,8 +1802,7 @@ function drawFlip() {
     ` : `
       <div class="flip-grid">
         ${g.tiles.map((t, i) => {
-          const isD = g.done.has(t.pid);
-          const isR = g.sec > 0 || g.open.includes(i);
+          const isD = g.done.has(t.pid), isR = g.sec > 0 || g.open.includes(i);
           return `<button class="flip-tile ${isD ? 'done' : (isR ? 'revealed' : '')}" onclick="tapFlip(${i})">${isR || isD ? esc(t.t) : '词'}</button>`;
         }).join("")}
       </div>
@@ -2108,36 +1816,21 @@ function tapFlip(i) {
   const tile = g.tiles[i];
   if (g.done.has(tile.pid)) return;
   if (tile.en) speakText(tile.t);
-  g.open.push(i);
-  drawFlip();
+  g.open.push(i); drawFlip();
   if (g.open.length === 2) {
     g.steps++;
     const [a, b] = g.open;
-    if (g.tiles[a].pid === g.tiles[b].pid) {
-      g.done.add(g.tiles[a].pid);
-      g.open = [];
-      drawFlip();
-    } else {
-      setTimeout(() => {
-        if (modalGame && modalGame.type === "flip") {
-          modalGame.open = [];
-          drawFlip();
-        }
-      }, 650);
-    }
+    if (g.tiles[a].pid === g.tiles[b].pid) { g.done.add(g.tiles[a].pid); g.open = []; drawFlip(); }
+    else setTimeout(() => { if (modalGame?.type === "flip") { modalGame.open = []; drawFlip(); } }, 650);
   }
 }
 
-/* ===== Keyboard Shortcuts ===== */
+/* ===== Keyboard Shortcuts & Live Study Timer ===== */
 window.addEventListener("keydown", e => {
   const tag = (e.target && e.target.tagName) || "";
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
   const modalOpen = !document.getElementById("modalOverlay")?.classList.contains("hidden");
-  if (e.key === "Escape") {
-    if (modalOpen) closeModal();
-    else hidePopover();
-    return;
-  }
+  if (e.key === "Escape") { if (modalOpen) closeModal(); else hidePopover(); return; }
   if (modalOpen) return;
   if (state.view === "lesson") {
     const rich = getRichLesson(state.activeLessonId);
@@ -2148,9 +1841,15 @@ window.addEventListener("keydown", e => {
   }
 });
 
-/* ===== Boot ===== */
 window.addEventListener("DOMContentLoaded", () => {
   document.documentElement.setAttribute("data-theme", state.theme);
   updateAudioDockAccentUI();
   render();
+  setInterval(() => {
+    if (state.view === "lesson") {
+      studySeconds++;
+      const el = document.getElementById("studyTimerDisplay");
+      if (el) el.textContent = formatMMSS(studySeconds);
+    }
+  }, 1000);
 });
