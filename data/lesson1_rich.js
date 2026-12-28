@@ -36,11 +36,11 @@ window.IELTS7000_LESSON1_RICH = {
       sentenceCn: "勘测毗连的地貌时，他注意到湍急的水流不断侵蚀着地壳，并将岩石碎屑散落在山谷之间。",
       featuredWords: ["adjacent", "landscape", "current", "erode", "crust", "debris"],
       hotspots: [
-        { word: "landscape", x: 52, y: 30 },
-        { word: "current", x: 75, y: 58 },
-        { word: "erode", x: 47, y: 52 },
-        { word: "crust", x: 89, y: 54 },
-        { word: "debris", x: 20, y: 82 }
+        { word: "landscape", x: 52, y: 28 },
+        { word: "current", x: 74, y: 66 },
+        { word: "erode", x: 46, y: 52 },
+        { word: "crust", x: 86, y: 44 },
+        { word: "debris", x: 22, y: 82 }
       ]
     },
     {

@@ -2,52 +2,69 @@
 <html lang="zh-CN" data-theme="mint">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>雅思 7000</title>
-  <link rel="stylesheet" href="styles.css?v=20261228a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="雅思 7000 情景点读学习系统：6 大章 60 课零注水词库，本课语境锁定释义、雅思真题同义替换链与沉浸式自测。" />
+  <title>雅思 7000 · 情景点读学习系统</title>
+  <link rel="stylesheet" href="styles.css?v=20261228c" />
 </head>
 <body>
   <div id="appRoot"></div>
 
-  <!-- Minimal Global Audio Dock (Only shown while listening) -->
-  <div class="audio-dock hidden" id="audioDock">
-    <div class="dock-left">
-      <div class="dock-icon" id="audioPulse">
-        <svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
-      </div>
-      <div>
-        <div class="dock-title" id="audioTitle">朗读全部</div>
-        <div class="dock-sub" id="audioSub">就绪</div>
-      </div>
+  <!-- Floating Ear-Training Audio Dock (Shown while listening) -->
+  <div class="audio-dock hidden" id="audioDock" role="region" aria-label="悬浮磨耳朵随身听">
+    <div class="dock-progress-track">
+      <div class="dock-progress-fill" id="audioProgressFill" style="width:0%"></div>
     </div>
-    <div class="dock-controls">
-      <button class="icon-circle" onclick="audioPrev()" aria-label="上一词"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
-      <button class="icon-circle primary" id="audioPlayPauseBtn" onclick="toggleAudioPlay()" aria-label="播放暂停"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
-      <button class="icon-circle" onclick="audioNext()" aria-label="下一词"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
-      <select class="dock-select" id="audioModeSelect" onchange="updateAudioMode(this.value)">
-        <option value="shadow">跟读模式 · 3秒间隔</option>
-        <option value="dictate">听写模式 · 6秒间隔</option>
-        <option value="continuous">连播磨耳朵 · 1.5秒</option>
-      </select>
-      <button class="dock-close" onclick="closeAudioDock()" aria-label="关闭"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="dock-inner">
+      <div class="dock-left">
+        <div class="dock-icon" id="audioPulse">
+          <div class="eq-bars" id="audioEq">
+            <span></span><span></span><span></span>
+          </div>
+          <svg class="ui-ico dock-head-ico" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+        </div>
+        <div class="dock-meta">
+          <div class="dock-title-row">
+            <span class="dock-title" id="audioTitle">磨耳朵随身听</span>
+            <span class="dock-badge" id="audioCountBadge">0/0</span>
+            <span class="dock-countdown hidden" id="audioCountdown"></span>
+          </div>
+          <div class="dock-sub" id="audioSub">点击播放开始本课跟读</div>
+        </div>
+      </div>
+
+      <div class="dock-controls">
+        <button class="dock-pill-btn" id="audioAccentBtn" onclick="toggleAccent()" title="切换英美发音">UK</button>
+        <select class="dock-select" id="audioModeSelect" onchange="updateAudioMode(this.value)" aria-label="播放模式">
+          <option value="shadow">3秒跟读</option>
+          <option value="dictate">6秒听写</option>
+          <option value="continuous">1.5秒连播</option>
+        </select>
+        <div class="dock-transport">
+          <button class="icon-circle" onclick="audioPrev()" aria-label="上一词"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+          <button class="icon-circle primary" id="audioPlayPauseBtn" onclick="toggleAudioPlay()" aria-label="播放或暂停"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
+          <button class="icon-circle" onclick="audioNext()" aria-label="下一词"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+        </div>
+        <button class="dock-close" onclick="closeAudioDock()" aria-label="关闭随身听"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
     </div>
   </div>
 
-  <!-- Modal / Drawer Root -->
+  <!-- Modal Root -->
   <div class="modal-overlay hidden" id="modalOverlay" onclick="handleModalOverlayClick(event)">
-    <div class="modal-card" id="modalCard"></div>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
   </div>
 
-  <!-- Word Lookup Popover -->
-  <div class="word-popover hidden" id="wordPopover"></div>
+  <!-- Context-Locked Word Popover -->
+  <div class="word-popover hidden" id="wordPopover" role="dialog" aria-label="词汇语境精讲"></div>
 
-  <!-- Toast -->
-  <div class="toast-container" id="toastContainer"></div>
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <!-- Data Scripts -->
-  <script src="data/wordbank_all.js?v=20261228a"></script>
-  <script src="data/lesson1_rich.js?v=20261228a"></script>
-  <script src="data/image_manifest_ch1.js?v=20261228a"></script>
-  <script src="app.js?v=20261228a"></script>
+  <script src="data/wordbank_all.js?v=20261228c"></script>
+  <script src="data/lesson1_rich.js?v=20261228c"></script>
+  <script src="data/image_manifest_ch1.js?v=20261228c"></script>
+  <script src="app.js?v=20261228c"></script>
 </body>
 </html>

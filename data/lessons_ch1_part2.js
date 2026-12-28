@@ -1,1 +1,0 @@
-window.IELTS7000_RICH_MAP = window.IELTS7000_RICH_MAP || {};
