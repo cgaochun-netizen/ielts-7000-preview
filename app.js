@@ -606,10 +606,7 @@ function renderBookSpreadSection(rich, lesson, done) {
             </button>
           </div>
 
-          <div class="orig-en">
-            ${enHtml}
-            <button class="inline-speak-btn" onclick="speakText('${escJs(page.sentenceEn)}')" aria-label="朗读本句" title="朗读本句">${ICO.vol}</button>
-          </div>
+          <div class="orig-en">${enHtml}<button class="inline-speak-btn" onclick="speakText('${escJs(page.sentenceEn)}')" aria-label="朗读本句" title="朗读本句">${ICO.vol}</button></div>
 
           <div class="orig-cn ${state.showSceneCn ? '' : 'masked'}"
                onclick="${state.showSceneCn ? '' : 'toggleSceneCn()'}"
@@ -667,19 +664,16 @@ function renderBookSpreadSection(rich, lesson, done) {
             ` : renderArtEmptyInner(page.image, page.sceneTitle, lesson.lesson)}
           </div>
 
+          <!-- Compact IELTS Context & Paraphrase Strip beneath the HUGE 4:3 artwork -->
           <div class="focus-dive ${activeColor}">
             <div class="fd-head">
-              <div>
-                <div class="fd-word-row">
-                  <span class="fd-word">${esc(activeEntry.word)}</span>
-                  ${activeEntry.pos ? `<span class="fd-pos">${esc(activeEntry.pos)}</span>` : ""}
-                  <span class="fd-ipa">${esc(state.accent === "en-GB" ? (activeEntry.ipaUk || "") : (activeEntry.ipaUs || ""))}</span>
-                </div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
-                  <span class="chip green">本课语境锁定</span>
-                  <span class="chip amber">${esc(activeEntry.band || "Band 7.0")}</span>
-                  ${activeEntry.awl ? '<span class="chip violet">AWL</span>' : ""}
-                </div>
+              <div class="fd-word-row">
+                <span class="fd-word">${esc(activeEntry.word)}</span>
+                ${activeEntry.pos ? `<span class="fd-pos">${esc(activeEntry.pos)}</span>` : ""}
+                <span class="fd-ipa">${esc(state.accent === "en-GB" ? (activeEntry.ipaUk || "") : (activeEntry.ipaUs || ""))}</span>
+                <span class="chip green">语境锁定</span>
+                <span class="chip amber">${esc(activeEntry.band || "Band 7.0")}</span>
+                ${activeEntry.awl ? '<span class="chip violet">AWL</span>' : ""}
               </div>
               <div style="display:flex;gap:5px;flex-shrink:0;">
                 <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(activeEntry.word)}')" aria-label="发音">${ICO.vol}</button>
@@ -690,35 +684,18 @@ function renderBookSpreadSection(rich, lesson, done) {
             </div>
 
             <div class="fd-context">${esc(activeEntry.contextMeaning || activeEntry.meaning)}</div>
-            ${activeEntry.extraMeanings ? `<div class="fd-extra">${esc(activeEntry.extraMeanings)}</div>` : ""}
 
             ${activeEntry.paraphrases?.length ? `
               <div class="fd-chips-row">
                 <span class="fd-mini-lbl violet">同义替换</span>
                 ${activeEntry.paraphrases.map(p => `<button class="speak-chip para" onclick="speakText('${escJs(p)}')">${esc(p)}</button>`).join("")}
-              </div>
-            ` : ""}
-
-            ${activeEntry.collocations?.length ? `
-              <div class="fd-chips-row">
-                <span class="fd-mini-lbl">高频词伙</span>
-                ${activeEntry.collocations.slice(0, 3).map(c => `<button class="speak-chip colloc" onclick="speakText('${escJs(c)}')">${esc(c)}</button>`).join("")}
-              </div>
-            ` : ""}
-
-            ${activeEntry.exampleEn ? `
-              <div class="fd-example">
-                <div>
-                  <div class="fd-ex-en">${esc(activeEntry.exampleEn)}</div>
-                  <div class="fd-ex-cn">${esc(activeEntry.exampleCn)}</div>
-                </div>
-                <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(activeEntry.exampleEn)}')" aria-label="朗读例句">${ICO.vol}</button>
+                ${activeEntry.collocations?.length ? `<span class="fd-mini-lbl" style="margin-left:6px;">词伙</span>${activeEntry.collocations.slice(0, 2).map(c => `<button class="speak-chip colloc" onclick="speakText('${escJs(c)}')">${esc(c)}</button>`).join("")}` : ""}
               </div>
             ` : ""}
           </div>
         </div>
 
-        <!-- Column 3: 重点单词 · Pastel Color-Coded Cards -->
+        <!-- Column 3: 重点单词 · Pastel Color-Coded Cards + Active Word Example -->
         <div class="book-col col-words">
           <div class="col-head">
             <div>
@@ -751,6 +728,18 @@ function renderBookSpreadSection(rich, lesson, done) {
               `;
             }).join("")}
           </div>
+
+          ${activeEntry.exampleEn ? `
+            <div class="col-words-example">
+              <div class="cwe-head">
+                <span>${esc(activeEntry.word)} · 雅思真题例句</span>
+                <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(activeEntry.exampleEn)}')" aria-label="朗读例句">${ICO.vol} 朗读</button>
+              </div>
+              <div class="fd-ex-en">${esc(activeEntry.exampleEn)}</div>
+              <div class="fd-ex-cn">${esc(activeEntry.exampleCn)}</div>
+              ${activeEntry.extraMeanings ? `<div class="fd-extra" style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${esc(activeEntry.extraMeanings)}</div>` : ""}
+            </div>
+          ` : ""}
         </div>
       </div>
 

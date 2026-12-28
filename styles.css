@@ -333,7 +333,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
    VIEW 2: Airy Centered Single-Lesson Page (Integrated Card)
    ========================================================= */
 .lesson-wrap {
-  max-width: 1200px; margin: 0 auto; padding: 14px 22px 104px;
+  max-width: 1420px; margin: 0 auto; padding: 14px 24px 104px;
   display: flex; flex-direction: column; gap: 14px;
 }
 
@@ -367,10 +367,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .pill-ctrl.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .pill-ctrl.primary:hover { background: var(--primary-hover); color: #fff; }
 
-/* 3-Column Book Spread */
+/* 3-Column Book Spread: Center Storybook Hero Is Widest & Dominant */
 .book-spread {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.04fr) minmax(0, 0.93fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.46fr) minmax(0, 0.92fr);
   align-items: stretch;
 }
 
@@ -422,17 +422,25 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .grammar-item-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.54; }
 .grammar-item-quote { margin-top: 3px; font-size: 11.5px; font-style: italic; color: var(--primary); line-height: 1.42; }
 
-/* Column 2: Pure 4:3 Storybook Canvas + Floating Side Arrows + Lightbox + Deep-Dive */
+/* Column 2: Grand Storybook Centerpiece (Big 4:3 Artwork + Compact Context Strip) */
+.col-canvas {
+  background: linear-gradient(180deg, #f7fcf9 0%, #ffffff 100%);
+  padding: 12px 16px 14px;
+}
+[data-theme="parchment"] .col-canvas { background: linear-gradient(180deg, #faf6ec 0%, #fffdf9 100%); }
+[data-theme="dark"] .col-canvas { background: linear-gradient(180deg, #13201e 0%, #162321 100%); }
+
 .plate-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.plate-title { font-size: 12.5px; font-weight: 700; color: var(--primary); }
-.plate-tools { display: inline-flex; align-items: center; gap: 8px; }
+.plate-title { font-size: 13px; font-weight: 800; color: var(--primary); }
+.plate-tools { display: inline-flex; align-items: center; gap: 9px; }
 .micro-link { font-size: 11.5px; font-weight: 600; color: var(--text-muted); display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
 .micro-link:hover { color: var(--primary); }
 
 .art-stage {
-  position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3;
+  position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; width: 100%;
   background: linear-gradient(150deg, var(--primary-soft) 0%, var(--bg) 100%);
-  border: 1px solid var(--border); transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  border: 1px solid var(--border); box-shadow: 0 6px 22px rgba(15, 68, 51, 0.07);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .art-stage.drag-over { border: 2px dashed var(--primary); box-shadow: 0 0 0 4px var(--primary-ring); }
 .art-stage img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
@@ -473,29 +481,35 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .hotspot.active { transform: translate(-50%, -50%) scale(1.1); background: var(--primary); border-color: #fff; z-index: 9; }
 .hotspot.active::before { background: #fff; animation: pulseRing 1.8s infinite; }
 
-/* Context-Locked IELTS Word Deep-Dive Card */
+/* Compact Horizontal IELTS Context Ribbon right beneath the HUGE 4:3 artwork */
 .focus-dive {
-  margin-top: 10px; padding: 11px 13px; border-radius: 12px; background: var(--bg-elevated);
-  border: 1px solid var(--border); border-top: 3px solid var(--primary);
-  display: flex; flex-direction: column; gap: 7px; flex: 1;
+  margin-top: 11px; padding: 10px 13px; border-radius: 12px; background: var(--surface);
+  border: 1px solid var(--border); border-left: 3.5px solid var(--primary);
+  display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-xs);
 }
-.focus-dive.c-mint   { border-top-color: var(--p-mint-fg); }
-.focus-dive.c-coral  { border-top-color: var(--p-coral-fg); }
-.focus-dive.c-sky    { border-top-color: var(--p-sky-fg); }
-.focus-dive.c-amber  { border-top-color: var(--p-amber-fg); }
-.focus-dive.c-violet { border-top-color: var(--p-violet-fg); }
-.focus-dive.c-teal   { border-top-color: var(--p-teal-fg); }
+.focus-dive.c-mint   { border-left-color: var(--p-mint-fg); }
+.focus-dive.c-coral  { border-left-color: var(--p-coral-fg); }
+.focus-dive.c-sky    { border-left-color: var(--p-sky-fg); }
+.focus-dive.c-amber  { border-left-color: var(--p-amber-fg); }
+.focus-dive.c-violet { border-left-color: var(--p-violet-fg); }
+.focus-dive.c-teal   { border-left-color: var(--p-teal-fg); }
 
-.fd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.fd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .fd-word-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-.fd-word { font-size: 18.5px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+.fd-word { font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
 .fd-pos { font-size: 11.5px; font-weight: 700; color: var(--primary); }
 .fd-ipa { font-size: 11.5px; color: var(--text-faint); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-.fd-context { font-size: 12.8px; font-weight: 700; color: var(--text); line-height: 1.48; }
-.fd-extra { font-size: 11.5px; color: var(--text-muted); line-height: 1.48; }
+.fd-context { font-size: 12.6px; font-weight: 700; color: var(--text); line-height: 1.45; }
+.fd-extra { font-size: 11.4px; color: var(--text-muted); line-height: 1.45; }
 .fd-chips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .fd-mini-lbl { font-size: 11px; font-weight: 800; color: var(--text-muted); margin-right: 2px; }
 .fd-mini-lbl.violet { color: var(--violet); }
+
+.col-words-example {
+  margin-top: 12px; padding: 11px 12px; border-radius: 11px;
+  background: var(--bg-elevated); border: 1px solid var(--border-soft);
+}
+.cwe-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; font-size: 11.5px; font-weight: 800; color: var(--primary); }
 
 .speak-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7.5px; border-radius: 6px; font-size: 11.5px; font-weight: 600; transition: transform 0.14s var(--ease); }
 .speak-chip:hover { transform: translateY(-1px); }
