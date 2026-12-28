@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="雅思 7000 情景点读学习系统：6 大章 60 课零注水词库，逐页语法精析、本课语境锁定释义与雅思真题同义替换链。" />
+  <meta name="description" content="雅思 7000 情景点读学习系统：6 大章 60 课零注水词库，单课 100% 情景全覆盖、逐页语法精析与雅思真题同义替换链。" />
   <title>雅思 7000 · 情景点读学习系统</title>
-  <link rel="stylesheet" href="styles.css?v=20261228e" />
+  <link rel="stylesheet" href="styles.css?v=20261228f" />
 </head>
 <body>
   <div id="appRoot"></div>
@@ -55,16 +55,25 @@
     <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
   </div>
 
-  <!-- Context-Locked Word Popover -->
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox-overlay hidden" id="lightboxOverlay" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="关闭大图"><svg class="ui-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Anchored Context-Locked Word Popover -->
   <div class="word-popover hidden" id="wordPopover" role="dialog" aria-label="词汇语境精讲"></div>
 
   <!-- Toast Stack -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <!-- Data Scripts -->
-  <script src="data/wordbank_all.js?v=20261228e"></script>
-  <script src="data/lesson1_rich.js?v=20261228e"></script>
-  <script src="data/image_manifest_ch1.js?v=20261228e"></script>
-  <script src="app.js?v=20261228e"></script>
+  <script src="data/wordbank_all.js?v=20261228f"></script>
+  <script src="data/lesson1_rich.js?v=20261228f"></script>
+  <script src="data/image_manifest_ch1.js?v=20261228f"></script>
+  <script src="app.js?v=20261228f"></script>
 </body>
 </html>
