@@ -367,10 +367,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .pill-ctrl.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .pill-ctrl.primary:hover { background: var(--primary-hover); color: #fff; }
 
-/* 3-Column Book Spread: Center Storybook Hero Is Widest & Dominant */
+/* 3-Column Book Spread: Left Grammar | Center 3:4 Interactive Poster | Right IELTS Deep-Dive */
 .book-spread {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.46fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.50fr) minmax(0, 0.96fr);
   align-items: stretch;
 }
 
@@ -422,26 +422,146 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .grammar-item-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.54; }
 .grammar-item-quote { margin-top: 3px; font-size: 11.5px; font-style: italic; color: var(--primary); line-height: 1.42; }
 
-/* Column 2: Grand Storybook Centerpiece (Big 4:3 Artwork + Compact Context Strip) */
+/* Column 2: 1:1 Interactive 3:4 Storybook Point-to-Read Poster (100% Live HTML, Zero Clipping!) */
 .col-canvas {
-  background: linear-gradient(180deg, #f7fcf9 0%, #ffffff 100%);
-  padding: 12px 16px 14px;
+  background: var(--bg-elevated);
+  padding: 12px 14px 14px;
 }
-[data-theme="parchment"] .col-canvas { background: linear-gradient(180deg, #faf6ec 0%, #fffdf9 100%); }
-[data-theme="dark"] .col-canvas { background: linear-gradient(180deg, #13201e 0%, #162321 100%); }
 
-.plate-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.plate-title { font-size: 13px; font-weight: 800; color: var(--primary); }
-.plate-tools { display: inline-flex; align-items: center; gap: 9px; }
+.poster-sheet {
+  background: linear-gradient(180deg, #fdfefd 0%, #f3faf6 100%);
+  border: 1.5px solid #d7eae1;
+  border-radius: 16px;
+  padding: 11px 13px 13px;
+  box-shadow: 0 6px 24px rgba(15, 68, 51, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  height: 100%;
+}
+[data-theme="parchment"] .poster-sheet { background: linear-gradient(180deg, #fffdf9 0%, #f8f2e6 100%); border-color: #e6dac4; }
+[data-theme="dark"] .poster-sheet { background: linear-gradient(180deg, #162422 0%, #111d1b 100%); border-color: #253a36; }
+
+.poster-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.poster-brand-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.poster-title {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.01em;
+}
+
+.plate-tools { display: inline-flex; align-items: center; gap: 8px; }
 .micro-link { font-size: 11.5px; font-weight: 600; color: var(--text-muted); display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
 .micro-link:hover { color: var(--primary); }
 
 .art-stage {
-  position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; width: 100%;
+  position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; width: 100%;
   background: linear-gradient(150deg, var(--primary-soft) 0%, var(--bg) 100%);
-  border: 1px solid var(--border); box-shadow: 0 6px 22px rgba(15, 68, 51, 0.07);
+  border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(15, 68, 51, 0.06);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
+
+/* Interactive Sentence Point-to-Read Block Inside Poster (1:1 Red Box 1, Zero Cutoff!) */
+.poster-sentence-box {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 44px 11px 13px;
+  cursor: pointer;
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+  box-shadow: var(--shadow-xs);
+}
+.poster-sentence-box:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px rgba(15, 157, 116, 0.10);
+}
+.poster-sentence-text {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", "PingFang SC", serif;
+  font-size: 15.2px;
+  line-height: 1.62;
+  font-weight: 700;
+  color: var(--text);
+}
+.poster-spk-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgba(15, 157, 116, 0.24);
+  transition: transform 0.14s var(--ease);
+}
+.poster-sentence-box:hover .poster-spk-badge { transform: scale(1.07); }
+
+/* Interactive 2-Col Pastel Point-to-Read Word Grid Inside Poster (1:1 Red Boxes 2-5!) */
+.poster-word-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.poster-word-card {
+  border-radius: 11px;
+  padding: 8px 10px;
+  border: 1.5px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.poster-word-card:hover { transform: translateY(-1.5px); box-shadow: var(--shadow-sm); }
+
+.poster-word-card.c-mint   { background: var(--p-mint-bg);   border-color: var(--p-mint-bd); }
+.poster-word-card.c-coral  { background: var(--p-coral-bg);  border-color: var(--p-coral-bd); }
+.poster-word-card.c-sky    { background: var(--p-sky-bg);    border-color: var(--p-sky-bd); }
+.poster-word-card.c-amber  { background: var(--p-amber-bg);  border-color: var(--p-amber-bd); }
+.poster-word-card.c-violet { background: var(--p-violet-bg); border-color: var(--p-violet-bd); }
+.poster-word-card.c-teal   { background: var(--p-teal-bg);   border-color: var(--p-teal-bd); }
+
+.poster-word-card.c-mint.active   { border-color: var(--p-mint-fg);   box-shadow: 0 3px 12px rgba(13, 148, 110, 0.16); }
+.poster-word-card.c-coral.active  { border-color: var(--p-coral-fg);  box-shadow: 0 3px 12px rgba(220, 76, 100, 0.16); }
+.poster-word-card.c-sky.active    { border-color: var(--p-sky-fg);    box-shadow: 0 3px 12px rgba(29, 132, 212, 0.16); }
+.poster-word-card.c-amber.active  { border-color: var(--p-amber-fg);  box-shadow: 0 3px 12px rgba(207, 115, 6, 0.16); }
+.poster-word-card.c-violet.active { border-color: var(--p-violet-fg); box-shadow: 0 3px 12px rgba(118, 56, 224, 0.16); }
+.poster-word-card.c-teal.active   { border-color: var(--p-teal-fg);   box-shadow: 0 3px 12px rgba(15, 118, 110, 0.16); }
+
+.pw-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.pw-word { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.25; }
+.pw-ipa { font-size: 10.5px; color: var(--text-faint); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.pw-cn { font-size: 11.8px; color: var(--text-secondary); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pw-pos { font-size: 10px; font-weight: 800; margin-right: 4px; }
+.c-mint .pw-pos   { color: var(--p-mint-fg); }
+.c-coral .pw-pos  { color: var(--p-coral-fg); }
+.c-sky .pw-pos    { color: var(--p-sky-fg); }
+.c-amber .pw-pos  { color: var(--p-amber-fg); }
+.c-violet .pw-pos { color: var(--p-violet-fg); }
+.c-teal .pw-pos   { color: var(--p-teal-fg); }
 .art-stage.drag-over { border: 2px dashed var(--primary); box-shadow: 0 0 0 4px var(--primary-ring); }
 .art-stage img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
 
@@ -481,35 +601,101 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .hotspot.active { transform: translate(-50%, -50%) scale(1.1); background: var(--primary); border-color: #fff; z-index: 9; }
 .hotspot.active::before { background: #fff; animation: pulseRing 1.8s infinite; }
 
-/* Compact Horizontal IELTS Context Ribbon right beneath the HUGE 4:3 artwork */
-.focus-dive {
-  margin-top: 11px; padding: 10px 13px; border-radius: 12px; background: var(--surface);
-  border: 1px solid var(--border); border-left: 3.5px solid var(--primary);
-  display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-xs);
+/* Column 3: Dedicated IELTS Score-Boosting Deep-Dive Panel */
+.ielts-switch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
 }
-.focus-dive.c-mint   { border-left-color: var(--p-mint-fg); }
-.focus-dive.c-coral  { border-left-color: var(--p-coral-fg); }
-.focus-dive.c-sky    { border-left-color: var(--p-sky-fg); }
-.focus-dive.c-amber  { border-left-color: var(--p-amber-fg); }
-.focus-dive.c-violet { border-left-color: var(--p-violet-fg); }
-.focus-dive.c-teal   { border-left-color: var(--p-teal-fg); }
 
-.fd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ielts-mini-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  font-size: 11.8px;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: all 0.14s ease;
+}
+.ielts-mini-tab:hover { border-color: var(--primary); color: var(--primary); }
+.ielts-mini-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ielts-mini-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.c-mint .ielts-mini-dot   { background: var(--p-mint-fg); }
+.c-coral .ielts-mini-dot  { background: var(--p-coral-fg); }
+.c-sky .ielts-mini-dot    { background: var(--p-sky-fg); }
+.c-amber .ielts-mini-dot  { background: var(--p-amber-fg); }
+.c-violet .ielts-mini-dot { background: var(--p-violet-fg); }
+.c-teal .ielts-mini-dot   { background: var(--p-teal-fg); }
+.ielts-mini-tab.active .ielts-mini-dot { background: #fff; }
+
+.ielts-panel-card {
+  padding: 14px 15px;
+  border-radius: 13px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+}
+.ielts-panel-card.c-mint   { border-top-color: var(--p-mint-fg); }
+.ielts-panel-card.c-coral  { border-top-color: var(--p-coral-fg); }
+.ielts-panel-card.c-sky    { border-top-color: var(--p-sky-fg); }
+.ielts-panel-card.c-amber  { border-top-color: var(--p-amber-fg); }
+.ielts-panel-card.c-violet { border-top-color: var(--p-violet-fg); }
+.ielts-panel-card.c-teal   { border-top-color: var(--p-teal-fg); }
+
+.ielts-ctx-callout {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  border-left: 3px solid var(--primary);
+}
+.ielts-sec-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ielts-sec-lbl.violet { color: var(--violet); }
+.ielts-sec-lbl.amber { color: var(--amber); }
+
+.ielts-root-box {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.52;
+}
+
+.ielts-ex-box {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.fd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .fd-word-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-.fd-word { font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
-.fd-pos { font-size: 11.5px; font-weight: 700; color: var(--primary); }
+.fd-word { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+.fd-pos { font-size: 12px; font-weight: 700; color: var(--primary); }
 .fd-ipa { font-size: 11.5px; color: var(--text-faint); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-.fd-context { font-size: 12.6px; font-weight: 700; color: var(--text); line-height: 1.45; }
-.fd-extra { font-size: 11.4px; color: var(--text-muted); line-height: 1.45; }
+.fd-context { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.5; }
+.fd-extra { font-size: 11.6px; color: var(--text-muted); line-height: 1.5; }
 .fd-chips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .fd-mini-lbl { font-size: 11px; font-weight: 800; color: var(--text-muted); margin-right: 2px; }
 .fd-mini-lbl.violet { color: var(--violet); }
-
-.col-words-example {
-  margin-top: 12px; padding: 11px 12px; border-radius: 11px;
-  background: var(--bg-elevated); border: 1px solid var(--border-soft);
-}
-.cwe-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; font-size: 11.5px; font-weight: 800; color: var(--primary); }
 
 .speak-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7.5px; border-radius: 6px; font-size: 11.5px; font-weight: 600; transition: transform 0.14s var(--ease); }
 .speak-chip:hover { transform: translateY(-1px); }

@@ -43,7 +43,11 @@ const ICO = {
 };
 
 const CN_NUM = ["", "一", "二", "三", "四", "五", "六"];
-const SCENE_GROUP_NAMES = { 1: "第一幕 · 高崖勘测", 2: "第二幕 · 溪谷岩层", 3: "第三幕 · 暮色气象站" };
+const SCENE_GROUP_NAMES = {
+  1: "第一幕 · 反常的荒原（The Abnormal Wilderness）",
+  2: "第二幕 · 突如其来的灾难（A Sudden Calamity）",
+  3: "第三幕 · 劫后余生与反思（Aftermath & Reflection）"
+};
 const PASTEL_PALETTE = ["c-coral", "c-sky", "c-amber", "c-mint", "c-violet", "c-teal"];
 
 const DEFAULT_STATE = {
@@ -578,7 +582,8 @@ function renderBookSpreadSection(rich, lesson, done) {
       <div class="book-card-head">
         <div class="book-head-left">
           <span class="book-en-title">${esc(rich.titleEn)}</span>
-          <span class="chip green">${Object.keys(rich.lexicon).length} 词 100% 情景全覆盖 · ${rich.pages.length} 页</span>
+          <span class="chip green">${esc(rich.seriesTag || "环球 60 站")} · ${Object.keys(rich.lexicon).length} 词全覆盖</span>
+          ${rich.cast ? `<span class="chip">${esc(rich.cast)}</span>` : ""}
         </div>
         <div class="audio-pill-strip">
           <div class="accent-seg" role="group" aria-label="英美发音切换">
@@ -629,51 +634,107 @@ function renderBookSpreadSection(rich, lesson, done) {
           ` : ""}
         </div>
 
-        <!-- Column 2: Pure 4:3 Storybook Canvas + Floating Side Arrows + Lightbox + Deep-Dive -->
+        <!-- Column 2: 1:1 Interactive 3:4 Storybook Point-to-Read Poster (Zero Baked Text, Zero Clipping!) -->
         <div class="book-col col-canvas">
-          <div class="plate-bar">
-            <span class="plate-title">${esc(page.sceneLabel || page.sceneTitle)}</span>
-            <div class="plate-tools">
-              ${imgSrc ? `<button class="micro-link" onclick="openLightbox('${escJs(imgSrc)}','${escJs(page.sceneTitle)}')">${ICO.zoom} 放大</button>` : ""}
-              <button class="micro-link" onclick="toggleHotspots()">${ICO.pin} ${state.showHotspots ? '隐热区' : '显热区'}</button>
-              ${isOverridden ? `<button class="micro-link" onclick="clearLocalImg('${escJs(page.image)}')">原图</button>` : ""}
-              <label class="micro-link">
-                ${ICO.up} 换图
-                <input type="file" accept="image/*" style="display:none;" onchange="uploadPreview('${escJs(page.image)}', this)" />
-              </label>
+          <div class="poster-sheet">
+            <div class="poster-ribbon">
+              <span class="poster-brand-tag">雅思 7000 · 点读绘本</span>
+              <span class="poster-title">${esc(rich.titleEn)} · Part ${state.pageIdx + 1}</span>
+              <div class="plate-tools">
+                ${imgSrc ? `<button class="micro-link" onclick="openLightbox('${escJs(imgSrc)}','${escJs(page.sceneTitle)}')">${ICO.zoom} 放大</button>` : ""}
+                <button class="micro-link" onclick="toggleHotspots()">${ICO.pin} ${state.showHotspots ? '隐热区' : '显热区'}</button>
+                ${isOverridden ? `<button class="micro-link" onclick="clearLocalImg('${escJs(page.image)}')">原图</button>` : ""}
+                <label class="micro-link">
+                  ${ICO.up} 换图
+                  <input type="file" accept="image/*" style="display:none;" onchange="uploadPreview('${escJs(page.image)}', this)" />
+                </label>
+              </div>
+            </div>
+
+            <div class="art-stage"
+                 id="artStage"
+                 ondragover="onArtDragOver(event)"
+                 ondragleave="onArtDragLeave(event)"
+                 ondrop="onArtDrop(event, '${escJs(page.image)}')">
+              <div class="art-drop-overlay">${ICO.up}<span>松手预览 4:3 插画并同步热区</span></div>
+              ${state.pageIdx > 0 ? `<button class="stage-nav prev" onclick="stepPage(-1)" aria-label="上一页">${ICO.back}</button>` : ""}
+              ${state.pageIdx < rich.pages.length - 1 ? `<button class="stage-nav next" onclick="stepPage(1)" aria-label="下一页">${ICO.chevRight}</button>` : ""}
+              ${imgSrc ? `
+                <img src="${imgSrc}" alt="${esc(page.sceneTitle)}" onclick="openLightbox('${escJs(imgSrc)}','${escJs(page.sceneTitle)}')" onerror="handleImgError(this,'${escJs(page.image)}')" />
+                ${state.showHotspots ? page.hotspots.map(hs => `
+                  <button class="hotspot ${hs.word === activeKey ? 'active' : ''}"
+                          style="left:${hs.x}%;top:${hs.y}%;"
+                          onclick="selectWord('${escJs(hs.word)}')">
+                    ${esc(hs.word)}
+                  </button>
+                `).join("") : ""}
+              ` : renderArtEmptyInner(page.image, page.sceneTitle, lesson.lesson)}
+            </div>
+
+            <!-- Interactive Sentence Point-to-Read Zone (Click anywhere on block to speak full sentence!) -->
+            <div class="poster-sentence-box" onclick="speakText('${escJs(page.sentenceEn)}')" title="点击整块区域朗读整句，或点击彩色词点读精讲">
+              <div class="poster-sentence-text">${renderColoredSentence(page.sentenceEn, page.featuredWords, colorMap, activeKey, "onPosterWordClick")}</div>
+              <span class="poster-spk-badge" aria-label="点读整句">${ICO.vol}</span>
+            </div>
+
+            <!-- Interactive 2-Col Pastel Point-to-Read Word Cards (Every card speaks + syncs right panel!) -->
+            <div class="poster-word-grid">
+              ${page.featuredWords.map((fw, idx) => {
+                const e = rich.lexicon[fw] || findWordInfo(fw);
+                const cc = wordColorClass(idx);
+                const ipa = state.accent === "en-GB" ? (e.ipaUk || "") : (e.ipaUs || "");
+                const shortCn = (e.contextMeaning || e.meaning || "").replace(/（.*?）/g, "");
+                return `
+                  <button class="poster-word-card ${cc} ${fw === activeKey ? 'active' : ''}" onclick="selectWord('${escJs(fw)}')">
+                    <div class="pw-row">
+                      <span class="pw-word">${esc(e.word)}</span>
+                      <span class="pc-vol">${ICO.vol}</span>
+                    </div>
+                    ${ipa ? `<div class="pw-ipa">${esc(ipa)}</div>` : ""}
+                    <div class="pw-cn">${e.pos ? `<span class="pw-pos">${esc(e.pos)}</span>` : ""}${esc(shortCn)}</div>
+                  </button>
+                `;
+              }).join("")}
             </div>
           </div>
+        </div>
 
-          <div class="art-stage"
-               id="artStage"
-               ondragover="onArtDragOver(event)"
-               ondragleave="onArtDragLeave(event)"
-               ondrop="onArtDrop(event, '${escJs(page.image)}')">
-            <div class="art-drop-overlay">${ICO.up}<span>松手预览 4:3 插画并同步热区</span></div>
-            ${state.pageIdx > 0 ? `<button class="stage-nav prev" onclick="stepPage(-1)" aria-label="上一页">${ICO.back}</button>` : ""}
-            ${state.pageIdx < rich.pages.length - 1 ? `<button class="stage-nav next" onclick="stepPage(1)" aria-label="下一页">${ICO.chevRight}</button>` : ""}
-            ${imgSrc ? `
-              <img src="${imgSrc}" alt="${esc(page.sceneTitle)}" onclick="openLightbox('${escJs(imgSrc)}','${escJs(page.sceneTitle)}')" onerror="handleImgError(this,'${escJs(page.image)}')" />
-              ${state.showHotspots ? page.hotspots.map(hs => `
-                <button class="hotspot ${hs.word === activeKey ? 'active' : ''}"
-                        style="left:${hs.x}%;top:${hs.y}%;"
-                        onclick="selectWord('${escJs(hs.word)}')">
-                  ${esc(hs.word)}
-                </button>
-              `).join("") : ""}
-            ` : renderArtEmptyInner(page.image, page.sceneTitle, lesson.lesson)}
+        <!-- Column 3: Dedicated IELTS Score-Boosting Deep-Dive Panel (Zero Duplication!) -->
+        <div class="book-col col-words">
+          <div class="col-head">
+            <div>
+              <div class="col-title">雅思提分精讲</div>
+              <div class="col-sub">点击中栏海报词卡切换 · 本页 ${page.featuredWords.length} 词</div>
+            </div>
+            <label class="micro-link" title="一次多选本地配图按文件名批量预览">
+              ${ICO.up} 批量导图
+              <input type="file" accept="image/*" multiple style="display:none;" onchange="batchUploadPreview(this)" />
+            </label>
           </div>
 
-          <!-- Compact IELTS Context & Paraphrase Strip beneath the HUGE 4:3 artwork -->
-          <div class="focus-dive ${activeColor}">
+          <div class="ielts-switch-strip" role="tablist" aria-label="快速切换本页精讲词">
+            ${page.featuredWords.map((fw, idx) => `
+              <button class="ielts-mini-tab ${wordColorClass(idx)} ${fw === activeKey ? 'active' : ''}" onclick="selectWord('${escJs(fw)}')">
+                <span class="ielts-mini-dot"></span>${esc(fw)}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="ielts-panel-card ${activeColor}">
             <div class="fd-head">
-              <div class="fd-word-row">
-                <span class="fd-word">${esc(activeEntry.word)}</span>
-                ${activeEntry.pos ? `<span class="fd-pos">${esc(activeEntry.pos)}</span>` : ""}
-                <span class="fd-ipa">${esc(state.accent === "en-GB" ? (activeEntry.ipaUk || "") : (activeEntry.ipaUs || ""))}</span>
-                <span class="chip green">语境锁定</span>
-                <span class="chip amber">${esc(activeEntry.band || "Band 7.0")}</span>
-                ${activeEntry.awl ? '<span class="chip violet">AWL</span>' : ""}
+              <div>
+                <div class="fd-word-row">
+                  <span class="fd-word">${esc(activeEntry.word)}</span>
+                  ${activeEntry.pos ? `<span class="fd-pos">${esc(activeEntry.pos)}</span>` : ""}
+                </div>
+                <div class="fd-ipa" style="margin-top:2px;">
+                  英 ${esc(activeEntry.ipaUk || "")}${activeEntry.ipaUs && activeEntry.ipaUs !== activeEntry.ipaUk ? ` · 美 ${esc(activeEntry.ipaUs)}` : ""}
+                </div>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">
+                  <span class="chip amber">${esc(activeEntry.band || "Band 7.0")}</span>
+                  ${activeEntry.awl ? '<span class="chip violet">AWL 学术核心</span>' : ""}
+                  ${(activeEntry.skills || []).map(sk => `<span class="chip">${esc(sk)}</span>`).join("")}
+                </div>
               </div>
               <div style="display:flex;gap:5px;flex-shrink:0;">
                 <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(activeEntry.word)}')" aria-label="发音">${ICO.vol}</button>
@@ -683,63 +744,47 @@ function renderBookSpreadSection(rich, lesson, done) {
               </div>
             </div>
 
-            <div class="fd-context">${esc(activeEntry.contextMeaning || activeEntry.meaning)}</div>
+            <div class="ielts-ctx-callout">
+              <div class="ielts-sec-lbl">${ICO.pin} 本课语境锁定释义</div>
+              <div class="fd-context">${esc(activeEntry.contextMeaning || activeEntry.meaning)}</div>
+            </div>
 
             ${activeEntry.paraphrases?.length ? `
-              <div class="fd-chips-row">
-                <span class="fd-mini-lbl violet">同义替换</span>
-                ${activeEntry.paraphrases.map(p => `<button class="speak-chip para" onclick="speakText('${escJs(p)}')">${esc(p)}</button>`).join("")}
-                ${activeEntry.collocations?.length ? `<span class="fd-mini-lbl" style="margin-left:6px;">词伙</span>${activeEntry.collocations.slice(0, 2).map(c => `<button class="speak-chip colloc" onclick="speakText('${escJs(c)}')">${esc(c)}</button>`).join("")}` : ""}
+              <div>
+                <div class="ielts-sec-lbl violet">${ICO.link} 雅思真题同义替换链（点击发音）</div>
+                <div class="fd-chips-row">
+                  ${activeEntry.paraphrases.map(p => `<button class="speak-chip para" onclick="speakText('${escJs(p)}')">${esc(p)}</button>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${activeEntry.collocations?.length ? `
+              <div>
+                <div class="ielts-sec-lbl">${ICO.layers} 高频雅思词伙搭配</div>
+                <div class="fd-chips-row">
+                  ${activeEntry.collocations.map(c => `<button class="speak-chip colloc" onclick="speakText('${escJs(c)}')">${esc(c)}</button>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${activeEntry.extraMeanings ? `
+              <div class="ielts-root-box">
+                <div class="ielts-sec-lbl amber">${ICO.bulb} 构词拆解 &amp; 熟词僻义</div>
+                <div>${esc(activeEntry.extraMeanings)}</div>
+              </div>
+            ` : ""}
+
+            ${activeEntry.exampleEn ? `
+              <div class="ielts-ex-box">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                  <span class="ielts-sec-lbl" style="margin-bottom:0;">${ICO.doc} 雅思真题级例句</span>
+                  <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(activeEntry.exampleEn)}')" aria-label="朗读例句">${ICO.vol} 朗读</button>
+                </div>
+                <div class="fd-ex-en">${esc(activeEntry.exampleEn)}</div>
+                <div class="fd-ex-cn">${esc(activeEntry.exampleCn)}</div>
               </div>
             ` : ""}
           </div>
-        </div>
-
-        <!-- Column 3: 重点单词 · Pastel Color-Coded Cards + Active Word Example -->
-        <div class="book-col col-words">
-          <div class="col-head">
-            <div>
-              <div class="col-title">重点单词</div>
-              <div class="col-sub">第 ${state.pageIdx + 1} / ${rich.pages.length} 页 · 本页 ${page.featuredWords.length} 词</div>
-            </div>
-            <label class="micro-link" title="一次多选本地配图按文件名批量预览">
-              ${ICO.up} 批量导图
-              <input type="file" accept="image/*" multiple style="display:none;" onchange="batchUploadPreview(this)" />
-            </label>
-          </div>
-
-          <div class="pastel-grid">
-            ${page.featuredWords.map((fw, idx) => {
-              const e = rich.lexicon[fw] || findWordInfo(fw);
-              const cc = wordColorClass(idx);
-              const ipa = state.accent === "en-GB" ? (e.ipaUk || "") : (e.ipaUs || "");
-              const shortCn = (e.contextMeaning || e.meaning || "").replace(/（.*?）/g, "");
-              return `
-                <button class="pastel-card ${cc} ${fw === activeKey ? 'active' : ''}" onclick="selectWord('${escJs(fw)}')">
-                  <div class="pc-top">
-                    <span class="pc-badge">${esc(e.pos || "core")}</span>
-                    <span class="pc-vol">${ICO.vol}</span>
-                  </div>
-                  <div class="pc-word">${esc(e.word)}</div>
-                  ${ipa ? `<div class="pc-ipa">${esc(ipa)}</div>` : ""}
-                  <div class="pc-meaning">${esc(shortCn)}</div>
-                  ${e.paraphrases?.length ? `<div class="pc-para-hint">≈ ${esc(e.paraphrases[0])}</div>` : ""}
-                </button>
-              `;
-            }).join("")}
-          </div>
-
-          ${activeEntry.exampleEn ? `
-            <div class="col-words-example">
-              <div class="cwe-head">
-                <span>${esc(activeEntry.word)} · 雅思真题例句</span>
-                <button class="btn btn-xs btn-soft" onclick="speakText('${escJs(activeEntry.exampleEn)}')" aria-label="朗读例句">${ICO.vol} 朗读</button>
-              </div>
-              <div class="fd-ex-en">${esc(activeEntry.exampleEn)}</div>
-              <div class="fd-ex-cn">${esc(activeEntry.exampleCn)}</div>
-              ${activeEntry.extraMeanings ? `<div class="fd-extra" style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${esc(activeEntry.extraMeanings)}</div>` : ""}
-            </div>
-          ` : ""}
         </div>
       </div>
 
@@ -876,6 +921,14 @@ function onOriginalWordClick(w, ev) {
   speakText(w);
   render();
   if (ev) showWordPopover(w, ev, true);
+}
+
+function onPosterWordClick(w, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  state.selectedWord = w;
+  hidePopover();
+  speakText(w);
+  render();
 }
 
 function selectWord(w) {

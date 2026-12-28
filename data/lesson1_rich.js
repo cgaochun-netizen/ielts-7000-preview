@@ -1,14 +1,15 @@
 // Flagship Interactive Lesson 1 Data — 峡谷初探 (Milo's Canyon Expedition)
-// 100% Full Coverage: All 117 real Route D Lesson 1 words woven into 25 Band 8+ literary pages,
-// each with full Chinese grammar breakdowns, context-locked IELTS definitions, paraphrases, collocations, and bilingual examples.
+// 《环球60站：小栗的纪录片手记》第1站 · Milo + Maya · 100% Full 117-Word Coverage across 25 pages.
 
 window.IELTS7000_LESSON1_RICH = {
   "lessonId": 1,
   "chapterId": 1,
   "chapterName": "第一章：自然与星野",
+  "seriesTag": "环球 60 站 · 纪录片手记",
+  "cast": "小栗 Milo（导演） · Maya（摄影师）",
   "titleCn": "峡谷初探",
   "titleEn": "Milo's Canyon Expedition",
-  "subtitle": "自然地理核心场景 · 0注水去重117实词 · 100% 情景全覆盖 + 逐页语法精析 + 雅思同义替换链",
+  "subtitle": "环球60站第1站 · 117实词100%情景全覆盖 · 逐页语法精析 + 雅思同义替换链",
   "estimatedMinutes": 24,
   "difficulty": "Band 6.5 → 8.0",
   "awlCount": 11,
@@ -16,35 +17,34 @@ window.IELTS7000_LESSON1_RICH = {
     {
       "page": 1,
       "sceneGroup": 1,
-      "sceneLabel": "Part 1 · 高崖初望",
-      "sceneTitle": "第一幕 · 高崖勘测（1/9）",
+      "sceneLabel": "第一幕 · 反常的荒原 (1/9)",
+      "sceneTitle": "第一幕 · 反常的荒原（1/9）",
       "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "After ascending a winding trail to a remarkable altitude, Milo, the curious red panda surveyor, paused atop a dramatic granite cliff overlooking a barren highland.",
-      "sentenceCn": "沿着蜿蜒山径攀至令人惊叹的高海拔处后，好奇的小熊猫勘测员小栗停驻在一座壮观的花岗岩峭壁之巅，俯瞰着脚下贫瘠的高地。",
+      "sentenceEn": "On our documentary calendar, it was supposed to be a mild spring morning, yet the climate at this high altitude felt completely abnormal.",
+      "sentenceCn": "按我们的纪录片日程日历算，今天本该是个温和的春日清晨，可这处高海拔地带的气候却反常得离谱。",
       "featuredWords": [
+        "calendar",
+        "climate",
         "altitude",
-        "dramatic",
-        "granite",
-        "cliff",
-        "barren"
+        "abnormal"
       ],
       "grammar": {
-        "formula": "时间状语 + 主语 + 同位语 + 谓语 + 地点状语 + 现在分词后置定语",
+        "formula": "时间介词短语 + 主语 + was supposed to + 转折连词 yet + 主语 + 系表结构",
         "items": [
           {
-            "title": "介词短语作时间状语",
-            "desc": "位于句首交代动作的先后顺序，用逗号与主句自然隔开。",
-            "quote": "After ascending a winding trail to a remarkable altitude"
+            "title": "be supposed to 表“本应该”",
+            "desc": "与后文转折连词 yet 形成强烈反差，瞬间拉开纪录片悬念。",
+            "quote": "it was supposed to be a mild spring morning, yet..."
           },
           {
-            "title": "同位语补充主语身份",
-            "desc": "紧跟在主语 Milo 之后，用双逗号界定，说明主角的身份与角色。",
-            "quote": "the curious red panda surveyor"
+            "title": "yet 并列转折连词",
+            "desc": "连接两个完整分句，比 but 更具书面叙事张力与意外感。",
+            "quote": "yet the climate at this high altitude felt completely abnormal"
           },
           {
-            "title": "现在分词短语作后置定语",
-            "desc": "修饰前面的 granite cliff，生动描绘悬崖居高临下俯瞰高地的画面。",
-            "quote": "overlooking a barren highland"
+            "title": "介词短语作后置定语",
+            "desc": "at this high altitude 紧跟 climate，精准限定气候异常发生的海拔位置。",
+            "quote": "the climate at this high altitude"
           }
         ]
       },
@@ -55,180 +55,221 @@ window.IELTS7000_LESSON1_RICH = {
           "y": 20
         },
         {
-          "word": "cliff",
-          "x": 68,
-          "y": 48
+          "word": "climate",
+          "x": 48,
+          "y": 24
         },
         {
-          "word": "granite",
-          "x": 52,
-          "y": 74
-        },
-        {
-          "word": "barren",
-          "x": 54,
-          "y": 36
+          "word": "abnormal",
+          "x": 62,
+          "y": 46
         }
       ]
     },
     {
       "page": 2,
       "sceneGroup": 1,
-      "sceneLabel": "Part 1 · 冰川晨风",
-      "sceneTitle": "第一幕 · 高崖勘测（2/9）",
+      "sceneLabel": "第一幕 · 反常的荒原 (2/9)",
+      "sceneTitle": "第一幕 · 反常的荒原（2/9）",
       "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "It was a crisp morning breeze drifting from the frigid glacier along the northern fringe that carried a subtle chill across the adjacent valley.",
-      "sentenceCn": "正是从北缘冰冷冰川飘来的一阵清冽晨风，将一丝隐约的寒意送过毗连的山谷。",
+      "sentenceEn": "Standing along the eastern border of the continent, Milo, the young red panda director, framed a grand landscape through his lens.",
+      "sentenceCn": "站在大陆东缘的边界线上，年轻的小熊猫导演小栗举起镜头，将眼前宏伟的地貌收入画框。",
       "featuredWords": [
-        "breeze",
-        "frigid",
-        "glacier",
-        "fringe",
-        "chill",
-        "adjacent"
-      ],
-      "grammar": {
-        "formula": "It was + 被强调主语（含分词定语） + that + 谓语 + 宾语 + 地点状语",
-        "items": [
-          {
-            "title": "It was ... that ... 强调句型",
-            "desc": "雅思阅读与写作高频高分结构，将视觉焦点聚拢在“清冽晨风”这一主语上。",
-            "quote": "It was a crisp morning breeze ... that carried a subtle chill"
-          },
-          {
-            "title": "现在分词短语作后置定语",
-            "desc": "drifting 修饰 breeze，交代微风源自冰川并顺北缘飘拂的动态。",
-            "quote": "drifting from the frigid glacier along the northern fringe"
-          },
-          {
-            "title": "介词短语作空间状语",
-            "desc": "across 引出横向掠过毗连山谷的空间纵深感。",
-            "quote": "across the adjacent valley"
-          }
-        ]
-      },
-      "hotspots": [
-        {
-          "word": "breeze",
-          "x": 32,
-          "y": 18
-        },
-        {
-          "word": "glacier",
-          "x": 78,
-          "y": 18
-        },
-        {
-          "word": "fringe",
-          "x": 24,
-          "y": 38
-        },
-        {
-          "word": "adjacent",
-          "x": 62,
-          "y": 66
-        }
-      ]
-    },
-    {
-      "page": 3,
-      "sceneGroup": 1,
-      "sceneLabel": "Part 1 · 峡谷蚀刻",
-      "sceneTitle": "第一幕 · 高崖勘测（3/9）",
-      "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "Rarely had Milo witnessed such a grand landscape, where fierce currents steadily erode the earth's crust and scatter rocky debris across the desolate hillside.",
-      "sentenceCn": "小栗鲜少见过如此宏伟的地貌——湍急的水流经年累月侵蚀着地壳，并将岩石碎屑散落在荒凉的山坡两侧。",
-      "featuredWords": [
+        "eastern",
+        "border",
+        "continent",
         "grand",
-        "landscape",
-        "current",
-        "erode",
-        "crust",
-        "debris",
-        "desolate",
-        "hillside"
+        "landscape"
       ],
       "grammar": {
-        "formula": "否定副词 + 助动词 + 主语 + 谓语 + 宾语 + 非限制性定语从句",
+        "formula": "现在分词作伴随状语 + 主语 + 同位语 + 谓语 + 宾语 + 方式状语",
         "items": [
           {
-            "title": "否定副词置句首引发部分倒装",
-            "desc": "Rarely 提前至句首时，助动词 had 置于主语 Milo 之前，是雅思写作 7.5+ 标志句式。",
-            "quote": "Rarely had Milo witnessed such a grand landscape"
+            "title": "现在分词短语作伴随状语",
+            "desc": "Standing 交代主角的站位与视角，让画面像电影开场镜头一样铺开。",
+            "quote": "Standing along the eastern border of the continent"
           },
           {
-            "title": "where 引导非限制性定语从句",
-            "desc": "修饰抽象地点 landscape，在从句中作地点状语，展开峡谷内部地质过程。",
-            "quote": "where fierce currents steadily erode the earth's crust"
+            "title": "同位语介绍主角身份",
+            "desc": "紧跟 Milo 之后用双逗号界定，自然交代小栗的纪录片导演人设。",
+            "quote": "the young red panda director"
           },
           {
-            "title": "并列谓语动词结构",
-            "desc": "erode 与 scatter 并列，精准呈现“侵蚀—搬运”两步地质作用。",
-            "quote": "erode the earth's crust and scatter rocky debris"
+            "title": "动词 frame 的影视地道用法",
+            "desc": "frame 在摄影语境中指“取景构图”，生动贴合纪录片拍摄主题。",
+            "quote": "framed a grand landscape through his lens"
           }
         ]
       },
       "hotspots": [
         {
           "word": "landscape",
-          "x": 52,
-          "y": 26
+          "x": 54,
+          "y": 28
         },
         {
-          "word": "current",
+          "word": "border",
+          "x": 24,
+          "y": 40
+        },
+        {
+          "word": "continent",
           "x": 74,
-          "y": 66
+          "y": 42
         },
         {
-          "word": "erode",
-          "x": 46,
-          "y": 52
+          "word": "grand",
+          "x": 62,
+          "y": 20
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "sceneGroup": 1,
+      "sceneLabel": "第一幕 · 反常的荒原 (3/9)",
+      "sceneTitle": "第一幕 · 反常的荒原（3/9）",
+      "image": "assets/lesson1_scene1.jpg",
+      "sentenceEn": "Driven by El Niño and rising greenhouse gases such as carbon dioxide, the once fertile hillside had turned arid and barren.",
+      "sentenceCn": "受厄尔尼诺现象和二氧化碳等不断攀升的温室气体推动，曾经肥沃的山坡如今变得干旱而贫瘠。",
+      "featuredWords": [
+        "El Niño",
+        "greenhouse",
+        "carbon dioxide",
+        "fertile",
+        "hillside",
+        "arid",
+        "barren"
+      ],
+      "grammar": {
+        "formula": "过去分词作原因状语 + 主语 + 过去完成时谓语 + 并列表语",
+        "items": [
+          {
+            "title": "过去分词短语作原因状语",
+            "desc": "Driven by... 替代 Because it was driven by...，是雅思写作 7.5+ 精炼开篇句式。",
+            "quote": "Driven by El Niño and rising greenhouse gases"
+          },
+          {
+            "title": "过去完成时表演变结果",
+            "desc": "had turned 强调土地早在拍摄前就已完成由肥沃向贫瘠的退化。",
+            "quote": "the once fertile hillside had turned arid and barren"
+          },
+          {
+            "title": "反义词组同句对比",
+            "desc": "fertile（肥沃的）与 arid / barren（干旱贫瘠的）同句对撞，词义过目不忘。",
+            "quote": "once fertile hillside ... arid and barren"
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "word": "hillside",
+          "x": 66,
+          "y": 48
         },
         {
-          "word": "crust",
-          "x": 86,
-          "y": 44
+          "word": "barren",
+          "x": 52,
+          "y": 38
         },
         {
-          "word": "debris",
-          "x": 22,
-          "y": 82
+          "word": "arid",
+          "x": 30,
+          "y": 68
         }
       ]
     },
     {
       "page": 4,
       "sceneGroup": 1,
-      "sceneLabel": "Part 1 · 极地参照",
-      "sceneTitle": "第一幕 · 高崖勘测（4/9）",
+      "sceneLabel": "第一幕 · 反常的荒原 (4/9)",
+      "sceneTitle": "第一幕 · 反常的荒原（4/9）",
       "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "Consulting his field calendar, he noted that the thermometer read two degrees Celsius, reminding him of arctic tundra and distant Antarctic peaks on the opposite hemisphere.",
-      "sentenceCn": "翻阅野外日历时，他看到温度计显示摄氏两度，这让他联想起北极苔原以及另一半球上遥远的南极雪峰。",
+      "sentenceEn": "Checking the weather forecast, Maya muttered, \"The atmosphere feels too tense—that distant glacier is melting irregularly, and regional geology is shifting fast.\"",
+      "sentenceCn": "看了一眼天气预报，搭档玛雅低声嘀咕道：“这气氛太不对劲了——远处那座冰川融化得毫无规律，这里的地质也在迅速变动。”",
       "featuredWords": [
-        "calendar",
-        "Celsius",
-        "arctic",
+        "forecast",
+        "atmosphere",
         "distant",
+        "glacier",
+        "irregularly",
+        "geology"
+      ],
+      "grammar": {
+        "formula": "现在分词作伴随状语 + 主语 + 谓语 + 直接引语对话（破折号解释并列分句）",
+        "items": [
+          {
+            "title": "自然对话激活阅读节奏",
+            "desc": "通过摄影师搭档 Maya 的口吻吐槽异常现象，让专业地理词瞬间变大白话。",
+            "quote": "Maya muttered, \"The atmosphere feels too tense...\""
+          },
+          {
+            "title": "熟词双义语境联动",
+            "desc": "atmosphere 在此既暗指紧绷的“现场气氛”，又呼应野外气象观测的“大气层”。",
+            "quote": "The atmosphere feels too tense"
+          },
+          {
+            "title": "现在进行时描绘实时剧变",
+            "desc": "is melting irregularly 与 is shifting fast 同步呈现迫在眉睫的生态危机。",
+            "quote": "that distant glacier is melting irregularly"
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "word": "glacier",
+          "x": 78,
+          "y": 18
+        },
+        {
+          "word": "distant",
+          "x": 54,
+          "y": 24
+        },
+        {
+          "word": "geology",
+          "x": 68,
+          "y": 54
+        },
+        {
+          "word": "atmosphere",
+          "x": 36,
+          "y": 18
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "sceneGroup": 1,
+      "sceneLabel": "第一幕 · 反常的荒原 (5/9)",
+      "sceneTitle": "第一幕 · 反常的荒原（5/9）",
+      "image": "assets/lesson1_scene1.jpg",
+      "sentenceEn": "Glancing at the gauge reading two degrees Celsius, Milo remarked that the chill rivaled arctic tundra and Antarctic ridges in the opposite hemisphere.",
+      "sentenceCn": "瞥了一眼显示摄氏两度的仪表，小栗感叹道，这股寒意简直堪比北极苔原与另一半球的南极山脊。",
+      "featuredWords": [
+        "Celsius",
+        "chill",
+        "arctic",
         "Antarctic",
         "hemisphere"
       ],
       "grammar": {
-        "formula": "现在分词作时间状语 + 主语 + 谓语 + that 宾语从句 + 现在分词作伴随状语",
+        "formula": "现在分词作伴随状语 + 主语 + 谓语 + that 引导宾语从句",
         "items": [
           {
-            "title": "现在分词短语作时间状语",
-            "desc": "Consulting 与主语 he 构成主动关系，凝练替代 While he consulted。",
-            "quote": "Consulting his field calendar"
+            "title": "现在分词 reading 作后置定语",
+            "desc": "the gauge reading two degrees Celsius 意为“读数为两摄氏度的仪表”，极为地道。",
+            "quote": "the gauge reading two degrees Celsius"
           },
           {
-            "title": "that 引导宾语从句",
-            "desc": "read 表示仪器“显示读数为……”，是雅思小作文与听力高频地道动词。",
-            "quote": "that the thermometer read two degrees Celsius"
+            "title": "高分动词 rival 表达“堪比”",
+            "desc": "rival 比 is as cold as 更精炼有力，直接提升雅思口语与写作词汇档次。",
+            "quote": "the chill rivaled arctic tundra and Antarctic ridges"
           },
           {
-            "title": "现在分词作伴随结果状语",
-            "desc": "reminding sb. of sth. 自然引出由低温触发的跨半球地理联想。",
-            "quote": "reminding him of arctic tundra and distant Antarctic peaks"
+            "title": "极地三词同框记忆",
+            "desc": "arctic（北极）、Antarctic（南极）、hemisphere（半球）打包记牢，彻底告别拼写混淆。",
+            "quote": "arctic tundra and Antarctic ridges in the opposite hemisphere"
           }
         ]
       },
@@ -239,68 +280,51 @@ window.IELTS7000_LESSON1_RICH = {
           "y": 22
         },
         {
-          "word": "distant",
-          "x": 54,
-          "y": 24
-        },
-        {
           "word": "Antarctic",
-          "x": 36,
+          "x": 34,
           "y": 28
         },
         {
           "word": "hemisphere",
-          "x": 68,
-          "y": 38
+          "x": 64,
+          "y": 32
         }
       ]
     },
     {
-      "page": 5,
+      "page": 6,
       "sceneGroup": 1,
-      "sceneLabel": "Part 1 · 纬度经纬",
-      "sceneTitle": "第一幕 · 高崖勘测（5/9）",
+      "sceneLabel": "第一幕 · 反常的荒原 (6/9)",
+      "sceneTitle": "第一幕 · 反常的荒原（6/9）",
       "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "Tracing the eastern continent on his map, he explained how the planet's tilted axis alters daylight from the warm equator to every high latitude.",
-      "sentenceCn": "在地图上描摹着东方大陆，他细细推演地球倾斜的自转轴如何将日照变化从温暖的赤道一直传递到每一处高纬度地带。",
+      "sentenceEn": "\"It's all about the planet's tilted axis,\" Maya explained on camera, \"which reshapes wind patterns all the way from the equator to this high latitude.\"",
+      "sentenceCn": "“这一切都源于地球倾斜的自转轴，”玛雅对着镜头科普道，“它把风系格局一路从赤道重塑到了这处高纬度地带。”",
       "featuredWords": [
-        "eastern",
-        "continent",
         "axis",
         "equator",
         "latitude"
       ],
       "grammar": {
-        "formula": "现在分词作伴随状语 + 主语 + 谓语 + how 引导宾语从句",
+        "formula": "直接引语主句 + 插入语（Maya explained） + which 非限制性定语从句",
         "items": [
           {
-            "title": "现在分词短语作伴随状语",
-            "desc": "Tracing 描绘手指顺着地图海岸线移动的动作，与主句同步展开。",
-            "quote": "Tracing the eastern continent on his map"
+            "title": "纪录片镜头科普插入语",
+            "desc": "将 explained on camera 嵌入引语中间，让对话自然流畅、画面感极强。",
+            "quote": "\"It's all about the planet's tilted axis,\" Maya explained on camera"
           },
           {
-            "title": "how 引导宾语从句",
-            "desc": "作 explained 的宾语，采用陈述语序阐明科学因果机制。",
-            "quote": "how the planet's tilted axis alters daylight"
+            "title": "which 引导非限制性定语从句",
+            "desc": "承接 tilted axis，阐明地轴倾角如何影响全球风带。",
+            "quote": "which reshapes wind patterns all the way from the equator"
           },
           {
-            "title": "from ... to ... 范围对比短语",
-            "desc": "清晰构建从赤道到高纬度的地理梯度，常用于雅思阅读科普段。",
-            "quote": "from the warm equator to every high latitude"
+            "title": "all the way from ... to ...",
+            "desc": "生动拉长空间跨度，串联起 equator（赤道）与 latitude（纬度）。",
+            "quote": "all the way from the equator to this high latitude"
           }
         ]
       },
       "hotspots": [
-        {
-          "word": "continent",
-          "x": 56,
-          "y": 46
-        },
-        {
-          "word": "eastern",
-          "x": 80,
-          "y": 42
-        },
         {
           "word": "latitude",
           "x": 38,
@@ -308,24 +332,28 @@ window.IELTS7000_LESSON1_RICH = {
         },
         {
           "word": "equator",
-          "x": 50,
+          "x": 52,
           "y": 72
+        },
+        {
+          "word": "axis",
+          "x": 48,
+          "y": 48
         }
       ]
     },
     {
-      "page": 6,
+      "page": 7,
       "sceneGroup": 1,
-      "sceneLabel": "Part 1 · 荒漠与崖隙",
-      "sceneTitle": "第一幕 · 高崖勘测（6/9）",
+      "sceneLabel": "第一幕 · 反常的荒原 (7/9)",
+      "sceneTitle": "第一幕 · 反常的荒原（7/9）",
       "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "Beyond a narrow gap between two flat hills stretched an arid desert, where prolonged drought had baked the surface dirt into brittle plates.",
-      "sentenceCn": "两座平坦小山之间一道狭窄缺口的彼端，绵延着一片干旱的荒漠；持续的旱灾早已把表层泥土炙烤成干裂的硬块。",
+      "sentenceEn": "Beyond a narrow gap between two flat hills stretched an endless desert, where prolonged drought had cracked the dry dirt like pottery.",
+      "sentenceCn": "两座平缓小山间一道狭窄缺口的彼端，绵延着无边荒漠；漫长的旱灾把干涸的泥土晒得像陶器般龟裂。",
       "featuredWords": [
         "gap",
         "flat",
         "hill",
-        "arid",
         "desert",
         "drought",
         "dirt"
@@ -334,19 +362,19 @@ window.IELTS7000_LESSON1_RICH = {
         "formula": "地点状语置句首引发完全倒装 + 主语 + where 非限制性定语从句",
         "items": [
           {
-            "title": "地点状语置句首引发完全倒装",
-            "desc": "Beyond ... 置于句首时，谓语动词 stretched 直接提到主语 an arid desert 之前，极具画面延展力。",
-            "quote": "Beyond a narrow gap between two flat hills stretched an arid desert"
+            "title": "地点状语前置完全倒装",
+            "desc": "Beyond ... 置于句首时，谓语 stretched 提前至主语之前，极具纪录片航拍开阔感。",
+            "quote": "Beyond a narrow gap between two flat hills stretched an endless desert"
           },
           {
-            "title": "过去完成时表“过去的过去”",
-            "desc": "had baked 强调旱灾对土壤的炙烤早在小栗抵达前便已持续发生。",
-            "quote": "where prolonged drought had baked the surface dirt"
+            "title": "where 引导定语从句补充细节",
+            "desc": "修饰 endless desert，交代持续干旱给地表泥土带来的物理破坏。",
+            "quote": "where prolonged drought had cracked the dry dirt"
           },
           {
-            "title": "bake ... into ... 动介结果结构",
-            "desc": "形象表达高温将松散泥土烘烤成脆硬板块的物理变化。",
-            "quote": "baked the surface dirt into brittle plates"
+            "title": "明喻修辞增强画面记忆",
+            "desc": "like pottery（像陶器般）让干裂土地的质感跃然纸上。",
+            "quote": "cracked the dry dirt like pottery"
           }
         ]
       },
@@ -362,11 +390,6 @@ window.IELTS7000_LESSON1_RICH = {
           "y": 34
         },
         {
-          "word": "arid",
-          "x": 70,
-          "y": 48
-        },
-        {
           "word": "dirt",
           "x": 28,
           "y": 82
@@ -374,35 +397,36 @@ window.IELTS7000_LESSON1_RICH = {
       ]
     },
     {
-      "page": 7,
+      "page": 8,
       "sceneGroup": 1,
-      "sceneLabel": "Part 1 · 寒霜雪崩",
-      "sceneTitle": "第一幕 · 高崖勘测（7/9）",
+      "sceneLabel": "第一幕 · 反常的荒原 (8/9)",
+      "sceneTitle": "第一幕 · 反常的荒原（8/9）",
       "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "Higher up, thin frost clung to shaded ridges that freeze overnight, reminding climbers that a single loud echo could trigger a sudden avalanche.",
-      "sentenceCn": "在更高的山脊上，薄霜紧贴着夜间结冰的背阴岩棱，时刻警示着攀登者：哪怕一声响亮的回音，都可能引发突如其来的雪崩。",
+      "sentenceEn": "Rarely had they seen thin frost cling to ridges that freeze overnight, yet a crisp breeze still drifted across the quiet northern fringe.",
+      "sentenceCn": "他们鲜少见到薄霜紧贴着夜间结冰的岩脊，而一阵清冽微风此刻仍悄然拂过静谧的北部边缘。",
       "featuredWords": [
         "frost",
         "freeze",
-        "avalanche"
+        "breeze",
+        "fringe"
       ],
       "grammar": {
-        "formula": "地点状语 + 主语 + 谓语 + 定语从句 + 现在分词作伴随状语（含 that 宾语从句）",
+        "formula": "否定副词引发部分倒装 + 感官动词宾补 + 定语从句 + yet 转折并列句",
         "items": [
           {
-            "title": "that 引导限制性定语从句",
-            "desc": "修饰 shaded ridges，用一般现在时 freeze 描述高海拔山脊的常态气候特征。",
-            "quote": "that freeze overnight"
+            "title": "Rarely 置句首部分倒装",
+            "desc": "雅思写作 7.5+ 必杀句式：助动词 had 提前至主语 they 之前，强调奇观罕见。",
+            "quote": "Rarely had they seen thin frost cling to ridges"
           },
           {
-            "title": "remind sb. that ... 宾语从句",
-            "desc": "以自然景象作逻辑主语，生动传达潜在的野外安全警示。",
-            "quote": "reminding climbers that a single loud echo could trigger a sudden avalanche"
+            "title": "see sth. do sth. 感官动词结构",
+            "desc": "cling 用动词原形作宾补，细腻刻画薄霜牢牢附着岩壁的静态特写。",
+            "quote": "seen thin frost cling to ridges"
           },
           {
-            "title": "情态动词 could 表潜在风险",
-            "desc": "在安全说明与学术推测中，could 准确传达“有可能会触发”的客观风险。",
-            "quote": "could trigger a sudden avalanche"
+            "title": "yet 营造暴风雨前的宁静",
+            "desc": "用温柔微风为下一页突如其来的灾难埋下情绪伏笔。",
+            "quote": "yet a crisp breeze still drifted across the quiet northern fringe"
           }
         ]
       },
@@ -413,49 +437,51 @@ window.IELTS7000_LESSON1_RICH = {
           "y": 22
         },
         {
-          "word": "freeze",
-          "x": 42,
-          "y": 24
+          "word": "breeze",
+          "x": 32,
+          "y": 18
         },
         {
-          "word": "avalanche",
-          "x": 84,
-          "y": 26
+          "word": "fringe",
+          "x": 24,
+          "y": 38
         }
       ]
     },
     {
-      "page": 8,
+      "page": 9,
       "sceneGroup": 1,
-      "sceneLabel": "Part 1 · 疾风骤雹",
-      "sceneTitle": "第一幕 · 高崖勘测（8/9）",
+      "sceneLabel": "第一幕 · 反常的荒原 (9/9)",
+      "sceneTitle": "第一幕 · 反常的荒原（9/9）",
       "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "Suddenly, a sharp gust began to blow across the pass, intensifying into a howling gale before icy hail rattled against the shelter of a shallow cave.",
-      "sentenceCn": "忽地，一阵凛冽的疾风刮过山口，迅速增强为呼啸大风，紧接着冰冷的冰雹噼啪敲打在浅山洞的庇护岩壁上。",
+      "sentenceEn": "Before Milo could reply, a dramatic gust began to blow across the pass, swelling into a destructive gale as a lightning flash split the horizon.",
+      "sentenceCn": "小栗还没来得及回话，一阵猛烈的骤风便刮过山口，迅速演变为破坏力惊人的大风，与此同时一道闪电划破了地平线。",
       "featuredWords": [
+        "dramatic",
         "gust",
         "blow",
+        "destructive",
         "gale",
-        "hail",
-        "cave"
+        "flash",
+        "horizon"
       ],
       "grammar": {
-        "formula": "副词 + 主语 + 谓语 + 现在分词作结果递进状语 + before 时间状语从句",
+        "formula": "Before 时间从句 + 主语 + 谓语 + 现在分词作递进结果状语 + as 同步时间从句",
         "items": [
           {
-            "title": "现在分词作递进结果状语",
-            "desc": "intensifying into 清晰勾勒阵风逐步升级为狂风的动态演变过程。",
-            "quote": "intensifying into a howling gale"
+            "title": "Before 营造剧情突变节奏",
+            "desc": "Before Milo could reply（还没等小栗回话）瞬间把平静的科普切入高燃危机！",
+            "quote": "Before Milo could reply, a dramatic gust began to blow"
           },
           {
-            "title": "before 引导紧随其后的时间从句",
-            "desc": "译为“紧接着/还没等……就……”，营造山间天气骤变的紧凑节奏。",
-            "quote": "before icy hail rattled against the shelter of a shallow cave"
+            "title": "风力阶梯同句升级",
+            "desc": "从上一页的 breeze（微风）→ gust（阵风）→ destructive gale（破坏性大风），层次极清。",
+            "quote": "a dramatic gust ... swelling into a destructive gale"
           },
           {
-            "title": "拟声动词 rattle 增强画面感",
-            "desc": "精准刻画冰雹敲击岩石发出的清脆急促声响。",
-            "quote": "icy hail rattled against the shelter"
+            "title": "动词 split 打造大片镜头感",
+            "desc": "split the horizon（撕裂/划破地平线）极具视觉冲击力。",
+            "quote": "as a lightning flash split the horizon"
           }
         ]
       },
@@ -471,174 +497,263 @@ window.IELTS7000_LESSON1_RICH = {
           "y": 20
         },
         {
-          "word": "cave",
-          "x": 58,
-          "y": 54
-        },
-        {
-          "word": "hail",
-          "x": 46,
-          "y": 30
-        }
-      ]
-    },
-    {
-      "page": 9,
-      "sceneGroup": 1,
-      "sceneLabel": "Part 1 · 地核震颤",
-      "sceneTitle": "第一幕 · 高崖勘测（9/9）",
-      "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "Inside the cavern, Milo studied an interesting seismic chart showing how heat rising from the earth's core can make dormant vents erupt or spark a catastrophic earthquake.",
-      "sentenceCn": "在洞穴之中，小栗细读着一份引人入胜的地震图谱——图上揭示了源自地核的热量如何令休眠喷口喷发，甚至诱发灾难性地震。",
-      "featuredWords": [
-        "interesting",
-        "core",
-        "erupt",
-        "catastrophic",
-        "earthquake"
-      ],
-      "grammar": {
-        "formula": "地点状语 + 主语 + 谓语 + 宾语 + 现在分词后置定语（含 how 宾语从句）",
-        "items": [
-          {
-            "title": "现在分词短语作后置定语",
-            "desc": "showing 修饰 seismic chart，用于说明图表所呈现的科学规律，极适合雅思小作文。",
-            "quote": "showing how heat rising from the earth's core can make..."
-          },
-          {
-            "title": "make + 宾语 + 动词原形（省 to 不定式）",
-            "desc": "并列连接 erupt 与 spark 两个动词原形，阐述地热能引发的两种剧烈地质活动。",
-            "quote": "make dormant vents erupt or spark a catastrophic earthquake"
-          },
-          {
-            "title": "嵌套分词定语精简表达",
-            "desc": "rising from the earth's core 直接后置修饰 heat，避免定语从句冗长。",
-            "quote": "heat rising from the earth's core"
-          }
-        ]
-      },
-      "hotspots": [
-        {
-          "word": "core",
-          "x": 50,
-          "y": 74
-        },
-        {
-          "word": "erupt",
-          "x": 74,
-          "y": 40
-        },
-        {
-          "word": "earthquake",
-          "x": 66,
-          "y": 58
-        },
-        {
-          "word": "interesting",
-          "x": 38,
-          "y": 54
+          "word": "horizon",
+          "x": 78,
+          "y": 24
         }
       ]
     },
     {
       "page": 10,
       "sceneGroup": 2,
-      "sceneLabel": "Part 2 · 溪谷涌泉",
-      "sceneTitle": "第二幕 · 溪谷岩层（1/8）",
+      "sceneLabel": "第二幕 · 突如其来的灾难 (1/8)",
+      "sceneTitle": "第二幕 · 突如其来的灾难（1/8）",
       "image": "assets/lesson1_scene2.jpg",
-      "sentenceEn": "Descending toward a crystal brook that winds along the canyon border, he observed fresh water gush from a damp crack in the clay bank, unveiling ancient geology.",
-      "sentenceCn": "沿着峡谷边缘向一条清澈的小溪下行时，他看到清冽泉水从黏土岸壁的一道潮湿裂缝中喷涌而出，显露出古老的地质构造。",
+      "sentenceEn": "Seconds later, a heavy downpour and stinging hail pounded the ridge, while a sharp crack echoed from the granite cliff adjacent to our camp.",
+      "sentenceCn": "几秒钟后，倾盆大雨夹杂着刺骨冰雹砸向山脊，紧接着，营地毗连的花岗岩峭壁传来一声清脆的裂响。",
       "featuredWords": [
-        "brook",
-        "border",
-        "gush",
-        "damp",
+        "downpour",
+        "hail",
         "crack",
-        "clay",
-        "geology"
+        "granite",
+        "cliff",
+        "adjacent"
       ],
       "grammar": {
-        "formula": "现在分词作时间状语（含定语从句） + 主语 + 感官动词 + 宾补 + 结果状语",
+        "formula": "时间状语 + 主语 + 谓语 + while 同步并列分句（含形容词短语后置定语）",
         "items": [
           {
-            "title": "现在分词短语作时间状语",
-            "desc": "主语 he 主动执行下行动作，用 Descending 凝练替代 When he descended。",
-            "quote": "Descending toward a crystal brook that winds along the canyon border"
+            "title": "while 描绘双线同步危机",
+            "desc": "一边是暴雨冰雹当头砸下，一边是悬崖岩壁炸裂，画面紧张感拉满。",
+            "quote": "while a sharp crack echoed from the granite cliff"
           },
           {
-            "title": "感官动词 + 宾语 + 动词原形",
-            "desc": "observe ... gush 表达亲眼见证泉水喷涌而出的完整动态瞬间。",
-            "quote": "observed fresh water gush from a damp crack"
+            "title": "形容词短语后置定语",
+            "desc": "adjacent to our camp 紧随 granite cliff，清晰交代危崖就在营地正旁边。",
+            "quote": "the granite cliff adjacent to our camp"
           },
           {
-            "title": "现在分词作自然结果状语",
-            "desc": "逗号后接 unveiling，顺理成章引出水流冲刷后显露的地质岩层。",
-            "quote": "unveiling ancient geology"
+            "title": "高频词组打包记忆",
+            "desc": "downpour（暴雨）、hail（冰雹）、granite cliff（花岗岩峭壁）均为雅思听力与地理阅读常客。",
+            "quote": "heavy downpour and stinging hail"
           }
         ]
       },
       "hotspots": [
         {
-          "word": "brook",
-          "x": 68,
-          "y": 76
+          "word": "downpour",
+          "x": 24,
+          "y": 18
         },
         {
-          "word": "gush",
-          "x": 58,
-          "y": 62
+          "word": "cliff",
+          "x": 76,
+          "y": 36
         },
         {
           "word": "crack",
           "x": 50,
-          "y": 84
+          "y": 82
         },
         {
-          "word": "geology",
-          "x": 79,
-          "y": 36
-        },
-        {
-          "word": "border",
-          "x": 20,
-          "y": 40
+          "word": "granite",
+          "x": 36,
+          "y": 72
         }
       ]
     },
     {
       "page": 11,
       "sceneGroup": 2,
-      "sceneLabel": "Part 2 · 水圈循环",
-      "sceneTitle": "第二幕 · 溪谷岩层（2/8）",
+      "sceneLabel": "第二幕 · 突如其来的灾难 (2/8)",
+      "sceneTitle": "第二幕 · 突如其来的灾难（2/8）",
       "image": "assets/lesson1_scene2.jpg",
-      "sentenceEn": "Although a sudden downpour and seasonal flooding can aggravate soil degradation, clear mountain fountains continuously circulate pure water through the entire hydrosphere.",
-      "sentenceCn": "尽管突如其来的倾盆大雨和季节性洪涝会加剧土壤退化，但清澈的山泉仍在源源不断地让纯净之水在整个水圈中循环流转。",
+      "sentenceEn": "\"Run to that cave!\" Maya yelled as an avalanche of rocky debris and wet clay rushed down the slope to erode the trail.",
+      "sentenceCn": "“快躲进那个山洞！”玛雅大喊着，此刻碎石岩屑和湿黏土像雪崩一样顺坡倾泻而下，瞬间侵蚀冲毁了山径。",
       "featuredWords": [
-        "downpour",
-        "flooding",
+        "cave",
+        "avalanche",
+        "debris",
+        "clay",
+        "erode"
+      ],
+      "grammar": {
+        "formula": "祈使句呼喊 + 主语 + 谓语 + as 时间从句 + 不定式表结果",
+        "items": [
+          {
+            "title": "短促祈使句制造生死时速",
+            "desc": "\"Run to that cave!\" 短促有力，让读者像亲历纪录片惊险现场一样屏住呼吸。",
+            "quote": "\"Run to that cave!\" Maya yelled"
+          },
+          {
+            "title": "an avalanche of 灵活拓展用法",
+            "desc": "本义为雪崩，接 of debris and clay 可形象描绘泥石碎屑如雪崩般滚落。",
+            "quote": "an avalanche of rocky debris and wet clay"
+          },
+          {
+            "title": "注意 debris 发音陷阱",
+            "desc": "debris 词尾 s 不发音（/ˈdebriː/），是雅思听力与口语最容易读错的词汇之一。",
+            "quote": "rocky debris and wet clay"
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "word": "cave",
+          "x": 78,
+          "y": 36
+        },
+        {
+          "word": "debris",
+          "x": 34,
+          "y": 78
+        },
+        {
+          "word": "erode",
+          "x": 56,
+          "y": 64
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "sceneGroup": 2,
+      "sceneLabel": "第二幕 · 突如其来的灾难 (3/8)",
+      "sceneTitle": "第二幕 · 突如其来的灾难（3/8）",
+      "image": "assets/lesson1_scene2.jpg",
+      "sentenceEn": "Huddling inside the damp, frigid shelter, we watched the intensive storm aggravate the flooding outside like a catastrophic disaster.",
+      "sentenceCn": "蜷缩在潮湿而严寒的岩洞掩体里，我们眼睁睁看着高强度的风暴让外面的洪涝进一步恶化，宛如一场灾难性的大祸。",
+      "featuredWords": [
+        "damp",
+        "frigid",
+        "intensive",
         "aggravate",
-        "degrade",
+        "flooding",
+        "catastrophic",
+        "disaster"
+      ],
+      "grammar": {
+        "formula": "现在分词作伴随状语 + 主语 + 感官动词 + 宾语 + 动词原形宾补 + 介词比喻短语",
+        "items": [
+          {
+            "title": "watch + 宾语 + 动词原形",
+            "desc": "watched ... aggravate 呈现亲眼目睹暴风雨加剧洪涝的全过程。",
+            "quote": "watched the intensive storm aggravate the flooding"
+          },
+          {
+            "title": "双形容词并列烘托体感",
+            "desc": "damp, frigid（又潮又冷）让观众瞬间共情洞穴中瑟瑟发抖的真实体感。",
+            "quote": "inside the damp, frigid shelter"
+          },
+          {
+            "title": "灾难词链集中强化",
+            "desc": "intensive storm → aggravate flooding → catastrophic disaster，雅思环保大作文直接套用。",
+            "quote": "aggravate the flooding ... catastrophic disaster"
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "word": "flooding",
+          "x": 66,
+          "y": 74
+        },
+        {
+          "word": "damp",
+          "x": 24,
+          "y": 70
+        },
+        {
+          "word": "intensive",
+          "x": 46,
+          "y": 22
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "sceneGroup": 2,
+      "sceneLabel": "第二幕 · 突如其来的灾难 (4/8)",
+      "sceneTitle": "第二幕 · 突如其来的灾难（4/8）",
+      "image": "assets/lesson1_scene2.jpg",
+      "sentenceEn": "The ground trembled so violently that it felt as if the earth's crust might erupt over its molten core and spark a real earthquake.",
+      "sentenceCn": "大地剧烈震颤，仿佛地壳随时会在熔融地核之上喷发，引发一场真正的地震。",
+      "featuredWords": [
+        "crust",
+        "erupt",
+        "core",
+        "earthquake"
+      ],
+      "grammar": {
+        "formula": "so ... that ... 结果状语从句 + it felt as if 虚拟语气从句",
+        "items": [
+          {
+            "title": "so ... that ... 结果状语从句",
+            "desc": "副词 violently 被 so 强化，自然引出大地仿佛要裂开的惊悚体感。",
+            "quote": "trembled so violently that it felt as if..."
+          },
+          {
+            "title": "as if 引导虚拟比喻从句",
+            "desc": "用情态动词 might 表达“仿佛随时可能喷发”的惊心动魄感。",
+            "quote": "as if the earth's crust might erupt over its molten core"
+          },
+          {
+            "title": "地球结构词对联动",
+            "desc": "crust（地壳）与 core（地核）并肩出场，配合 erupt 与 earthquake 牢记地质主题词。",
+            "quote": "earth's crust ... molten core ... earthquake"
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "word": "crust",
+          "x": 78,
+          "y": 42
+        },
+        {
+          "word": "core",
+          "x": 48,
+          "y": 82
+        },
+        {
+          "word": "earthquake",
+          "x": 62,
+          "y": 54
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "sceneGroup": 2,
+      "sceneLabel": "第二幕 · 突如其来的灾难 (5/8)",
+      "sceneTitle": "第二幕 · 突如其来的灾难（5/8）",
+      "image": "assets/lesson1_scene2.jpg",
+      "sentenceEn": "Waiting out the tempest, Milo found an interesting archive showing how clear mountain fountains gush underground and circulate water through the hydrosphere.",
+      "sentenceCn": "在等待风暴平息的间隙，小栗翻出一份引人入胜的档案——上面展示了清澈山泉如何在地下喷涌并让水体在整个水圈中循环流转。",
+      "featuredWords": [
+        "interesting",
         "fountain",
+        "gush",
         "circulate",
         "hydrosphere"
       ],
       "grammar": {
-        "formula": "Although 让步状语从句 + 主语 + 副词 + 谓语 + 宾语 + 范围状语",
+        "formula": "现在分词作时间状语 + 主语 + 谓语 + 宾语 + 现在分词定语（含 how 从句）",
         "items": [
           {
-            "title": "Although 引导让步状语从句",
-            "desc": "雅思大作文最经典的“先抑后扬”论证框架，英文中切忌与 but 同时使用。",
-            "quote": "Although a sudden downpour and seasonal flooding can aggravate soil degradation"
+            "title": "Waiting out 地道短语",
+            "desc": "wait out the tempest 意为“静待风暴过去”，是英语母语者极其地道的叙事表达。",
+            "quote": "Waiting out the tempest"
           },
           {
-            "title": "情态动词 can 表客观规律",
-            "desc": "在学术科普语境中，can 用于陈述极端降雨可能引发的自然规律，语气严谨克制。",
-            "quote": "can aggravate soil degradation"
+            "title": "showing 引导图表/档案说明",
+            "desc": "雅思小作文流程图黄金结构：showing how ... gush and circulate ...。",
+            "quote": "showing how clear mountain fountains gush ... and circulate water"
           },
           {
-            "title": "主句刻画生态循环",
-            "desc": "continuously 与 through 介词短语共同呈现水体在水圈中生生不息的流转。",
-            "quote": "continuously circulate pure water through the entire hydrosphere"
+            "title": "词根秒拆 hydrosphere",
+            "desc": "hydro-（水）+ sphere（球层）= 水圈，与 atmosphere（大气圈）成对记忆。",
+            "quote": "circulate water through the hydrosphere"
           }
         ]
       },
@@ -649,30 +764,30 @@ window.IELTS7000_LESSON1_RICH = {
           "y": 74
         },
         {
+          "word": "gush",
+          "x": 58,
+          "y": 62
+        },
+        {
           "word": "circulate",
-          "x": 54,
-          "y": 64
+          "x": 52,
+          "y": 68
         },
         {
           "word": "hydrosphere",
-          "x": 46,
+          "x": 44,
           "y": 24
-        },
-        {
-          "word": "downpour",
-          "x": 22,
-          "y": 20
         }
       ]
     },
     {
-      "page": 12,
+      "page": 15,
       "sceneGroup": 2,
-      "sceneLabel": "Part 2 · 晨露蒸发",
-      "sceneTitle": "第二幕 · 溪谷岩层（3/8）",
+      "sceneLabel": "第二幕 · 突如其来的灾难 (6/8)",
+      "sceneTitle": "第二幕 · 突如其来的灾难（6/8）",
       "image": "assets/lesson1_scene2.jpg",
-      "sentenceEn": "As beads of morning dew began to drip from ferns and evaporate under rising solar intensity, delicate petals continued to float peacefully across the mirror-like lake.",
-      "sentenceCn": "当颗颗晨露开始从蕨叶滴落并在渐强的日光下悄然蒸发，娇嫩的花瓣依旧宁静地漂浮在如镜的湖面上。",
+      "sentenceEn": "Once the clouds broke, beads of dew began to drip from moss and evaporate under sudden solar intensity while fallen leaves continued to float on the lake.",
+      "sentenceCn": "云层一散开，颗颗露珠便从青苔滑落，在骤强的日光下悄然蒸发，而落叶仍在湖面上安静漂浮。",
       "featuredWords": [
         "dew",
         "drip",
@@ -682,22 +797,22 @@ window.IELTS7000_LESSON1_RICH = {
         "lake"
       ],
       "grammar": {
-        "formula": "As 时间状语从句（含并列不定式） + 主语 + 谓语 + 不定式宾语 + 地点状语",
+        "formula": "Once 时间状语从句 + 主语 + 谓语（并列不定式） + while 同步对比从句",
         "items": [
           {
-            "title": "As 引导同步渐进的时间从句",
-            "desc": "强调露水滴落蒸发与湖面落瓣漂浮同时发生的细腻画面。",
-            "quote": "As beads of morning dew began to drip from ferns and evaporate"
+            "title": "Once 引导优雅转场从句",
+            "desc": "Once the clouds broke（云层一散开）标志暴风雨危机正式转为明朗画风。",
+            "quote": "Once the clouds broke"
           },
           {
-            "title": "并列不定式省略第二个 to",
-            "desc": "to drip ... and (to) evaporate 简洁连贯地串联起水滴的两个去向。",
-            "quote": "began to drip from ferns and evaporate"
+            "title": "并列不定式精准刻画水态",
+            "desc": "to drip ... and evaporate（滴落并蒸发），一气呵成呈现物理相变。",
+            "quote": "began to drip from moss and evaporate"
           },
           {
-            "title": "复合形容词增强画面质感",
-            "desc": "mirror-like（如镜般的）一词点亮湖面的澄澈静谧。",
-            "quote": "across the mirror-like lake"
+            "title": "while 营造静谧画面对照",
+            "desc": "前写日光蒸腾，后写落叶浮湖，画面一动一静极具吉卜力电影美感。",
+            "quote": "while fallen leaves continued to float on the lake"
           }
         ]
       },
@@ -725,99 +840,47 @@ window.IELTS7000_LESSON1_RICH = {
       ]
     },
     {
-      "page": 13,
+      "page": 16,
       "sceneGroup": 2,
-      "sceneLabel": "Part 2 · 排水与密林",
-      "sceneTitle": "第二幕 · 溪谷岩层（4/8）",
+      "sceneLabel": "第二幕 · 突如其来的灾难 (7/8)",
+      "sceneTitle": "第二幕 · 突如其来的灾难（7/8）",
       "image": "assets/lesson1_scene2.jpg",
-      "sentenceEn": "Inspecting an artificial stone drain tucked beneath dense woodland, Milo checked whether heavy runoff might ever drown lowland saplings during an intensive storm.",
-      "sentenceCn": "勘查藏在密林下的一条人工石砌排水道时，小栗仔细核验强暴雨期间的汹涌径流是否会淹没低地幼苗。",
+      "sentenceEn": "Filming the dense forest below, Maya worried that clogged gullies might drown young saplings, and noted how the river feeds a sandy beach and gulf along the Atlantic coast.",
+      "sentenceCn": "俯拍下方茂密的森林时，玛雅担心堵塞的沟壑会淹没幼苗，同时记录下这条长河如何一路汇入大西洋沿岸的沙滩与海湾。",
       "featuredWords": [
-        "artificial",
-        "drain",
         "dense",
         "drown",
-        "intensive"
+        "beach",
+        "gulf",
+        "Atlantic",
+        "coast"
       ],
       "grammar": {
-        "formula": "现在分词作时间状语（含过去分词定语） + 主语 + 谓语 + whether 引导宾语从句",
+        "formula": "现在分词作伴随状语 + 主语 + 并列谓语（worried that ... and noted how ...）",
         "items": [
           {
-            "title": "过去分词短语作后置定语",
-            "desc": "tucked beneath dense woodland 修饰 stone drain，表被动“隐匿于密林之下”。",
-            "quote": "an artificial stone drain tucked beneath dense woodland"
+            "title": "双宾语从句呈现专业观察",
+            "desc": "worried that 表达生态担忧，noted how 展现地理水系脉络，层层递进。",
+            "quote": "worried that clogged gullies might drown ... and noted how..."
           },
           {
-            "title": "whether 引导宾语从句",
-            "desc": "作 checked 的宾语，正式学术语境中优先用 whether 表达“是否”。",
-            "quote": "whether heavy runoff might ever drown lowland saplings"
+            "title": "动词 feed 的水文地道用法",
+            "desc": "river feeds a gulf 指河流“注入/滋养海湾”，是雅思地理阅读高频熟词僻义。",
+            "quote": "the river feeds a sandy beach and gulf"
           },
           {
-            "title": "辨析 intensive 与 intensity",
-            "desc": "intensive（集中的/高强度的）作形容词修饰 storm，与前页名词 intensity 形成词族呼应。",
-            "quote": "during an intensive storm"
+            "title": "海岸水系四词串联",
+            "desc": "beach（沙滩）、gulf（海湾）、Atlantic（大西洋）、coast（海岸）一图打包记忆。",
+            "quote": "a sandy beach and gulf along the Atlantic coast"
           }
         ]
       },
       "hotspots": [
-        {
-          "word": "drain",
-          "x": 64,
-          "y": 78
-        },
         {
           "word": "dense",
           "x": 22,
           "y": 48
         },
-        {
-          "word": "artificial",
-          "x": 78,
-          "y": 36
-        },
-        {
-          "word": "intensive",
-          "x": 46,
-          "y": 24
-        }
-      ]
-    },
-    {
-      "page": 14,
-      "sceneGroup": 2,
-      "sceneLabel": "Part 2 · 大西洋彼岸",
-      "sceneTitle": "第二幕 · 溪谷岩层（5/8）",
-      "image": "assets/lesson1_scene2.jpg",
-      "sentenceEn": "Further downstream, the river meanders toward a curving gulf and sandy beach along the Atlantic coast, where tides shift irregularly with every lunar cycle.",
-      "sentenceCn": "再往下游望去，长河蜿蜒流向大西洋沿岸一处弧形海湾与沙滩，那里的潮汐随着每个月相周期不规则地起伏变化。",
-      "featuredWords": [
-        "gulf",
-        "beach",
-        "Atlantic",
-        "coast",
-        "irregularly"
-      ],
-      "grammar": {
-        "formula": "地点状语 + 主语 + 谓语 + 方向状语 + where 非限制性定语从句",
-        "items": [
-          {
-            "title": "动词 meander 描绘蜿蜒水势",
-            "desc": "精准替代 flow slowly，展现河流汇入海湾的优美弧线。",
-            "quote": "the river meanders toward a curving gulf and sandy beach"
-          },
-          {
-            "title": "where 引导非限制性定语从句",
-            "desc": "承接 Atlantic coast，补充说明沿海潮汐的周期性特征。",
-            "quote": "where tides shift irregularly with every lunar cycle"
-          },
-          {
-            "title": "方式副词 irregularly 修饰动态",
-            "desc": "ir- 否定前缀 + regular + -ly，清晰表达“无规律地变动”。",
-            "quote": "shift irregularly with every lunar cycle"
-          }
-        ]
-      },
-      "hotspots": [
         {
           "word": "gulf",
           "x": 68,
@@ -825,109 +888,47 @@ window.IELTS7000_LESSON1_RICH = {
         },
         {
           "word": "coast",
-          "x": 74,
-          "y": 46
+          "x": 76,
+          "y": 44
         },
         {
           "word": "beach",
           "x": 62,
           "y": 78
-        },
-        {
-          "word": "Atlantic",
-          "x": 84,
-          "y": 24
         }
       ]
     },
     {
-      "page": 15,
+      "page": 17,
       "sceneGroup": 2,
-      "sceneLabel": "Part 2 · 能源与废气",
-      "sceneTitle": "第二幕 · 溪谷岩层（6/8）",
+      "sceneLabel": "第二幕 · 突如其来的灾难 (8/8)",
+      "sceneTitle": "第二幕 · 突如其来的灾难（8/8）",
       "image": "assets/lesson1_scene2.jpg",
-      "sentenceEn": "In his notebook, he contrasted clean hydrogen power with natural gas and gasoline, warning that toxic exhaust fumes from urban heating could pollute pristine valleys.",
-      "sentenceCn": "他在笔记本里将清洁氢能与天然气、汽油逐一对比，并警示城市供热排出的有毒废气可能会污染纯净的山谷。",
+      "sentenceEn": "Before packing up, they reviewed observatory notes linking every coastal hurricane and shifting sky condition to heaven-wide patterns tracked during a solar eclipse.",
+      "sentenceCn": "收起器材前，两人翻看天文台笔记——里面把每一场沿海飓风和变幻的天空状况，都与日食期间追踪到的广袤天穹规律联系在一起。",
       "featuredWords": [
-        "hydrogen",
-        "gas",
-        "gasoline",
-        "fume",
-        "heating"
-      ],
-      "grammar": {
-        "formula": "地点状语 + 主语 + 谓语（contrast A with B） + 现在分词作伴随状语（含 that 从句）",
-        "items": [
-          {
-            "title": "contrast A with B 学术对比句型",
-            "desc": "雅思大作文对比清洁能源与化石燃料的高频核心结构。",
-            "quote": "contrasted clean hydrogen power with natural gas and gasoline"
-          },
-          {
-            "title": "现在分词 warning 引出警示从句",
-            "desc": "顺接对比动作，自然过渡到对城市供热尾气污染的忧虑。",
-            "quote": "warning that toxic exhaust fumes from urban heating could pollute"
-          },
-          {
-            "title": "复数 fumes 表工业/尾气烟雾",
-            "desc": "英语中谈及汽车尾气或化工废气时，fume 通常使用复数形式 fumes。",
-            "quote": "toxic exhaust fumes from urban heating"
-          }
-        ]
-      },
-      "hotspots": [
-        {
-          "word": "hydrogen",
-          "x": 40,
-          "y": 42
-        },
-        {
-          "word": "heating",
-          "x": 80,
-          "y": 54
-        },
-        {
-          "word": "fume",
-          "x": 28,
-          "y": 24
-        },
-        {
-          "word": "gas",
-          "x": 58,
-          "y": 54
-        }
-      ]
-    },
-    {
-      "page": 16,
-      "sceneGroup": 2,
-      "sceneLabel": "Part 2 · 厄尔尼诺飓风",
-      "sceneTitle": "第二幕 · 溪谷岩层（7/8）",
-      "image": "assets/lesson1_scene2.jpg",
-      "sentenceEn": "Records from the hilltop observatory revealed how an intense El Niño event can fuel a fierce hurricane, bringing lightning flashes that threaten fragile habitats.",
-      "sentenceCn": "山巅天文台的观测档案揭示了强烈的厄尔尼诺现象如何助长猛烈飓风，带来威胁脆弱栖息地的阵阵闪电。",
-      "featuredWords": [
-        "El Niño",
         "hurricane",
-        "flash"
+        "condition",
+        "heaven",
+        "eclipse"
       ],
       "grammar": {
-        "formula": "主语（含介词后置定语） + 谓语 + how 引导宾语从句 + 现在分词作结果状语",
+        "formula": "Before 时间状语 + 主语 + 谓语 + 宾语 + 现在分词定语（link A to B） + 过去分词定语",
         "items": [
           {
-            "title": "无灵主语提升学术客观度",
-            "desc": "用 Records from the hilltop observatory 作主语，比 People found 更符合雅思学术风格。",
-            "quote": "Records from the hilltop observatory revealed"
+            "title": "link A to B 核心学术动词搭配",
+            "desc": "linking ... to ... 清晰建立局部极端天气与宏大天象规律之间的科学关联。",
+            "quote": "linking every coastal hurricane ... to heaven-wide patterns"
           },
           {
-            "title": "动词 fuel 的地道隐喻用法",
-            "desc": "fuel 原指“加燃料”，此处引申为“助长/加剧极端天气”，极具 8 分表达质感。",
-            "quote": "can fuel a fierce hurricane"
+            "title": "现在分词与过去分词双重定语",
+            "desc": "linking 主动修饰 notes，tracked 被动修饰 patterns，结构凝练高级。",
+            "quote": "notes linking ... patterns tracked during a solar eclipse"
           },
           {
-            "title": "现在分词嵌套定语从句",
-            "desc": "bringing 引出连锁后果，that 从句进一步点明对生态栖息地的威胁。",
-            "quote": "bringing lightning flashes that threaten fragile habitats"
+            "title": "熟词拓展 eclipse",
+            "desc": "本课意为“日食/月食”，在雅思写作中还可作动词表“使相形见绌”。",
+            "quote": "tracked during a solar eclipse"
           }
         ]
       },
@@ -935,108 +936,52 @@ window.IELTS7000_LESSON1_RICH = {
         {
           "word": "hurricane",
           "x": 78,
-          "y": 30
+          "y": 28
         },
-        {
-          "word": "flash",
-          "x": 52,
-          "y": 20
-        },
-        {
-          "word": "El Niño",
-          "x": 28,
-          "y": 26
-        }
-      ]
-    },
-    {
-      "page": 17,
-      "sceneGroup": 2,
-      "sceneLabel": "Part 2 · 天象与大气",
-      "sceneTitle": "第二幕 · 溪谷岩层（8/8）",
-      "image": "assets/lesson1_scene2.jpg",
-      "sentenceEn": "Gazing toward the sunlit heaven above the valley, Milo logged every atmospheric condition ahead of next month's solar eclipse.",
-      "sentenceCn": "仰望山谷上方洒满阳光的天穹，小栗在下个月日食到来前逐一记录着每一项大气状况。",
-      "featuredWords": [
-        "heaven",
-        "atmosphere",
-        "condition",
-        "eclipse"
-      ],
-      "grammar": {
-        "formula": "现在分词作伴随状语 + 主语 + 谓语 + 宾语 + ahead of 时间状语",
-        "items": [
-          {
-            "title": "现在分词短语作伴随状语",
-            "desc": "Gazing toward 勾勒小栗仰望澄澈天空的专注神态。",
-            "quote": "Gazing toward the sunlit heaven above the valley"
-          },
-          {
-            "title": "ahead of 高级时间介词短语",
-            "desc": "意为“在……之前”，比 before 更具前瞻准备的正式语感。",
-            "quote": "ahead of next month's solar eclipse"
-          },
-          {
-            "title": "派生词联动记忆",
-            "desc": "文中用形容词 atmospheric 承接本课核心名词 atmosphere（大气层），强化词族活用。",
-            "quote": "logged every atmospheric condition"
-          }
-        ]
-      },
-      "hotspots": [
         {
           "word": "heaven",
-          "x": 52,
+          "x": 50,
           "y": 16
         },
         {
-          "word": "atmosphere",
-          "x": 30,
-          "y": 22
-        },
-        {
           "word": "eclipse",
-          "x": 76,
+          "x": 70,
           "y": 18
-        },
-        {
-          "word": "condition",
-          "x": 44,
-          "y": 56
         }
       ]
     },
     {
       "page": 18,
       "sceneGroup": 3,
-      "sceneLabel": "Part 3 · 暮色三角洲",
-      "sceneTitle": "第三幕 · 暮色气象站（1/8）",
+      "sceneLabel": "第三幕 · 劫后余生与反思 (1/8)",
+      "sceneTitle": "第三幕 · 劫后余生与反思（1/8）",
       "image": "assets/lesson1_scene3.jpg",
-      "sentenceEn": "At dusk, standing beside the timber weather station overlooking a fertile delta, he observed how natural silt can fertilise wetland meadows without chemical intervention.",
-      "sentenceCn": "黄昏时分，站在俯瞰肥沃三角洲的木质气象站旁，他观察着天然河泥如何在无需化学干预的情况下滋养湿地草甸。",
+      "sentenceEn": "At dusk, as we emerged onto the flat delta beside a timber weather station, golden twilight softened the humid air after the storm.",
+      "sentenceCn": "黄昏时分，当我们走出掩体踏上木质气象站旁平坦的三角洲，金色的暮光温柔地抚平了暴风雨后湿润的空气。",
       "featuredWords": [
         "dusk",
-        "fertile",
+        "emerge",
+        "flat",
         "delta",
-        "fertilise"
+        "humid"
       ],
       "grammar": {
-        "formula": "时间状语 + 现在分词作伴随状语 + 主语 + 谓语 + how 引导宾语从句",
+        "formula": "时间状语 + as 引导时间状语从句 + 主语 + 谓语 + 宾语",
         "items": [
           {
-            "title": "双层现在分词描绘空间层次",
-            "desc": "standing 修饰主语 he，overlooking 修饰 weather station，画面层层递进。",
-            "quote": "standing beside the timber weather station overlooking a fertile delta"
+            "title": "At dusk + as 从句双重时间铺陈",
+            "desc": "先定大时段（黄昏），再跟人物走出山洞的动作，电影转场丝滑自然。",
+            "quote": "At dusk, as we emerged onto the flat delta"
           },
           {
-            "title": "同根词 fertile 与 fertilise 联动",
-            "desc": "在同一语境中对比形容词 fertile（肥沃的）与动词 fertilise（施肥/使肥沃），记忆极牢。",
-            "quote": "a fertile delta ... can fertilise wetland meadows"
+            "title": "动词 soften 营造治愈氛围",
+            "desc": "soften the humid air（柔化湿润的空气），与第二幕的狂风暴雨形成强烈情感对比。",
+            "quote": "golden twilight softened the humid air"
           },
           {
-            "title": "without 介词短语表条件",
-            "desc": "简洁替代 if there is no chemical intervention，体现生态自然循环之美。",
-            "quote": "without chemical intervention"
+            "title": "AWL 核心词 emerge",
+            "desc": "emerge 是 appear 的高分学术替换，此处精准表达“从洞中走出/浮现”。",
+            "quote": "as we emerged onto the flat delta"
           }
         ]
       },
@@ -1047,168 +992,214 @@ window.IELTS7000_LESSON1_RICH = {
           "y": 16
         },
         {
-          "word": "fertile",
-          "x": 58,
-          "y": 64
-        },
-        {
           "word": "delta",
-          "x": 78,
+          "x": 76,
           "y": 66
         },
         {
-          "word": "fertilise",
-          "x": 44,
-          "y": 76
+          "word": "humid",
+          "x": 20,
+          "y": 54
+        },
+        {
+          "word": "emerge",
+          "x": 46,
+          "y": 52
         }
       ]
     },
     {
       "page": 19,
       "sceneGroup": 3,
-      "sceneLabel": "Part 3 · 温室气体警示",
-      "sceneTitle": "第三幕 · 暮色气象站（2/8）",
+      "sceneLabel": "第三幕 · 劫后余生与反思 (2/8)",
+      "sceneTitle": "第三幕 · 劫后余生与反思（2/8）",
       "image": "assets/lesson1_scene3.jpg",
-      "sentenceEn": "Yet his sensor readings soon revealed an abnormal surge in carbon dioxide and other greenhouse gases trapped over the humid plain.",
-      "sentenceCn": "然而，传感器的读数很快揭示：湿润平原上空滞留的二氧化碳及其他温室气体出现了反常激增。",
+      "sentenceEn": "Yet near a quiet brook, Milo spotted gasoline leaking from an artificial drain, threatening to contaminate the clear current downstream.",
+      "sentenceCn": "然而在一条宁静的小溪旁，小栗突然发现一条人工排水道正在渗漏汽油，随时可能污染下游清澈的水流。",
       "featuredWords": [
-        "abnormal",
-        "carbon dioxide",
-        "greenhouse",
-        "humid"
+        "brook",
+        "gasoline",
+        "artificial",
+        "drain",
+        "contaminate",
+        "current"
       ],
       "grammar": {
-        "formula": "转折副词 + 主语 + 谓语 + 宾语 + 过去分词短语作后置定语",
+        "formula": "转折连词 Yet + 地点状语 + 主语 + 感官动词 + 宾语 + 现在分词宾补 + 现在分词结果状语",
         "items": [
           {
-            "title": "Yet 置于句首实现优雅转折",
-            "desc": "由前文宁静的湿地自然转入严峻的气候异常，衔接自然有力。",
-            "quote": "Yet his sensor readings soon revealed an abnormal surge"
+            "title": "Yet 制造第三幕核心转折",
+            "desc": "刚从自然暴风雨中脱险，却发现更隐蔽的人为污染，把纪录片立意瞬间拔高。",
+            "quote": "Yet near a quiet brook, Milo spotted gasoline leaking"
           },
           {
-            "title": "过去分词短语作后置定语",
-            "desc": "trapped over the humid plain 修饰气体，精准体现温室气体“被困于低空”的物理机制。",
-            "quote": "trapped over the humid plain"
+            "title": "threatening to ... 表迫在眉睫的危害",
+            "desc": "雅思环保阅读与写作高频分词结构，意为“随时可能威胁/导致……”。",
+            "quote": "threatening to contaminate the clear current downstream"
           },
           {
-            "title": "高频环保复合术语",
-            "desc": "carbon dioxide 与 greenhouse gases 是雅思阅读和写作环保类最高频黄金搭配。",
-            "quote": "carbon dioxide and other greenhouse gases"
+            "title": "熟词僻义双连击",
+            "desc": "current 在此指“水流”（而非“当前的”），contaminate 是 pollute 的 7.5+ 同义升级。",
+            "quote": "contaminate the clear current"
           }
         ]
       },
       "hotspots": [
         {
-          "word": "abnormal",
-          "x": 48,
-          "y": 38
+          "word": "brook",
+          "x": 62,
+          "y": 72
         },
         {
-          "word": "greenhouse",
-          "x": 18,
-          "y": 46
+          "word": "drain",
+          "x": 74,
+          "y": 78
         },
         {
-          "word": "humid",
-          "x": 68,
-          "y": 54
-        },
-        {
-          "word": "carbon dioxide",
-          "x": 44,
-          "y": 24
+          "word": "contaminate",
+          "x": 58,
+          "y": 64
         }
       ]
     },
     {
       "page": 20,
       "sceneGroup": 3,
-      "sceneLabel": "Part 3 · 失当干预",
-      "sceneTitle": "第三幕 · 暮色气象站（3/8）",
+      "sceneLabel": "第三幕 · 劫后余生与反思 (3/8)",
+      "sceneTitle": "第三幕 · 劫后余生与反思（3/8）",
       "image": "assets/lesson1_scene3.jpg",
-      "sentenceEn": "He noted that inappropriate industrial zoning near river basins could contaminate drinking water and steadily deteriorate the entire regional climate.",
-      "sentenceCn": "他批注道：在河流流域附近进行不恰当的工业规划，不仅会污染饮用水源，还会令整个区域气候持续恶化。",
+      "sentenceEn": "\"Compare clean hydrogen with natural gas and urban heating,\" Maya said grimly, \"whose toxic fumes and inappropriate discharge slowly deteriorate the wetland.\"",
+      "sentenceCn": "“把清洁氢能和天然气、城市供热对比一下吧，”玛雅神色凝重地说，“那些有毒废气和不当排放正在缓慢侵蚀恶化这片湿地。”",
       "featuredWords": [
+        "hydrogen",
+        "gas",
+        "heating",
+        "fume",
         "inappropriate",
-        "contaminate",
-        "deteriorate",
-        "climate"
+        "deteriorate"
       ],
       "grammar": {
-        "formula": "主语 + 谓语 + that 宾语从句（含并列谓语动词）",
+        "formula": "祈使句对比 + 插入语 + whose 引导非限制性定语从句",
         "items": [
           {
-            "title": "学术批注动词 note + that 从句",
-            "desc": "note 在雅思学术文本中常译为“指出/记录”，简洁客观。",
-            "quote": "He noted that inappropriate industrial zoning ... could contaminate"
+            "title": "whose 引导定语从句指代事物",
+            "desc": "whose 不仅可指人，也常指代前文的能源设施，意为“其排放的有毒废气”。",
+            "quote": "whose toxic fumes and inappropriate discharge slowly deteriorate"
           },
           {
-            "title": "双核负向动词并列递进",
-            "desc": "contaminate（污染水体）→ deteriorate（恶化气候），呈现由局部到整体的因果链。",
-            "quote": "contaminate drinking water and steadily deteriorate the entire regional climate"
+            "title": "能源环保核心词汇对撞",
+            "desc": "clean hydrogen（清洁氢能）直面 gas / heating / toxic fumes，完美贴合雅思能源大作文。",
+            "quote": "clean hydrogen with natural gas and urban heating"
           },
           {
-            "title": "in- 否定前缀构词",
-            "desc": "in- + appropriate = inappropriate（不恰当的），写作评价政策失当极实用。",
-            "quote": "inappropriate industrial zoning"
+            "title": "高分负向动词 deteriorate",
+            "desc": "deteriorate（恶化）与前文 aggravate（使加剧）组成雅思 7.5+ 黄金动词搭档。",
+            "quote": "slowly deteriorate the wetland"
           }
         ]
       },
       "hotspots": [
         {
-          "word": "contaminate",
-          "x": 66,
-          "y": 72
+          "word": "heating",
+          "x": 18,
+          "y": 46
+        },
+        {
+          "word": "fume",
+          "x": 28,
+          "y": 28
         },
         {
           "word": "deteriorate",
           "x": 48,
-          "y": 36
-        },
-        {
-          "word": "climate",
-          "x": 74,
-          "y": 28
-        },
-        {
-          "word": "inappropriate",
-          "x": 20,
-          "y": 50
+          "y": 38
         }
       ]
     },
     {
       "page": 21,
       "sceneGroup": 3,
-      "sceneLabel": "Part 3 · 生态危机",
-      "sceneTitle": "第三幕 · 暮色气象站（4/8）",
+      "sceneLabel": "第三幕 · 劫后余生与反思 (4/8)",
+      "sceneTitle": "第三幕 · 劫后余生与反思（4/8）",
       "image": "assets/lesson1_scene3.jpg",
-      "sentenceEn": "Left unchecked, such destructive deforestation would endanger countless migratory birds and turn a once-thriving environment into an ecological disaster.",
-      "sentenceCn": "倘若放任不管，这种破坏性的乱砍滥伐将危及无数候鸟，并把曾经生机勃勃的环境推向生态灾难。",
+      "sentenceEn": "\"When people deforest the slopes and degrade the soil that once helped fertilise this valley, the damage turns irreversible,\" Milo spoke into his microphone.",
+      "sentenceCn": "“当人类砍伐山坡森林、让曾经滋养整片山谷肥沃的土壤不断退化时，这种破坏就会变得不可逆转，”小栗对着收音麦说道。",
       "featuredWords": [
-        "destructive",
         "deforest",
-        "endanger",
-        "environment",
-        "disaster"
+        "degrade",
+        "fertilise",
+        "irreversible"
       ],
       "grammar": {
-        "formula": "过去分词短语作条件状语 + 主语 + would + 并列谓语（endanger / turn ... into ...）",
+        "formula": "When 时间/条件从句（含定语从句） + 主句 + 叙事收尾动作",
         "items": [
           {
-            "title": "Left unchecked 凝练条件状语",
-            "desc": "雅思大作文 8 分神级句首结构，等价于 If it is left unchecked（若放任不管）。",
-            "quote": "Left unchecked, such destructive deforestation would endanger..."
+            "title": "When 从句嵌套定语从句",
+            "desc": "that once helped fertilise this valley 精准修饰 soil，今昔对比极具感染力。",
+            "quote": "the soil that once helped fertilise this valley"
           },
           {
-            "title": "turn A into B 变化句型",
-            "desc": "鲜明对照 once-thriving environment（昔日繁盛环境）与 ecological disaster（生态灾难）。",
-            "quote": "turn a once-thriving environment into an ecological disaster"
+            "title": "词根秒拆 irreversible",
+            "desc": "ir-（否定前缀）+ reverse（逆转）+ -ible（可……的）= 不可逆转的。",
+            "quote": "the damage turns irreversible"
           },
           {
-            "title": "虚拟推演 would 表严峻后果",
-            "desc": "与 Left unchecked 呼应，严谨表达未经干预时的必然恶果。",
-            "quote": "would endanger countless migratory birds"
+            "title": "动词 deforest 与 degrade 并列",
+            "desc": "直击“毁林—土退化”的生态破坏链条，写作论证可直接复用。",
+            "quote": "deforest the slopes and degrade the soil"
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "word": "deforest",
+          "x": 26,
+          "y": 34
+        },
+        {
+          "word": "fertilise",
+          "x": 58,
+          "y": 64
+        },
+        {
+          "word": "irreversible",
+          "x": 47,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "sceneGroup": 3,
+      "sceneLabel": "第三幕 · 劫后余生与反思 (5/8)",
+      "sceneTitle": "第三幕 · 劫后余生与反思（5/8）",
+      "image": "assets/lesson1_scene3.jpg",
+      "sentenceEn": "Zooming in on the desolate fringe where leaked fuel threatened to endanger migratory birds, he whispered that ignoring our environment would jeopardise the entire globe.",
+      "sentenceCn": "将镜头推向那片凄凉的山谷边缘——渗漏的燃料正威胁危及迁徙水鸟——他低声说道，漠视我们的环境终将危及整颗地球。",
+      "featuredWords": [
+        "desolate",
+        "endanger",
+        "environment",
+        "jeopardise",
+        "globe"
+      ],
+      "grammar": {
+        "formula": "现在分词作伴随状语（含 where 定语从句） + 主语 + 谓语 + that 宾语从句（动名词作主语）",
+        "items": [
+          {
+            "title": "Zooming in on 纪录片镜头语言",
+            "desc": "推近特写镜头聚焦荒凉边缘，画面与文字高度统一。",
+            "quote": "Zooming in on the desolate fringe"
+          },
+          {
+            "title": "动名词短语作从句主语",
+            "desc": "ignoring our environment 作主语，衔接 would jeopardise the entire globe，句式干脆大气。",
+            "quote": "ignoring our environment would jeopardise the entire globe"
+          },
+          {
+            "title": "同义动词梯度升级",
+            "desc": "同句先用 endanger（危及），再用 7.5+ 高分替换 jeopardise，巧妙避免重复。",
+            "quote": "endanger migratory birds ... jeopardise the entire globe"
           }
         ]
       },
@@ -1216,76 +1207,17 @@ window.IELTS7000_LESSON1_RICH = {
         {
           "word": "endanger",
           "x": 66,
-          "y": 26
+          "y": 24
         },
         {
           "word": "environment",
-          "x": 26,
-          "y": 32
-        },
-        {
-          "word": "disaster",
-          "x": 78,
-          "y": 46
-        },
-        {
-          "word": "destructive",
-          "x": 48,
-          "y": 54
-        }
-      ]
-    },
-    {
-      "page": 22,
-      "sceneGroup": 3,
-      "sceneLabel": "Part 3 · 不可逆灾祸",
-      "sceneTitle": "第三幕 · 暮色气象站（5/8）",
-      "image": "assets/lesson1_scene3.jpg",
-      "sentenceEn": "His long-term forecast carried an inevitable warning: crossing ecological tipping points would unleash irreversible calamity and jeopardise our entire globe.",
-      "sentenceCn": "他的长期预测传递出一记不可避免的警示：一旦越过生态临界点，便会酿成不可逆转的大灾祸，并危及我们整颗星球。",
-      "featuredWords": [
-        "forecast",
-        "inevitable",
-        "irreversible",
-        "calamity",
-        "jeopardise",
-        "globe"
-      ],
-      "grammar": {
-        "formula": "主语 + 谓语 + 宾语 + 冒号同位解释句（动名词作主语 + 并列推演谓语）",
-        "items": [
-          {
-            "title": "冒号引出核心论断",
-            "desc": "冒号直接展开 warning 的实质内容，句式铿锵有力，适合雅思议论文结尾点题。",
-            "quote": "an inevitable warning: crossing ecological tipping points would..."
-          },
-          {
-            "title": "动名词短语作主语",
-            "desc": "crossing ecological tipping points 精准凝练“越过生态临界点”这一核心行为。",
-            "quote": "crossing ecological tipping points would unleash"
-          },
-          {
-            "title": "雅思 8 分同义升级词链",
-            "desc": "用 irreversible calamity 与 jeopardise 替代 permanent disaster 与 endanger，词汇档次瞬间拉升。",
-            "quote": "unleash irreversible calamity and jeopardise our entire globe"
-          }
-        ]
-      },
-      "hotspots": [
-        {
-          "word": "forecast",
-          "x": 47,
-          "y": 38
+          "x": 22,
+          "y": 36
         },
         {
           "word": "globe",
-          "x": 66,
-          "y": 16
-        },
-        {
-          "word": "calamity",
-          "x": 80,
-          "y": 42
+          "x": 74,
+          "y": 20
         },
         {
           "word": "jeopardise",
@@ -1297,129 +1229,123 @@ window.IELTS7000_LESSON1_RICH = {
     {
       "page": 23,
       "sceneGroup": 3,
-      "sceneLabel": "Part 3 · 繁星浮现",
-      "sceneTitle": "第三幕 · 暮色气象站（6/8）",
+      "sceneLabel": "第三幕 · 劫后余生与反思 (6/8)",
+      "sceneTitle": "第三幕 · 劫后余生与反思（6/8）",
       "image": "assets/lesson1_scene3.jpg",
-      "sentenceEn": "As silver stars began to emerge above the quiet horizon, Milo calibrated the brass wind vane and watched the crescent moon reflect upon the still marsh.",
-      "sentenceCn": "当银色繁星开始在静谧的地平线上方悄然浮现，小栗校准好黄铜风向标，静静注视着弯月倒映在平静的湿地水面之上。",
+      "sentenceEn": "\"This calamity is not bad luck—it is an inevitable warning,\" Milo concluded, sealing his water sample beside the wooden weather vane.",
+      "sentenceCn": "“这场灾祸绝非运气不好——而是一记不可避免的警示，”小栗在木质风向标旁封好水样，郑重总结道。",
       "featuredWords": [
-        "emerge",
-        "horizon"
+        "calamity",
+        "inevitable"
       ],
       "grammar": {
-        "formula": "As 时间状语从句 + 主语 + 并列谓语（calibrated ... and watched ...）",
+        "formula": "not A — it is B 否定肯定对照句 + 叙事主句 + 现在分词作伴随动作",
         "items": [
           {
-            "title": "As 引导黄昏入夜的时间从句",
-            "desc": "细腻刻画繁星随夜幕缓缓浮现于地平线的柔美转场。",
-            "quote": "As silver stars began to emerge above the quiet horizon"
+            "title": "not A — it is B 强力论证对照",
+            "desc": "先否定“坏运气”，破折号后斩钉截铁亮出核心观点，是雅思演讲与议论文点睛之笔。",
+            "quote": "This calamity is not bad luck—it is an inevitable warning"
           },
           {
-            "title": "感官动词 watch + 宾语 + 动词原形",
-            "desc": "watched the crescent moon reflect 描绘月影静谧映照水面的完整画面。",
-            "quote": "watched the crescent moon reflect upon the still marsh"
+            "title": "现在分词收束特写动作",
+            "desc": "sealing his water sample（封存水样）赋予台词真实的科考纪实感。",
+            "quote": "sealing his water sample beside the wooden weather vane"
           },
           {
-            "title": "精准动词 calibrate 显专业度",
-            "desc": "calibrate（校准仪器）呼应小栗野外气象勘测员的细致人设。",
-            "quote": "calibrated the brass wind vane"
+            "title": "高分同义词 calamity",
+            "desc": "calamity = catastrophe / major disaster，与 AWL 核心词 inevitable 搭配极具分量。",
+            "quote": "This calamity ... an inevitable warning"
           }
         ]
       },
       "hotspots": [
         {
-          "word": "horizon",
-          "x": 78,
-          "y": 42
+          "word": "calamity",
+          "x": 47,
+          "y": 38
         },
         {
-          "word": "emerge",
-          "x": 66,
-          "y": 18
+          "word": "inevitable",
+          "x": 72,
+          "y": 40
         }
       ]
     },
     {
       "page": 24,
       "sceneGroup": 3,
-      "sceneLabel": "Part 3 · 归途沉思",
-      "sceneTitle": "第三幕 · 暮色气象站（7/8）",
+      "sceneLabel": "第三幕 · 劫后余生与反思 (7/8)",
+      "sceneTitle": "第三幕 · 劫后余生与反思（7/8）",
       "image": "assets/lesson1_scene3.jpg",
-      "sentenceEn": "Closing his leather ledger inside the lantern-lit cabin, he realized how every brook, glacier, and breeze forms one inseparable web sustaining life on Earth.",
-      "sentenceCn": "在提灯微亮的木屋里合上牛皮日志，他深深领悟到：每一条小溪、每一座冰川与每一阵微风，都编织成维系地球生命不可分割的网络。",
+      "sentenceEn": "Back inside the lantern-lit station, Maya backed up their footage of every glacier, brook, and breeze, whispering that Episode One had captured far more than scenery.",
+      "sentenceCn": "回到提灯微亮的观测站内，玛雅仔细备份好每一段冰川、小溪与微风的影像素材，轻声说第一集拍下的早已不只是风景。",
       "featuredWords": [
-        "brook",
         "glacier",
+        "brook",
         "breeze"
       ],
       "grammar": {
-        "formula": "现在分词作时间状语 + 主语 + 谓语 + how 引导宾语从句（含现在分词定语）",
+        "formula": "地点状语 + 主语 + 谓语 + 宾语 + 现在分词作伴随状语（含 that 宾语从句）",
         "items": [
           {
-            "title": "现在分词作收束动作状语",
-            "desc": "Closing his leather ledger 以温柔的收笔动作引出全篇主题升华。",
-            "quote": "Closing his leather ledger inside the lantern-lit cabin"
+            "title": "短语 back up 地道活用",
+            "desc": "back up footage 意为“备份拍摄素材”，精准呼应纪录片摄制组设定。",
+            "quote": "Maya backed up their footage"
           },
           {
-            "title": "every + 并列单数名词作主语",
-            "desc": "虽然连接三个自然意象，但由 every 统领时，谓语动词仍用第三人称单数 forms。",
-            "quote": "every brook, glacier, and breeze forms one inseparable web"
+            "title": "far more than 升华主题",
+            "desc": "far more than scenery（远不止风景）温和而有力地升华本集环保主旨。",
+            "quote": "had captured far more than scenery"
           },
           {
-            "title": "现在分词短语作后置定语",
-            "desc": "sustaining life on Earth 修饰 web，高度凝练“生态互依”主旨。",
-            "quote": "one inseparable web sustaining life on Earth"
+            "title": "三意象回顾呼应前文",
+            "desc": "轻巧回扣本课核心自然意象 glacier、brook 与 breeze，首尾圆融。",
+            "quote": "every glacier, brook, and breeze"
           }
         ]
       },
       "hotspots": [
         {
           "word": "brook",
-          "x": 62,
+          "x": 64,
           "y": 66
         },
         {
           "word": "breeze",
-          "x": 47,
+          "x": 48,
           "y": 34
-        },
-        {
-          "word": "glacier",
-          "x": 80,
-          "y": 40
         }
       ]
     },
     {
       "page": 25,
       "sceneGroup": 3,
-      "sceneLabel": "Part 3 · 明日远征",
-      "sceneTitle": "第三幕 · 暮色气象站（8/8）",
+      "sceneLabel": "第三幕 · 劫后余生与反思 (8/8)",
+      "sceneTitle": "第三幕 · 劫后余生与反思（8/8）",
       "image": "assets/lesson1_scene3.jpg",
-      "sentenceEn": "Tomorrow, carrying his compass and fresh charts, Milo would follow the river delta toward the coastal peninsula, ready to uncover the next chapter of the natural world.",
-      "sentenceCn": "明日，背上指南针与崭新图谱，小栗将顺着河口三角洲继续奔赴海岸半岛，准备揭开自然世界的下一章旅程。",
+      "sentenceEn": "Tomorrow, carrying fresh lenses and field maps, Milo and Maya would follow the delta toward the rocky coast to film Stop Two of their global documentary.",
+      "sentenceCn": "明日，背上新镜头与野外地图，小栗与玛雅将顺着三角洲奔赴岩石海岸，开机拍摄环球纪录片的第二站。",
       "featuredWords": [
         "delta",
-        "coast",
-        "landscape"
+        "coast"
       ],
       "grammar": {
-        "formula": "时间状语 + 现在分词作伴随状语 + 主语 + 过去将来时谓语 + 形容词短语作状语",
+        "formula": "时间状语 + 现在分词作伴随状语 + 主语 + 过去将来时谓语 + 不定式作目的状语",
         "items": [
           {
-            "title": "过去将来时 would 表叙事展望",
-            "desc": "站在当下黄昏视角遥望明日行程，自然衔接到第 2 课《海岸地貌与矿脉》。",
-            "quote": "Milo would follow the river delta toward the coastal peninsula"
+            "title": "过去将来时 would 埋下追更钩子",
+            "desc": "站在今夜黄昏展望明日启程，自然衔接到第 2 课《海岸地貌与矿脉》。",
+            "quote": "Milo and Maya would follow the delta toward the rocky coast"
           },
           {
-            "title": "形容词短语 ready to ... 作伴随状语",
-            "desc": "置于句尾补充主角充满期待的心理状态，收尾干脆利落。",
-            "quote": "ready to uncover the next chapter of the natural world"
+            "title": "不定式短语表下一站使命",
+            "desc": "to film Stop Two of their global documentary 清晰强化“环球 60 站”连载感。",
+            "quote": "to film Stop Two of their global documentary"
           },
           {
-            "title": "前后呼应串联 60 课大剧情",
-            "desc": "从第 1 课峡谷三角洲自然延伸至第 2 课海岸半岛，形成沉浸式连载体验。",
-            "quote": "toward the coastal peninsula"
+            "title": "双人搭档收尾温暖有力",
+            "desc": "Milo and Maya 并肩迈向下一站，让背单词像追 60 集高分纪录片一样上头。",
+            "quote": "carrying fresh lenses and field maps, Milo and Maya"
           }
         ]
       },
@@ -1432,7 +1358,7 @@ window.IELTS7000_LESSON1_RICH = {
         {
           "word": "coast",
           "x": 84,
-          "y": 44
+          "y": 42
         }
       ]
     }
@@ -4827,6 +4753,78 @@ window.IELTS7000_LESSON1_RICH = {
       "ipa": "/ɪnˈseprəbl/",
       "cn": "不可分割的",
       "ex": "Clean water and healthy forests form an inseparable ecological pair."
+    },
+    "maya": {
+      "pos": "n.",
+      "ipa": "/ˈmaɪə/",
+      "cn": "玛雅（小栗的纪录片搭档兼摄影师）",
+      "ex": "Maya adjusted her lens to capture the shifting canyon light."
+    },
+    "milo": {
+      "pos": "n.",
+      "ipa": "/ˈmaɪləʊ/",
+      "cn": "小栗（《环球60站》独立纪录片导演）",
+      "ex": "Milo launched his 60-stop documentary series at the canyon rim."
+    },
+    "muttered": {
+      "pos": "v.",
+      "ipa": "/ˈmʌtəd/",
+      "cn": "低声嘀咕，轻声说（mutter 过去式）",
+      "ex": "Maya muttered that the barometer was dropping far too fast."
+    },
+    "tense": {
+      "pos": "adj.",
+      "ipa": "/tens/",
+      "cn": "紧张的，令人紧绷的",
+      "ex": "The sudden drop in pressure created a tense atmosphere on set."
+    },
+    "yelled": {
+      "pos": "v.",
+      "ipa": "/jeld/",
+      "cn": "大喊，呼喊（yell 过去式）",
+      "ex": "She yelled a warning as loose gravel began sliding down the slope."
+    },
+    "shivered": {
+      "pos": "v.",
+      "ipa": "/ˈʃɪvəd/",
+      "cn": "发抖，打寒颤（shiver 过去式）",
+      "ex": "Both crew members shivered while waiting out the hailstorm."
+    },
+    "filming": {
+      "pos": "v.",
+      "ipa": "/ˈfɪlmɪŋ/",
+      "cn": "拍摄，录制影像（film 现在分词）",
+      "ex": "Filming wildlife at dawn demands patience and silent footwork."
+    },
+    "leaking": {
+      "pos": "v.",
+      "ipa": "/ˈliːkɪŋ/",
+      "cn": "渗漏，漏出（leak 现在分词）",
+      "ex": "Fuel leaking from old pipes can contaminate downstream aquifers."
+    },
+    "documentary": {
+      "pos": "n.",
+      "ipa": "/ˌdɒkjuˈmentri/",
+      "cn": "纪录片",
+      "ex": "Their documentary chronicles sixty habitats across six continents."
+    },
+    "expedition": {
+      "pos": "n.",
+      "ipa": "/ˌekspəˈdɪʃn/",
+      "cn": "探险考察，远征",
+      "ex": "The canyon expedition marked the opening episode of the series."
+    },
+    "barometer": {
+      "pos": "n.",
+      "ipa": "/bəˈrɒmɪtə(r)/",
+      "cn": "气压计，晴雨表",
+      "ex": "A falling barometer usually signals an approaching gale."
+    },
+    "rushed": {
+      "pos": "v.",
+      "ipa": "/rʌʃt/",
+      "cn": "倾泻，急奔（rush 过去式）",
+      "ex": "Muddy torrent water rushed down the dry creek bed."
     }
   },
   "paraphrasePairs": [
