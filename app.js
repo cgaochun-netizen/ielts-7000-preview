@@ -5,7 +5,7 @@
    ========================================================= */
 
 const STORAGE_KEY = "ielts7000_storybook_v5";
-const ASSET_VER = "20261229b";
+const ASSET_VER = "20261229c";
 
 const ICO = {
   book: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
@@ -275,13 +275,14 @@ function speakText(text, onEnd) {
   const token = speakToken;
 
   const tryYoudaoOrBrowser = () => {
-    const isShort = clean.split(/\s+/).length <= 4 && clean.length <= 48 && !/[.!?]/.test(clean);
-    if (isShort) {
+    const yClean = clean.replace(/\s*\([^)]*\)/g, "").trim();
+    const isSingleWord = yClean.length > 0 && yClean.length <= 32 && !/[\s.!?]/.test(yClean);
+    if (isSingleWord) {
       const yType = state.accent === "en-GB" ? 1 : 2;
-      const yUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${yType}`;
-      playAudioUrl(yUrl, token, onEnd, () => speakWithBrowserFallback(clean, token, onEnd));
+      const yUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(yClean)}&type=${yType}`;
+      playAudioUrl(yUrl, token, onEnd, () => speakWithBrowserFallback(yClean || clean, token, onEnd));
     } else {
-      speakWithBrowserFallback(clean, token, onEnd);
+      speakWithBrowserFallback(yClean || clean, token, onEnd);
     }
   };
 
