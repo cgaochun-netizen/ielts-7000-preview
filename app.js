@@ -5,7 +5,7 @@
    ========================================================= */
 
 const STORAGE_KEY = "ielts7000_storybook_v5";
-const ASSET_VER = "20261229a";
+const ASSET_VER = "20261229b";
 
 const ICO = {
   book: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
@@ -147,28 +147,156 @@ function makeEditorialPatternSvg(seed) {
   `;
 }
 
-/* ===== Speech ===== */
-function speakText(text, onEnd) {
-  if (!text) { if (onEnd) onEnd(); return; }
+/* ===== 3-Tier Neural Speech Engine (Local Edge Neural MP3 -> Youdao Dict -> Smart Browser Voice) ===== */
+const audioPlayer = new Audio();
+audioPlayer.preload = "auto";
+let speakToken = 0;
+let audioFallbackTimer = null;
+let cachedVoices = [];
+
+const ROBOT_VOICE_RE = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox|eSpeak/i;
+
+function refreshVoiceCache() {
+  if ("speechSynthesis" in window) {
+    cachedVoices = window.speechSynthesis.getVoices() || [];
+  }
+}
+if (typeof window !== "undefined" && "speechSynthesis" in window) {
+  refreshVoiceCache();
+  try { window.speechSynthesis.addEventListener("voiceschanged", refreshVoiceCache); } catch {}
+}
+
+function stopSpeech() {
+  speakToken++;
+  if (audioFallbackTimer) { clearTimeout(audioFallbackTimer); audioFallbackTimer = null; }
+  audioPlayer.onended = null;
+  audioPlayer.onerror = null;
+  audioPlayer.onplaying = null;
+  audioPlayer.oncanplaythrough = null;
+  try { audioPlayer.pause(); } catch {}
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch {}
+  }
+}
+
+function normalizeSpeechKey(text) {
+  return String(text || "").trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function resolveLocalAudioUrl(text) {
+  const map = window.IELTS7000_AUDIO_MANIFEST;
+  if (!map) return null;
+  const ref = map[normalizeSpeechKey(text)];
+  if (!ref) return null;
+  const [dir, hash] = ref.split("/");
+  if (!dir || !hash) return null;
+  const acc = state.accent === "en-GB" ? "uk" : "us";
+  return `audio/${dir}/${acc}/${hash}.mp3?v=${ASSET_VER}`;
+}
+
+function playAudioUrl(url, token, onEnd, onFail) {
+  let settled = false;
+  const clearTimer = () => {
+    if (audioFallbackTimer) { clearTimeout(audioFallbackTimer); audioFallbackTimer = null; }
+  };
+  const finishOk = () => {
+    if (settled || token !== speakToken) return;
+    settled = true;
+    clearTimer();
+    if (onEnd) onEnd();
+  };
+  const finishFail = () => {
+    if (settled || token !== speakToken) return;
+    settled = true;
+    clearTimer();
+    audioPlayer.onended = null;
+    audioPlayer.onerror = null;
+    audioPlayer.onplaying = null;
+    audioPlayer.oncanplaythrough = null;
+    if (onFail) onFail();
+  };
+  clearTimer();
+  audioFallbackTimer = setTimeout(finishFail, 5000);
+  audioPlayer.onplaying = clearTimer;
+  audioPlayer.oncanplaythrough = clearTimer;
+  audioPlayer.onended = finishOk;
+  audioPlayer.onerror = finishFail;
+  try {
+    audioPlayer.src = url;
+    audioPlayer.playbackRate = state.speed || 1.0;
+    const p = audioPlayer.play();
+    if (p && typeof p.catch === "function") p.catch(finishFail);
+  } catch {
+    finishFail();
+  }
+}
+
+function scoreBrowserVoice(v, wantUk) {
+  const name = v.name || "";
+  const lang = v.lang || "";
+  if (!/^en[-_]/i.test(lang)) return -999;
+  if (ROBOT_VOICE_RE.test(name)) return -500;
+  let score = 0;
+  if (wantUk && /^en[-_]GB/i.test(lang)) score += 60;
+  else if (!wantUk && /^en[-_]US/i.test(lang)) score += 60;
+  else if (/^en[-_](GB|US|AU|CA|IE)/i.test(lang)) score += 20;
+  if (/Natural|Neural|Online/i.test(name)) score += 50;
+  if (/Premium|Enhanced/i.test(name)) score += 35;
+  if (wantUk && /Google UK English/i.test(name)) score += 45;
+  if (!wantUk && /Google US English/i.test(name)) score += 45;
+  if (/Sonia|Ryan|Libby|Daniel|Serena|Martha|Oliver|Hollie|Ava|Brian|Samantha|Alex|Jenny|Guy|Aria|Emma/i.test(name)) score += 25;
+  if (v.localService === false) score += 8;
+  return score;
+}
+
+function speakWithBrowserFallback(text, token, onEnd) {
+  if (token !== speakToken) return;
   if (!("speechSynthesis" in window)) { if (onEnd) onEnd(); return; }
-  window.speechSynthesis.cancel();
+  if (!cachedVoices.length) refreshVoiceCache();
+  const wantUk = state.accent === "en-GB";
+  let best = null, bestScore = -1000;
+  for (const v of cachedVoices) {
+    const s = scoreBrowserVoice(v, wantUk);
+    if (s > bestScore) { bestScore = s; best = v; }
+  }
   const u = new SpeechSynthesisUtterance(text);
   u.lang = state.accent;
-  u.rate = state.speed;
-  const voices = window.speechSynthesis.getVoices();
-  const pref = voices.find(v => v.lang === state.accent)
-    || voices.find(v => v.lang.startsWith(state.accent.slice(0, 2)))
-    || voices.find(v => v.lang.startsWith("en"));
-  if (pref) u.voice = pref;
-  u.onend = () => { if (onEnd) onEnd(); };
-  u.onerror = () => { if (onEnd) onEnd(); };
-  window.speechSynthesis.speak(u);
+  u.rate = Math.max(0.75, Math.min(1.25, (state.speed || 1.0) * 0.96));
+  if (best && bestScore > -100) u.voice = best;
+  u.onend = () => { if (token === speakToken && onEnd) onEnd(); };
+  u.onerror = () => { if (token === speakToken && onEnd) onEnd(); };
+  try { window.speechSynthesis.speak(u); } catch { if (token === speakToken && onEnd) onEnd(); }
+}
+
+function speakText(text, onEnd) {
+  const clean = String(text || "").trim();
+  if (!clean) { if (onEnd) onEnd(); return; }
+  stopSpeech();
+  const token = speakToken;
+
+  const tryYoudaoOrBrowser = () => {
+    const isShort = clean.split(/\s+/).length <= 4 && clean.length <= 48 && !/[.!?]/.test(clean);
+    if (isShort) {
+      const yType = state.accent === "en-GB" ? 1 : 2;
+      const yUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${yType}`;
+      playAudioUrl(yUrl, token, onEnd, () => speakWithBrowserFallback(clean, token, onEnd));
+    } else {
+      speakWithBrowserFallback(clean, token, onEnd);
+    }
+  };
+
+  const localUrl = resolveLocalAudioUrl(clean);
+  if (localUrl) {
+    playAudioUrl(localUrl, token, onEnd, tryYoudaoOrBrowser);
+  } else {
+    tryYoudaoOrBrowser();
+  }
 }
 
 function setAccent(acc) {
   if (state.accent === acc) return;
   state.accent = acc; saveState(); updateAudioDockAccentUI(); render();
-  showToast(acc === "en-GB" ? "已切换：英式发音 (UK)" : "已切换：美式发音 (US)");
+  showToast(acc === "en-GB" ? "已切换：英式真人神经语音 (UK)" : "已切换：美式真人神经语音 (US)");
 }
 function toggleAccent() { setAccent(state.accent === "en-GB" ? "en-US" : "en-GB"); }
 function cycleSpeed() {
@@ -250,12 +378,12 @@ function playAudioStep() {
 function toggleAudioPlay() {
   audioState.playing = !audioState.playing;
   if (audioState.playing) playAudioStep();
-  else { clearAudioTimers(); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); document.getElementById("audioPlayPauseBtn").innerHTML = ICO.play; document.getElementById("audioPulse")?.classList.remove("playing"); }
+  else { clearAudioTimers(); stopSpeech(); document.getElementById("audioPlayPauseBtn").innerHTML = ICO.play; document.getElementById("audioPulse")?.classList.remove("playing"); }
 }
 function audioNext() { if (!audioState.queue.length) return; audioState.idx = (audioState.idx + 1) % audioState.queue.length; audioState.playing = true; audioState.peekDictate = false; playAudioStep(); }
 function audioPrev() { if (!audioState.queue.length) return; audioState.idx = (audioState.idx - 1 + audioState.queue.length) % audioState.queue.length; audioState.playing = true; audioState.peekDictate = false; playAudioStep(); }
 function updateAudioMode(m) { audioState.mode = m; audioState.peekDictate = false; if (audioState.playing) playAudioStep(); }
-function closeAudioDock() { audioState.playing = false; clearAudioTimers(); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); document.getElementById("audioPulse")?.classList.remove("playing"); document.getElementById("audioDock").classList.add("hidden"); }
+function closeAudioDock() { audioState.playing = false; clearAudioTimers(); stopSpeech(); document.getElementById("audioPulse")?.classList.remove("playing"); document.getElementById("audioDock").classList.add("hidden"); }
 
 /* ===== Data & Asset Helpers ===== */
 function getLesson(id) { return window.IELTS7000_LESSONS.find(l => l.lesson === id) || window.IELTS7000_LESSONS[0]; }
@@ -338,11 +466,20 @@ function findWordInfo(word) {
 
 function matchFeaturedWord(clean, featuredWords) {
   if (!clean) return null;
-  for (const fw of featuredWords) {
-    if (fw.includes(" ")) continue;
+  const singles = featuredWords.filter(fw => !fw.includes(" "));
+  // Pass 1: exact match first (prevents sand/sandy, nature/natural, polar/pole, petrol/petroleum collisions)
+  for (const fw of singles) {
+    if (clean === fw.toLowerCase()) return fw;
+  }
+  // Pass 2: safe inflection match, longest base word first
+  const sorted = [...singles].sort((a, b) => b.length - a.length);
+  for (const fw of sorted) {
     const f = fw.toLowerCase();
-    if (clean === f || clean === f + "s" || clean === f + "es" || clean === f + "ed" || clean === f + "d" || clean === f + "ing") return fw;
-    if (f.length >= 5 && clean.startsWith(f.slice(0, f.length - 1)) && clean.length <= f.length + 6) return fw;
+    if (clean === f + "s" || clean === f + "es" || clean === f + "ed" || clean === f + "d" || clean === f + "ing") return fw;
+    if (clean.startsWith(f + "-")) return fw;
+    if (f.endsWith("e") && (clean === f.slice(0, -1) + "ing" || clean === f.slice(0, -1) + "ed")) return fw;
+    if (f.endsWith("y") && f.length > 2 && (clean === f.slice(0, -1) + "ies" || clean === f.slice(0, -1) + "ied")) return fw;
+    if (f.length >= 3 && (clean === f + f[f.length - 1] + "ed" || clean === f + f[f.length - 1] + "ing")) return fw;
     if (f === "atmosphere" && clean === "atmospheric") return fw;
     if (f === "coast" && clean === "coastal") return fw;
   }
@@ -351,7 +488,7 @@ function matchFeaturedWord(clean, featuredWords) {
 
 /* ===== Navigation ===== */
 function openDirectory() {
-  stopFullStory(true); state.view = "directory"; hidePopover(); saveState(); render();
+  stopFullStory(true); stopSpeech(); state.view = "directory"; hidePopover(); saveState(); render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -999,7 +1136,7 @@ function renderPassageSection(rich) {
   // Group 25 pages into 3 breathable scene chapters
   const groups = [1, 2, 3].map(g => ({
     id: g,
-    title: SCENE_GROUP_NAMES[g] || `第 ${g} 幕`,
+    title: (rich.sceneGroups && rich.sceneGroups[g]) || SCENE_GROUP_NAMES[g] || `第 ${g} 幕`,
     pages: rich.pages.map((p, idx) => ({ p, idx })).filter(x => (x.p.sceneGroup || 1) === g)
   })).filter(g => g.pages.length > 0);
 
@@ -1210,7 +1347,7 @@ function playStoryPara(idx) {
 function stopFullStory(silent) {
   if (!storyPlayState.active) return;
   storyPlayState = { active: false, paraIdx: -1 };
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  stopSpeech();
   if (!silent) render();
 }
 
@@ -1712,6 +1849,8 @@ function drawSprint() {
   const card = document.getElementById("modalCard"), g = modalGame;
   if (!card || !g) return;
   const curWord = g.queue[0];
+  const richSprint = getRichLesson(state.activeLessonId) || getRichLesson(1);
+  const coreCount = richSprint?.lexicon ? Object.keys(richSprint.lexicon).length : getLesson(state.activeLessonId).wordCount;
   card.innerHTML = `
     <div class="modal-head">
       <div><h3>3 分钟错词 / 生词快刷</h3><div class="modal-sub">忘光自动插队重刷，秒认一键移出错词本</div></div>
@@ -1720,7 +1859,7 @@ function drawSprint() {
     <div class="sprint-topbar">
       <div class="seg-tabs">
         <button class="seg-tab ${g.deckType === 'wrong' ? 'active' : ''}" onclick="initSprint('wrong')">错词本 (${state.wrongWords.length})</button>
-        <button class="seg-tab ${g.deckType === 'core' ? 'active' : ''}" onclick="initSprint('core')">全课 117 词</button>
+        <button class="seg-tab ${g.deckType === 'core' ? 'active' : ''}" onclick="initSprint('core')">全课 ${coreCount} 词</button>
       </div>
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="chip tabular">已刷 ${g.reviewed} · 剩余 ${g.queue.length}</span>
