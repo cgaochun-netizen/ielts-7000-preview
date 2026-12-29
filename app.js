@@ -5,7 +5,31 @@
    ========================================================= */
 
 const STORAGE_KEY = "ielts7000_storybook_v5";
-const ASSET_VER = "20261229d";
+const ASSET_VER = "20261230a";
+const _loadedDynamicScripts = new Set();
+
+function loadScriptOnce(src) {
+  if (!src) return Promise.resolve();
+  const full = `${src}?v=${ASSET_VER}`;
+  if (_loadedDynamicScripts.has(src)) return Promise.resolve();
+  return new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = full;
+    s.async = false;
+    s.onload = () => { _loadedDynamicScripts.add(src); resolve(); };
+    s.onerror = () => { resolve(); };
+    document.body.appendChild(s);
+  });
+}
+
+async function ensureLessonAssetsLoaded(id) {
+  const reg = window.IELTS7000_RICH_REGISTRY && window.IELTS7000_RICH_REGISTRY[String(id)];
+  if (!reg) return;
+  const tasks = [];
+  if (!getRichLesson(id) && reg.rich) tasks.push(loadScriptOnce(reg.rich));
+  if (reg.audio && !_loadedDynamicScripts.has(reg.audio)) tasks.push(loadScriptOnce(reg.audio));
+  if (tasks.length) await Promise.all(tasks);
+}
 
 const ICO = {
   book: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
@@ -496,6 +520,16 @@ function openDirectory() {
 function openLesson(id) {
   const lesson = getLesson(id);
   if (!isLessonUnlocked(lesson)) { openModal("unlockModal", lesson); return; }
+  const reg = window.IELTS7000_RICH_REGISTRY && window.IELTS7000_RICH_REGISTRY[String(id)];
+  if (!getRichLesson(id) && reg && reg.rich) {
+    showToast(`正在加载第 ${id} 课精读数据...`);
+    ensureLessonAssetsLoaded(id).then(() => finishOpenLesson(id, lesson));
+    return;
+  }
+  finishOpenLesson(id, lesson);
+}
+
+function finishOpenLesson(id, lesson) {
   stopFullStory(true);
   state.activeLessonId = id; state.activeChapter = lesson.chapter; state.view = "lesson";
   state.pageIdx = 0; state.dictationInline = false; state.vocabFilter = "all"; state.vocabQuery = "";
@@ -617,7 +651,7 @@ function renderDirectoryView() {
           ${active.items.map(l => {
             const unlocked = isLessonUnlocked(l);
             const done = state.completedLessons.includes(l.lesson);
-            const hasRich = Boolean(getRichLesson(l.lesson));
+            const hasRich = Boolean(getRichLesson(l.lesson) || (unlocked && window.IELTS7000_RICH_REGISTRY && window.IELTS7000_RICH_REGISTRY[String(l.lesson)]));
             const coverPath = `assets/lesson${l.lesson}_scene1.jpg`;
             const coverSrc = resolveImg(coverPath);
             return `
