@@ -51,18 +51,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "altitude",
-          "x": 82,
-          "y": 20
+          "x": 79,
+          "y": 23
         },
         {
           "word": "climate",
-          "x": 48,
-          "y": 24
+          "x": 52,
+          "y": 16
         },
         {
           "word": "abnormal",
-          "x": 62,
-          "y": 46
+          "x": 42,
+          "y": 42
         }
       ]
     },
@@ -72,8 +72,8 @@ window.IELTS7000_LESSON1_RICH = {
       "sceneLabel": "第一幕 · 反常的荒原 (2/9)",
       "sceneTitle": "第一幕 · 反常的荒原（2/9）",
       "image": "assets/lesson1_scene1.jpg",
-      "sentenceEn": "Standing along the eastern border of the continent, Milo, the young red panda director, framed a grand landscape through his lens.",
-      "sentenceCn": "站在大陆东缘的边界线上，年轻的小熊猫导演小栗举起镜头，将眼前宏伟的地貌收入画框。",
+      "sentenceEn": "Standing along the eastern border of the continent, Milo, the young documentary director, framed a grand landscape through his lens.",
+      "sentenceCn": "站在大陆东缘的边界线上，年轻的纪录片导演小栗举起镜头，将眼前宏伟的地貌收入画框。",
       "featuredWords": [
         "eastern",
         "border",
@@ -92,7 +92,7 @@ window.IELTS7000_LESSON1_RICH = {
           {
             "title": "同位语介绍主角身份",
             "desc": "紧跟 Milo 之后用双逗号界定，自然交代小栗的纪录片导演人设。",
-            "quote": "the young red panda director"
+            "quote": "the young documentary director"
           },
           {
             "title": "动词 frame 的影视地道用法",
@@ -104,23 +104,23 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "landscape",
-          "x": 54,
-          "y": 28
+          "x": 62,
+          "y": 34
         },
         {
           "word": "border",
-          "x": 24,
-          "y": 40
+          "x": 14,
+          "y": 38
         },
         {
           "word": "continent",
-          "x": 74,
-          "y": 42
+          "x": 82,
+          "y": 44
         },
         {
           "word": "grand",
-          "x": 62,
-          "y": 20
+          "x": 46,
+          "y": 26
         }
       ]
     },
@@ -164,18 +164,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "hillside",
-          "x": 66,
-          "y": 48
+          "x": 43,
+          "y": 46
         },
         {
           "word": "barren",
-          "x": 52,
-          "y": 38
+          "x": 85,
+          "y": 58
         },
         {
           "word": "arid",
-          "x": 30,
-          "y": 68
+          "x": 14,
+          "y": 62
         }
       ]
     },
@@ -218,23 +218,23 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "glacier",
-          "x": 78,
-          "y": 18
+          "x": 80,
+          "y": 23
         },
         {
           "word": "distant",
-          "x": 54,
-          "y": 24
+          "x": 58,
+          "y": 25
         },
         {
           "word": "geology",
-          "x": 68,
-          "y": 54
+          "x": 84,
+          "y": 68
         },
         {
           "word": "atmosphere",
-          "x": 36,
-          "y": 18
+          "x": 34,
+          "y": 15
         }
       ]
     },
@@ -276,18 +276,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "arctic",
-          "x": 80,
+          "x": 14,
           "y": 22
         },
         {
           "word": "Antarctic",
-          "x": 34,
-          "y": 28
+          "x": 80,
+          "y": 23
         },
         {
           "word": "hemisphere",
-          "x": 64,
-          "y": 32
+          "x": 52,
+          "y": 16
         }
       ]
     },
@@ -327,18 +327,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "latitude",
-          "x": 38,
-          "y": 66
+          "x": 58,
+          "y": 84
         },
         {
           "word": "equator",
-          "x": 52,
-          "y": 72
+          "x": 62,
+          "y": 58
         },
         {
           "word": "axis",
-          "x": 48,
-          "y": 48
+          "x": 49,
+          "y": 68
         }
       ]
     },
@@ -381,18 +381,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "gap",
-          "x": 55,
-          "y": 44
+          "x": 64,
+          "y": 42
         },
         {
           "word": "hill",
-          "x": 30,
-          "y": 34
+          "x": 36,
+          "y": 30
         },
         {
           "word": "dirt",
-          "x": 28,
-          "y": 82
+          "x": 16,
+          "y": 86
         }
       ]
     },
@@ -433,17 +433,17 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "frost",
-          "x": 74,
-          "y": 22
+          "x": 80,
+          "y": 23
         },
         {
           "word": "breeze",
-          "x": 32,
-          "y": 18
+          "x": 46,
+          "y": 15
         },
         {
           "word": "fringe",
-          "x": 24,
+          "x": 14,
           "y": 38
         }
       ]
@@ -488,17 +488,17 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "gust",
-          "x": 32,
-          "y": 22
+          "x": 36,
+          "y": 15
         },
         {
           "word": "gale",
-          "x": 62,
-          "y": 20
+          "x": 68,
+          "y": 16
         },
         {
           "word": "horizon",
-          "x": 78,
+          "x": 62,
           "y": 24
         }
       ]
@@ -542,23 +542,23 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "downpour",
-          "x": 24,
-          "y": 18
+          "x": 66,
+          "y": 14
         },
         {
           "word": "cliff",
-          "x": 76,
-          "y": 36
+          "x": 52,
+          "y": 42
         },
         {
           "word": "crack",
-          "x": 50,
-          "y": 82
+          "x": 39,
+          "y": 54
         },
         {
           "word": "granite",
-          "x": 36,
-          "y": 72
+          "x": 48,
+          "y": 84
         }
       ]
     },
@@ -600,18 +600,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "cave",
-          "x": 78,
+          "x": 15,
           "y": 36
         },
         {
           "word": "debris",
-          "x": 34,
-          "y": 78
+          "x": 44,
+          "y": 86
         },
         {
           "word": "erode",
-          "x": 56,
-          "y": 64
+          "x": 52,
+          "y": 76
         }
       ]
     },
@@ -655,18 +655,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "flooding",
-          "x": 66,
-          "y": 74
+          "x": 55,
+          "y": 80
         },
         {
           "word": "damp",
-          "x": 24,
-          "y": 70
+          "x": 10,
+          "y": 62
         },
         {
           "word": "intensive",
-          "x": 46,
-          "y": 22
+          "x": 74,
+          "y": 18
         }
       ]
     },
@@ -707,18 +707,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "crust",
-          "x": 78,
-          "y": 42
+          "x": 54,
+          "y": 44
         },
         {
           "word": "core",
-          "x": 48,
-          "y": 82
+          "x": 46,
+          "y": 86
         },
         {
           "word": "earthquake",
-          "x": 62,
-          "y": 54
+          "x": 88,
+          "y": 52
         }
       ]
     },
@@ -760,23 +760,23 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "fountain",
-          "x": 66,
-          "y": 74
+          "x": 39,
+          "y": 56
         },
         {
           "word": "gush",
-          "x": 58,
-          "y": 62
-        },
-        {
-          "word": "circulate",
-          "x": 52,
+          "x": 46,
           "y": 68
         },
         {
+          "word": "circulate",
+          "x": 58,
+          "y": 82
+        },
+        {
           "word": "hydrosphere",
-          "x": 44,
-          "y": 24
+          "x": 76,
+          "y": 74
         }
       ]
     },
@@ -819,23 +819,23 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "dew",
-          "x": 22,
-          "y": 78
+          "x": 11,
+          "y": 82
         },
         {
           "word": "evaporate",
-          "x": 56,
-          "y": 38
+          "x": 52,
+          "y": 56
         },
         {
           "word": "float",
-          "x": 72,
-          "y": 74
+          "x": 74,
+          "y": 72
         },
         {
           "word": "lake",
           "x": 76,
-          "y": 64
+          "y": 82
         }
       ]
     },
@@ -878,23 +878,23 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "dense",
-          "x": 22,
-          "y": 48
+          "x": 12,
+          "y": 24
         },
         {
           "word": "gulf",
-          "x": 68,
-          "y": 64
+          "x": 75,
+          "y": 72
         },
         {
           "word": "coast",
-          "x": 76,
-          "y": 44
+          "x": 86,
+          "y": 56
         },
         {
           "word": "beach",
-          "x": 62,
-          "y": 78
+          "x": 68,
+          "y": 62
         }
       ]
     },
@@ -935,18 +935,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "hurricane",
-          "x": 78,
-          "y": 28
+          "x": 72,
+          "y": 14
         },
         {
           "word": "heaven",
-          "x": 50,
-          "y": 16
+          "x": 84,
+          "y": 24
         },
         {
           "word": "eclipse",
-          "x": 70,
-          "y": 18
+          "x": 48,
+          "y": 16
         }
       ]
     },
@@ -988,23 +988,23 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "dusk",
-          "x": 66,
-          "y": 16
+          "x": 74,
+          "y": 34
         },
         {
           "word": "delta",
-          "x": 76,
-          "y": 66
+          "x": 68,
+          "y": 62
         },
         {
           "word": "humid",
-          "x": 20,
-          "y": 54
+          "x": 54,
+          "y": 78
         },
         {
           "word": "emerge",
-          "x": 46,
-          "y": 52
+          "x": 12,
+          "y": 44
         }
       ]
     },
@@ -1047,18 +1047,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "brook",
-          "x": 62,
-          "y": 72
+          "x": 64,
+          "y": 74
         },
         {
           "word": "drain",
-          "x": 74,
-          "y": 78
+          "x": 46,
+          "y": 84
         },
         {
           "word": "contaminate",
-          "x": 58,
-          "y": 64
+          "x": 56,
+          "y": 66
         }
       ]
     },
@@ -1101,18 +1101,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "heating",
-          "x": 18,
-          "y": 46
+          "x": 11,
+          "y": 40
         },
         {
           "word": "fume",
-          "x": 28,
-          "y": 28
+          "x": 46,
+          "y": 32
         },
         {
           "word": "deteriorate",
-          "x": 48,
-          "y": 38
+          "x": 68,
+          "y": 58
         }
       ]
     },
@@ -1153,18 +1153,18 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "deforest",
-          "x": 26,
-          "y": 34
+          "x": 44,
+          "y": 52
         },
         {
           "word": "fertilise",
-          "x": 58,
-          "y": 64
+          "x": 72,
+          "y": 68
         },
         {
           "word": "irreversible",
-          "x": 47,
-          "y": 48
+          "x": 62,
+          "y": 46
         }
       ]
     },
@@ -1207,22 +1207,22 @@ window.IELTS7000_LESSON1_RICH = {
         {
           "word": "endanger",
           "x": 66,
-          "y": 24
+          "y": 30
         },
         {
           "word": "environment",
-          "x": 22,
-          "y": 36
+          "x": 78,
+          "y": 76
         },
         {
           "word": "globe",
-          "x": 74,
-          "y": 20
+          "x": 75,
+          "y": 16
         },
         {
           "word": "jeopardise",
-          "x": 52,
-          "y": 64
+          "x": 54,
+          "y": 62
         }
       ]
     },
@@ -1261,13 +1261,13 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "calamity",
-          "x": 47,
-          "y": 38
+          "x": 14,
+          "y": 20
         },
         {
           "word": "inevitable",
-          "x": 72,
-          "y": 40
+          "x": 74,
+          "y": 38
         }
       ]
     },
@@ -1307,13 +1307,13 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "brook",
-          "x": 64,
-          "y": 66
+          "x": 62,
+          "y": 74
         },
         {
           "word": "breeze",
-          "x": 48,
-          "y": 34
+          "x": 14,
+          "y": 20
         }
       ]
     },
@@ -1352,13 +1352,13 @@ window.IELTS7000_LESSON1_RICH = {
       "hotspots": [
         {
           "word": "delta",
-          "x": 74,
-          "y": 66
+          "x": 68,
+          "y": 62
         },
         {
           "word": "coast",
-          "x": 84,
-          "y": 42
+          "x": 82,
+          "y": 44
         }
       ]
     }

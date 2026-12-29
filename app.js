@@ -5,6 +5,7 @@
    ========================================================= */
 
 const STORAGE_KEY = "ielts7000_storybook_v5";
+const ASSET_VER = "20261229a";
 
 const ICO = {
   book: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
@@ -273,8 +274,8 @@ function resolveImg(path) {
   if (localImgOverrides[base]) return localImgOverrides[base];
   if (brokenImgSet.has(path)) return null;
   const slot = getManifestSlot(path);
-  if (slot && slot.exists === true) return path;
-  if (path === "assets/lesson1_scene1.jpg" || path === "assets/lesson1_scene2.jpg" || path === "assets/lesson1_scene3.jpg" || path === "assets/cover_hero.jpg") return path;
+  if (slot && slot.exists === true) return `${path}?v=${ASSET_VER}`;
+  if (path === "assets/lesson1_scene1.jpg" || path === "assets/lesson1_scene2.jpg" || path === "assets/lesson1_scene3.jpg" || path === "assets/cover_hero.jpg") return `${path}?v=${ASSET_VER}`;
   return null;
 }
 
