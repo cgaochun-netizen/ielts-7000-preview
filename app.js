@@ -5,7 +5,7 @@
    ========================================================= */
 
 const STORAGE_KEY = "ielts7000_storybook_v5";
-const ASSET_VER = "20261229c";
+const ASSET_VER = "20261229d";
 
 const ICO = {
   book: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
@@ -489,7 +489,7 @@ function matchFeaturedWord(clean, featuredWords) {
 
 /* ===== Navigation ===== */
 function openDirectory() {
-  stopFullStory(true); stopSpeech(); state.view = "directory"; hidePopover(); saveState(); render();
+  stopFullStory(true); stopSpeech(); state.view = "directory"; closeWordPopover(); saveState(); render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -504,7 +504,7 @@ function openLesson(id) {
   Object.keys(clozeStatus).forEach(k => delete clozeStatus[k]);
   const rich = getRichLesson(id);
   state.selectedWord = rich ? rich.pages[0].featuredWords[0] : (lesson.words[0]?.[1] || "");
-  hidePopover(); saveState(); render();
+  closeWordPopover(); saveState(); render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1065,14 +1065,14 @@ function onOriginalWordClick(w, ev) {
 function onPosterWordClick(w, ev) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
   state.selectedWord = w;
-  hidePopover();
+  closeWordPopover();
   speakText(w);
   render();
 }
 
 function selectWord(w) {
   state.selectedWord = w;
-  hidePopover();
+  closeWordPopover();
   speakText(w);
   render();
 }
@@ -1082,7 +1082,7 @@ function toggleHotspots() { state.showHotspots = !state.showHotspots; saveState(
 function goPage(i) {
   const rich = getRichLesson(state.activeLessonId);
   if (!rich) return;
-  hidePopover();
+  closeWordPopover();
   state.pageIdx = Math.max(0, Math.min(rich.pages.length - 1, i));
   state.selectedWord = rich.pages[state.pageIdx].featuredWords[0];
   render();
@@ -1546,7 +1546,7 @@ function showWordPopover(w, ev, skipSpeak) {
           ${e.awl ? '<span class="chip violet">AWL</span>' : ''}
         </div>
       </div>
-      <button class="dock-close" onclick="hidePopover()" aria-label="关闭">${ICO.close}</button>
+      <button class="dock-close" onclick="closeWordPopover()" aria-label="关闭">${ICO.close}</button>
     </div>
 
     <div style="font-size:13.2px;font-weight:700;margin-bottom:7px;line-height:1.5;">${esc(e.meaning)}</div>
@@ -1608,13 +1608,13 @@ function showWordPopover(w, ev, skipSpeak) {
   }
 }
 
-function hidePopover() { document.getElementById("wordPopover")?.classList.add("hidden"); }
+function closeWordPopover() { document.getElementById("wordPopover")?.classList.add("hidden"); }
 
 /* ===== Modals ===== */
 function openModal(type, payload) {
   if (modalGame?.timer) clearInterval(modalGame.timer);
   modalGame = null;
-  hidePopover();
+  closeWordPopover();
   const ov = document.getElementById("modalOverlay");
   const card = document.getElementById("modalCard");
   ov.classList.remove("hidden");
@@ -1984,7 +1984,7 @@ function tapFlip(i) {
 document.addEventListener("click", e => {
   const pop = document.getElementById("wordPopover");
   if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !e.target.closest(".w-tok") && !e.target.closest(".v-word-btn")) {
-    hidePopover();
+    closeWordPopover();
   }
 });
 
@@ -1996,7 +1996,7 @@ window.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if (lbOpen) closeLightbox();
     else if (modalOpen) closeModal();
-    else hidePopover();
+    else closeWordPopover();
     return;
   }
   if (modalOpen || lbOpen) return;
